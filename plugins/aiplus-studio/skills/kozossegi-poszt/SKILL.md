@@ -11,6 +11,7 @@ description: „Írj belőle posztot”, „mit tegyünk ki a Facebookra?” Egy
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
 
@@ -168,11 +169,12 @@ maradnak. Ilyenkor mondd meg, hogy Coworkben fájlba is mentheted.
 
 <!-- emlekezteto-prompt:kezdet -->
    > Emlékeztető: <dátum, a hét napja, idő, budapesti idő> most kell kitenni ezt a <csatorna>-posztot: „<a poszt
-   > rövid címe>”. Nyisd meg a posztot a Studióban: <a poszt studioUrl-je>. Először ott nézd meg, milyen állapotban van,
+   > rövid címe>”. A poszt a Studióban: <a poszt studioUrl-je>. Először nézd meg, milyen állapotban van,
    > mert azóta átírhatták, áttehették másik időre, elvethették, vagy már ki is tették. Ehhez csak olvasol: a
    > `list_social_posts` vagy a `get_social_post` eszközt használod. Ha a poszt még jóváhagyott és nincs kitéve, szólj a
    > szerkesztőnek, hogy most tegye ki kézzel a csatorna saját felületén, és utána a Studióban a „Kitettem” gombbal
-   > jelezze. Ebben a futásban csak olvasol és szólsz: jóváhagyás, rögzítés, átírás és kiküldés nincs.
+   > jelezze; a poszt linkjét add oda neki, és a Claude Desktop beépített böngészőjében nyisd meg, ha ott fut ez a
+   > beszélgetés. Ebben a futásban csak olvasol és szólsz: jóváhagyás, rögzítés, átírás és kiküldés nincs.
 <!-- emlekezteto-prompt:vege -->
 
    Ha a kártya nem jelenik meg, vagy Chatben dolgozol, ahol nincs ütemezett feladat, add meg az időt ugyanígy, a

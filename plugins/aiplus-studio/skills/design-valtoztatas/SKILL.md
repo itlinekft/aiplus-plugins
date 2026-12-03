@@ -11,6 +11,7 @@ description: „Legyen más a szín, a betű, az elrendezés.” Mi szerkeszthet
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
 
@@ -74,7 +75,7 @@ design-kör, és vezesd végig rajta.
    engedélyt adnia. Közben írd meg neki egy sorban, hogy most te írod a kinézetet, és ez néhány percig tart.
    A lezárás után folytasd a lekérdezést ugyanígy, háromperces körökben.
 7. **Előnézet:** ha a munka `elonezeten`, a panelen töltsd be az `elonezet` linkjét, hogy a szerkesztő
-   azonnal lássa, és a chatben is add oda neki. A mostani oldal szövegei és SEO-adatai átkerülnek az új
+   azonnal lássa; a chatben csak ott add oda linkként, ahol a felületen nincs beépített böngésző. A mostani oldal szövegei és SEO-adatai átkerülnek az új
    kinézet piszkozataiba. Amit nem sikerült átvinni, azt a `nemAtvitt` lista sorolja fel: mutasd meg neki,
    mert ezeket a szövegeket kézzel kell visszaírni.
    Ha az oldal még épül, a terv menüje már a menüben van, a terv új lapjai rejtetten ott vannak a Studióban, a régi
@@ -83,7 +84,7 @@ design-kör, és vezesd végig rajta.
    Mondd el egyenként, magyarul, mi a baj, és kinek a dolga: amit a következő kör magától javít, amit a
    szerkesztő ír vissza a Studióban, és amit nekünk kell megnéznünk. Ez utóbbiból fejlesztési kérés lesz
    (`uj-layout`). Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
-   szerkesztő nem élesít. Az összevetéshez add oda egymás alatt a két linket: az élő oldalt és az előnézetet.
+   szerkesztő nem élesít. Az összevetéshez nyisd meg a beépített böngészőben két fülön az élő oldalt és az előnézetet.
 8. **Élesítés:** ha a szerkesztőnek tetszik, ő élesíti a Studióban, az Indulás fülön, az „Élesítem az új
    kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével. MCP-n
    át az élesítés nem indítható, ne is próbáld. Ha azt mondja, hogy megnyomta, kövesd a munkát a

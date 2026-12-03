@@ -11,6 +11,7 @@ description: A weboldal-szerkesztő (Studio) megnyitása és navigálása, „ny
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
 
@@ -30,7 +31,8 @@ végzed. Ehhez a panelt nem nyitod meg, és belépést sem kérsz.
 
 | ő ezt mondja | te ezt teszed |
 |---|---|
-| „nyisd meg a weboldal szerkesztőt" | Studio a **Cowork beépített paneljén**, `?mod=agent`-tel, NEM Chrome-ban |
+| „nyisd meg a weboldal szerkesztőt" | Studio a **beépített böngészőben** (Coworkben a böngésző-panelen), `?mod=agent`-tel |
+| „nézzük meg a főoldalt”, „mutasd a cikket”, „hogy néz ki most?” | az élő lap (`https://<site.host>/<útvonal>/`) a **beépített böngésző új fülén**, a `preview_start` eszközzel; a Studio füle marad, ahol volt |
 | „menjünk a … lapra" | a lap útvonalára navigálsz, a listát a felület adja, nem te |
 | „mi van most ezen a lapon?" | `window.itStudio.allapot()` (`studio-ajto`) |
 | „mutasd a menüt" / „milyen lapok vannak?" | a `get_site_structure` MCP-tool, `parts: ["menu.tree"]` a menüre, `["pages"]` a lapokra |
@@ -88,10 +90,12 @@ mountolva van: **az ajtó ugyanúgy működik**, ne mondd, hogy „a szerkesztő
   `studioUrl`-je és `kovetkezoLepes`-e már agent módú linket ad: azt nyisd meg.
 - **„Teljes nézet" = a lap maga** (`https://<site.host>/<útvonal>/`), menüvel, ahogy a
   látogató látja, mentés/publikálás után ezzel nézi meg. A sáv „Teljes nézet ↗" gombja
-  ezt nyitná, de a Cowork-panel nem nyit böngészőt: a gomb ilyenkor kiírja a címet.
-- **Ezért te add linkként a chatben**: a chatben kattintott link a szerkesztő
-  alapértelmezett böngészőjében nyílik. Ha a teljes Studiót kéri:
-  `https://<site.host>/studio/?lap=<útvonal>&mod=teljes`, szintén linkként.
+  ezt nyitná, de a beépített böngészőben a gomb új lap helyett csak kiírja a címet.
+- **Ezért te nyitod meg neki a beépített böngésző egy új fülén** (`preview_start` a címmel): a
+  Studio füle és benne a mentetlen munka marad, ahol volt, és a szerkesztő a chat mellett látja
+  a lapot. A chatben kattintott link a gép saját böngészőjében nyílna meg, ezért linkként csak
+  ott adod oda, ahol a felületen nincs beépített böngésző. Ha a teljes Studiót kéri, az a
+  `https://<site.host>/studio/?lap=<útvonal>&mod=teljes` cím, ugyanígy új fülön.
 
 ## A böngészőben nyitott Studio fülei
 
@@ -121,22 +125,23 @@ Studiót „Studio”-nak hívod, sosem „dev”-nek.
 ⚠ **Az éles oldal `<az oldal éles címe>/studio/` címe ma 404** (mérve 2026-09-25): a Studio még nincs kiadva az éles
 hosztra. Ne onnan próbáld, és ne mondd, hogy „a Studio nem működik".
 
-## Melyik böngésző: és miért NE kérdezz rá
+## Melyik böngésző: a beépített, kérdés nélkül
 
-⚠⚠ **ALAPÉRTELMEZÉS: a Cowork BEÉPÍTETT böngésző-panelje, a chat mellett.**
-A szerkesztő saját Chrome-ját (a **Claude in Chrome** eszközt, `claude-in-chrome`, ami a
-Chrome-ban saját **tab-csoportot** nyit) **CSAK akkor** használd, ha ő maga kéri („a
-Chrome-omban", „külön ablakban").
+⚠⚠ **ALAPÉRTELMEZÉS: a Claude Desktop BEÉPÍTETT böngészője, a chat mellett** (Coworkben ez a
+böngésző-panel). A Studio és az oldal minden lapja itt nyílik: a szerkesztő, az előnézet, az élő
+lap, a poszt és a cikk is. A tool-válaszok `browserHint` mezője ugyanezt mondja.
+Ha a szerkesztő a saját Chrome-ját kéri („a Chrome-omban", „külön ablakban"), a **Claude in
+Chrome** eszközzel (`claude-in-chrome`) dolgozol, ami a Chrome-ban saját **tab-csoportot** nyit.
 
 ⚠ **Mérve 2026-09-25 (tulajdonosi Cowork-teszt):** ez a lap korábban csak
 „böngésző-sávot" írt, eszköz nélkül, és az ügynök a Chrome tab-csoportjában nyitotta meg a
 Studiót. A szerkesztő így a chat mellől kiesett. Ez a szakasz ezért van.
 
-| amit nyitsz | beépített Cowork-panel (ALAPÉRTELMEZÉS) | saját Chrome (csak kérésre) |
+| amit nyitsz | beépített böngésző (alapértelmezés) | Claude in Chrome (ha a szerkesztő kéri) |
 |---|---|---|
 | `<site.host>` | ✅ | ✅ |
 
-⚠⚠ **BÖNGÉSZŐ-VÁLASZTÁSRA NE KÉRDEZZ RÁ.** Az alapértelmezés a panel. Ha a szerkesztő Chrome-ot
+⚠⚠ **A beépített böngészővel kezdesz, a böngésző választásáról nem kérdezel.** Ha a szerkesztő Chrome-ot
 kért és több böngésző van kapcsolva, vedd az elsőt, és **egy fél mondatban** mondd ki, melyiket.
 
 ## Belépés: amit a szerkesztőnek ELŐRE meg kell mondanod
