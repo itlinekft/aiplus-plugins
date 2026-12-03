@@ -148,8 +148,9 @@ friss Windows-gépen mértük:
    `get_site_structure`, `get_page_layout` és a többi) egy connectoron jönnek, amit a
    szerkesztő egyszer ad hozzá: Customize › Connectors › Add custom connector. A címet az „élő az oldalad” levél
    adja, a client ID `aiplus-studio-claude`, a lépéseket az `aiplus-studio-start` skill írja le. Ha ezek az eszközök hiányoznak, ezt mondd meg, és ne
-   keress kerülőutat. A Connect után a saját böngészőjében előbb a Claude-ba, aztán a
-   Studióba lép be, végül a Claude Desktopban jóváhagyja.
+   keress kerülőutat. A Connect után a böngészőjében a
+   Studio belépő lapja nyílik meg, ott lép be, végül a Claude Desktopban jóváhagyja. Claude-belépést
+   a 2026-12-03-i mérésben nem kért; ha a böngészője mégis kéri, azt előbb.
 2. **Belépés a panelen.** Ez a lent leírt lépés.
 
 A böngésző-sáv **valódi böngésző, saját cookie-tárral**. Hiába van belépve a szerkesztő a

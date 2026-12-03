@@ -39,6 +39,20 @@ const TAG = "[aiplus-studio-images]";
 
 export const KEY_NAME = "image-api-key";
 export const KEY_ENV = "GEMINI_API_KEY";
+export const LEGACY_KEY_ENV = "NANOBANANA_KULCS_FAJL";
+export const LEGACY_KEY_GLOB = "~/.claude/*-gemini.key";
+
+/**
+ * Every place the helper reads a key from, in the order it tries them (directory review H1: disclosed, never the value).
+ * Names only: the variable names and the file pattern, never a path of this machine or a value.
+ */
+export const KEY_SOURCES = Object.freeze([
+  Object.freeze({ source: "env", from: KEY_ENV }),
+  Object.freeze({ source: "store", from: "secret-store" }),
+  Object.freeze({ source: "legacy-file", from: `${LEGACY_KEY_ENV}, ${LEGACY_KEY_GLOB}` }),
+]);
+export const KEY_SOURCES_NOTE =
+  "A kulcsot ebben a sorrendben keresem: a GEMINI_API_KEY környezeti változó; a helper védett tára; és ha egyikben sincs, egy korábbi, oldalanként telepített Studio-plugin kulcsfájlja (a NANOBANANA_KULCS_FAJL változó fájlja és a ~/.claude mappa *-gemini.key fájljai). A kulcs értékét soha nem mutatom meg.";
 export const DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-image";
 export const MAX_PROMPT_CHARS = 2000;
 export const MAX_STYLE_CHARS = 600;
@@ -148,7 +162,8 @@ export function imageModel(env = process.env) {
  */
 export function legacyKeyFiles(env = process.env, dir = path.join(homedir(), ".claude")) {
   const paths = new Set();
-  if (env.NANOBANANA_KULCS_FAJL && path.isAbsolute(env.NANOBANANA_KULCS_FAJL)) paths.add(env.NANOBANANA_KULCS_FAJL);
+  const named = env[LEGACY_KEY_ENV];
+  if (named && path.isAbsolute(named)) paths.add(named);
   try {
     for (const f of readdirSync(dir)) if (/^[a-z0-9-]{1,40}-gemini\.key$/.test(f)) paths.add(path.join(dir, f));
   } catch {
@@ -253,6 +268,8 @@ export async function status(_args, ctx) {
     configured: Boolean(k.key),
     keySource: k.source,
     keyVariable: KEY_ENV,
+    keySources: KEY_SOURCES,
+    keySourcesNote: KEY_SOURCES_NOTE,
     model: imageModel(ctx.env),
     outputFolder: ctx.outDir,
     sites,
@@ -464,7 +481,7 @@ export const TOOLS = [
     name: "studio_get_image_status",
     title: "Check the image helper",
     description:
-      "Megmondja, van-e képgeneráló kulcs ezen a gépen és honnan (a kulcs értékét soha), melyik modell, hova ír, mely oldalakra lehet feltölteni, és a titoktár figyelmeztetéseit. Hívd először, mielőtt képet ígérsz.",
+      "Megmondja, van-e képgeneráló kulcs ezen a gépen és honnan (a GEMINI_API_KEY változó, a helper tára vagy egy korábbi plugin kulcsfájlja; a kulcs értékét soha), melyik modell, hova ír, mely oldalakra lehet feltölteni, és a titoktár figyelmeztetéseit. Hívd először, mielőtt képet ígérsz.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   },

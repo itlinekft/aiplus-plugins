@@ -13,49 +13,56 @@ Ha minden be van kötve, a Claude a „hogyan kezdjem?" kérdésre megnevezi az 
 - **Claude-csomag:** fizetős Claude-csomag (Pro, Max, Team vagy Enterprise).
 - **Program:** Claude Desktop Windows 11-re vagy macOS-re (<https://claude.ai/download>), vagy Claude Code (a telepítését lásd lent). Linuxon a Claude Code-dal használható.
 - **Az oldalad Studio-címe:** az „élő az oldalad" levélben áll, ilyen alakban: `https://<a Studio címe>/api/studio/mcp/`. Ha nincs meg, kérd az oldal üzemeltetőjétől.
-- **Node.js 18 vagy újabb, csak a képekhez és a Meta-kapuhoz:** <https://nodejs.org/>. A szövegek, cikkek és lapok szerkesztéséhez nem kell. Ha hiányzik, a kép- és a Meta-eszközök nem jelennek meg a Claude-ban, vagy a Claude azt írja, hogy a helyi szerver nem indult el. Telepítése után indítsd újra a Claude Desktopot. Hogy megvan-e: egy terminálban írd be, hogy `node --version`; 18-as vagy nagyobb főverziót kell kiírnia, például `v22.11.0`. A telepítője az egész gépre telepít, ezért céges gépen rendszergazdai jog kellhet hozzá.
+- **Csak a képekhez és a Meta-kapuhoz:** Node.js 18 vagy újabb a gépeden (lásd a Telepítés első lépését). A szövegek, cikkek és lapok szerkesztéséhez nem kell.
+- **Csak a képekhez:** egy saját Gemini API-kulcs a Google AI Studióból (<https://aistudio.google.com/apikey>), egy Google-fiókkal. A képgenerálást a Google a kulcs gazdájának számolja el, a Google saját feltételei szerint.
+- **Csak a Meta-kapuhoz:** egy Meta üzleti portfólió (<https://business.facebook.com>), benne a cég Facebook-oldala, és ha kell, az Instagram-fiókja; jog arra, hogy ott alkalmazást és rendszerfelhasználót hozz létre (<https://developers.facebook.com>). A lépéseket a `meta-kapu-beallitas` skill vezeti végig.
 - **Céges fiók:** a szervezet adminja engedélyezi a plugint, a marketplace-t és a csatlakozót.
 
 ### Mire készült, és mit mértünk
 
 | Felület | Szöveg, cikk, lap | Kép és Meta-kapu | Mérve |
 |---|---|---|---|
-| Claude Desktop, Cowork a saját gépeden | erre készült | erre készült, Node.js-szel | nem mértük: Windows 11-en csak a telepítés módját mértük, egy ideiglenes teszt-pluginnal (2026-11-19) |
-| Claude Code | erre készült | erre készült, Node.js-szel | nem mértük |
+| Claude Desktop, a Cowork fül, a saját gépeden | erre készült; a lapok szövegét a Cowork böngésző-paneljén szerkeszti | erre készült, Node.js-szel | Windows 11-en mérve (2026-12-03): telepítés, belépés, oldalválasztás, lapszerkesztés, cikk-kapu. A kép és a Meta-kapu: nem mértük |
+| Claude Desktop, a Chat fül | nem teszteltük: használd a Cowork fület | nem teszteltük | nem mértük |
+| Claude Code | a cikkekre és arra, amit a Studio-csatlakozó eszközei írnak (például keret, menü, cégadatok); a lapok szövegének szerkesztéséhez a Cowork panelje kell, az Claude Code-ban nincs | erre készült, Node.js-szel | Windows 11-en mérve (2026-12-03): a fiók csatlakozói és az oldalválasztás. A kép és a Meta-kapu: nem mértük |
 | Claude a böngészőben, Cowork a felhőben | nem tudjuk | nem: ezek a segédek a te gépeden futnak | nem mértük |
 
-A „Mérve" oszlop azt mondja, amit a plugin forrás-tárában a `docs/MEASURED.md` lap és az `aiplus-studio-start` skill: magát ezt a plugint még egy felületen sem telepítettük marketplace-ből.
+A „Mérve" oszlop azt mondja, amit a plugin forrás-tárában a `docs/MEASURED.md` lap és az `aiplus-studio-start` skill. macOS-en és Linuxon még nem mértük.
 
 ### Telepítés
 
-A menük neve az angol nyelvű Claude Desktop 2026. novemberi felülete szerint áll itt; magyar felületen és egy későbbi változatban eltérhet.
+A menük neve az angol nyelvű Claude Desktop 2026. decemberi felülete szerint áll itt; magyar felületen és egy későbbi változatban eltérhet.
 
 #### Claude Desktopban
 
-1. **A plugin.** Customize › Plugins › Add plugin › Add marketplace, írd be: `itlinekft/aiplus-plugins`, aztán telepítsd az AI+ Studio plugint.
-2. **Az oldal Studio-csatlakozója.** Customize › Connectors › Add › Add custom connector. Név: például „Cégnév Studio". Cím: a levélben kapott `https://<a Studio címe>/api/studio/mcp/`. Continue után a saját OAuth-klienst kéri („Use your own OAuth client"): a client ID `aiplus-studio-claude`, titkos kulcs nem kell, a végén Add.
-3. **Belépés, ebben a sorrendben.** A Connect gomb után a böngésződben előbb a Claude-fiókodba lépsz be, ha kéri, aztán a Studio belépő lapján a szerkesztői belépéseddel. Ott „Engedélyezem", végül „Open desktop app". Ha több oldalad van, mindegyikhez külön csatlakozót adsz hozzá.
-4. Kérdezd meg a Claude-tól: „hogyan kezdjem?". Az `aiplus-studio-start` skill végigvezet a többin.
+1. **Node.js, csak a képekhez és a Meta-kapuhoz.** Ha csak szöveget, cikket és lapot szerkesztesz, hagyd ki. Hogy megvan-e: egy terminálban írd be, hogy `node --version`; 18-as vagy nagyobb főverziót kell kiírnia, például `v22.11.0`. Ha nincs meg, telepítsd a <https://nodejs.org/> oldalról. A telepítője az egész gépre telepít, ezért céges gépen rendszergazdai jog kellhet hozzá. Utána indítsd újra a Claude Desktopot. Node.js nélkül a kép- és a Meta-eszközök nem jelennek meg, vagy a Claude azt írja, hogy a helyi szerver nem indult el; a szöveges munkát ez nem zavarja.
+2. **A plugin.** Customize › Plugins › Add plugin › Add marketplace, írd be: `itlinekft/aiplus-plugins`, aztán Sync. A Discover részben keresd meg az „AI+ Studio" plugint, és nyomd meg az „Add AI+ Studio" gombot. A „This plugin includes local MCP servers" ablak a két helyi segédet nevezi meg (`aiplus-studio-images`, `aiplus-studio-meta`): Continue. Ha a Claude azt írja, hogy „This marketplace is already added.", egy másik AI+ modul már felvette: ilyenkor a Manage marketplaces alatt, a marketplace More actions menüjében „Check for updates", különben a lista régi.
+3. **Az oldal Studio-csatlakozója.** Lehet, hogy már megvan a fiókodban: egy kolléga vagy a szervezet adminja felvehette, vagy te magad korábban. Előbb nézd meg a Customize › Connectors listát: ha az oldalad csatlakozója már ott van, azt használd, és csak a 4. lépés kell. Egy Team-szervezet ugyanazt a címet nem engedi még egyszer felvenni („A connector with this URL already exists in your organization."). Ha nincs ott: Add connector › Add custom connector. Név: például „Cégnév Studio". MCP server URL: a levélben kapott `https://<a Studio címe>/api/studio/mcp/`. Continue után a saját OAuth-klienst kéri („Use your own OAuth client"): a client ID `aiplus-studio-claude`, titkos kulcs nem kell, a végén Add. Ezt a második lapot még nem mértük.
+4. **Belépés.** A Connect gomb után a böngésződben a Studio belépő lapja nyílik meg: ott a szerkesztői belépéseddel lépsz be. Claude-belépést a mérésünkben nem kért; ha a te böngésződ mégis kéri, azt tedd meg előbb. Az engedélyező lap az `aiplus-studio-claude` klienst nevezi meg: „Engedélyezem", végül „Open desktop app". Ha több oldalad van, mindegyikhez külön csatlakozó tartozik.
+5. Nyiss egy új feladatot a **Cowork** fülön, és kérdezd meg a Claude-tól: „hogyan kezdjem?". A lapok szerkesztése a Cowork böngésző-paneljén megy; a Chat fület nem teszteltük. Ha más AI+ plugin is telepítve van, a Claude előbb megkérdezi, melyikkel kezdjen: válaszd az AI+ Studiót. Az `aiplus-studio-start` skill megkeresi a bekötött oldalaidat, és megkérdezi, melyikkel dolgozzatok.
 
 #### Claude Code-ban
 
-1. **Ha még nincs Claude Code:** a hivatalos telepítő, Node.js nélkül. macOS-en és Linuxon: `curl -fsSL https://claude.ai/install.sh | bash`. Windowson, PowerShellben: `irm https://claude.ai/install.ps1 | iex`; ehhez Windowson nem kell rendszergazdai jog. Leírás: <https://code.claude.com/docs/en/setup>.
-2. **A plugin,** egy paranccsal: `claude plugin install aiplus-studio --marketplace itlinekft/aiplus-plugins`. A `--marketplace` kapcsolót a 2.1.335-ös Claude Code ismeri; hogy melyik változat óta, nem tudjuk. Ha a te változatod nem ismeri, frissítsd (`claude update`), vagy két lépésben: `claude plugin marketplace add itlinekft/aiplus-plugins`, aztán `claude plugin install aiplus-studio@aiplus-plugins`.
-3. **Az oldal Studio-csatlakozója.** A Claude-fiókod csatlakozói megjelenhetnek maguktól is, ezt még nem mértük. Ha nem jelennek meg: `claude mcp add --transport http --scope user --client-id aiplus-studio-code --callback-port 48160 cegnev-studio https://<a Studio címe>/api/studio/mcp/`.
-4. **Belépés:** a Claude Code-ban írd be: `/mcp`, válaszd ki a csatlakozót, majd Authenticate. A böngészőben ugyanaz a sorrend, mint fent a 3. lépésben.
-5. Kérdezd meg a Claude-tól: „hogyan kezdjem?".
+1. **Ha még nincs Claude Code:** a hivatalos telepítő, Node.js nélkül. macOS-en és Linuxon: `curl -fsSL https://claude.ai/install.sh | bash`. Windowson, PowerShellben: `irm https://claude.ai/install.ps1 | iex`; ehhez Windowson nem kell rendszergazdai jog. Leírás: <https://code.claude.com/docs/en/setup>. Windowson a `claude` parancs a `%USERPROFILE%\.local\bin` mappába kerül. Ha a PowerShell azt írja, hogy a `claude` nem ismert parancs, ez a mappa nincs a felhasználói PATH-on: vedd fel rá, és nyiss új ablakot.
+2. **A plugin,** egy paranccsal: `claude plugin install aiplus-studio --marketplace itlinekft/aiplus-plugins`. A `--marketplace` kapcsolót a 2.1.332-es és a 2.1.335-ös Claude Code ismeri; hogy melyik változat óta, nem tudjuk. Ha a te változatod nem ismeri, frissítsd (`claude update`), vagy két lépésben: `claude plugin marketplace add itlinekft/aiplus-plugins`, aztán `claude plugin install aiplus-studio@aiplus-plugins`.
+3. **Az oldal Studio-csatlakozója.** Ha a claude.ai-fiókodon már van Studio-csatlakozó (például Claude Desktopban felvetted, lásd fent a 3. lépést), és a Claude Code ezzel a fiókkal van belépve (`/login`, „Claude account with subscription"), a fiók Studio-csatlakozói maguktól megjelennek a `/mcp` listán, a „claude.ai" részben: nem kell hozzáadni őket. Ezt 2026-12-03-án mértük, Windows 11-en, a 2.1.335-ös Claude Code-dal. Ha a fiókodon még nincs ilyen csatlakozó, vagy a `/mcp` nem mutatja, add hozzá oldalanként: `claude mcp add --transport http --scope user --client-id aiplus-studio-code --callback-port 48160 cegnev-studio https://<a Studio címe>/api/studio/mcp/`. Ezt az utat még nem mértük. Egy átjáróval (`ANTHROPIC_BASE_URL`) futó, a claude.ai-fiókkal soha be nem lépett Claude Code-ban a fiók csatlakozói nem töltődtek be (mérve); hogy átjáróval, de belépés után betöltődnek-e, nem mértük.
+4. **Belépés, ha a 3. lépésben magad adtad hozzá:** a Claude Code-ban írd be: `/mcp`, válaszd ki a csatlakozót, majd Authenticate. A böngészőben ugyanúgy, mint fent, Claude Desktopban a 4. lépésben.
+5. **Node.js, csak a képekhez és a Meta-kapuhoz:** ugyanúgy, mint fent, Claude Desktopban az 1. lépésben; utána indítsd újra a Claude Code-ot.
+6. Indítsd el a Claude Code-ot egy mappában (`claude`), és kérdezd meg: „hogyan kezdjem?". A cikkeket és a csatlakozó eszközeivel írt részeket itt is szerkesztheted; a lapok szövegéhez a Cowork panelje kell.
 
 #### Több gép egy cégnél
 
 Team vagy Enterprise csomagnál a cég rendszergazdája a Claude Code-ot központilag is beállíthatja, a managed settingsben: az `extraKnownMarketplaces` felveszi az `itlinekft/aiplus-plugins` marketplace-t, az `enabledPlugins` bekapcsolja az `aiplus-studio@aiplus-plugins` plugint minden gépen (<https://code.claude.com/docs/en/plugins/org>). Ez a Claude Code beállítása; ezt nem mértük. A Studio-csatlakozót és a belépést ettől még mindenki maga adja hozzá, oldalanként, a fenti lépések szerint.
 
-Mérve eddig: a marketplace-ből telepítés és a több csatlakozó közti választás egy ideiglenes teszt-pluginnal, 2026-11-19-én, Windows 11-en, Coworkben. Magát ezt a plugint marketplace-ből még nem teszteltük.
+Mérve eddig: 2026-11-19-én a telepítés módja és a több csatlakozó közti választás, egy ideiglenes teszt-pluginnal. 2026-12-03-án maga ez a plugin, Windows 11-en: Claude Desktopban, Coworkben a marketplace-ből telepítés, a belépés, az oldalválasztás, egy lap mentése a piszkozatba, a cikk-kapu és egy referencia jóváhagyása; Claude Code-ban a fiók csatlakozói és az oldalválasztás. Nem mértük: macOS, Linux, a kép, a Meta-kapu, a böngészős Claude és a felhős Cowork.
 
 Frissítés: Claude Desktopban a marketplace menüjében „Check for updates", Claude Code-ban `claude plugin update aiplus-studio`.
 
 ### Az első kép és az első Meta-beállítás
 
 A kulcsot, a tokent és az oldal jóváhagyását a segéd egy terminálablakban kéri a gépeden, nem a chatben: Windowson egy parancssor-ablakban, macOS-en a Terminalban, Linuxon az alapértelmezett terminálban (`x-terminal-emulator`). macOS-en az első alkalommal a rendszer megkérdezi, hogy a Claude vezérelheti-e a Terminalt: ezt engedélyezd, különben az ablak nem nyílik meg. Ha az ablak nem nyílik meg, a Claude kiírja a parancsot, és azt egy terminálban te futtatod.
+
+A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környezeti változó, ha be van állítva; a saját, védett tára; és ha egyikben sincs, egy korábbi, oldalanként telepített Studio-plugin kulcsfájlja, hogy az átállás után se kelljen újra beírni: a `NANOBANANA_KULCS_FAJL` változóban megadott fájl, és a `~/.claude` mappa `*-gemini.key` fájljai. Ha a régi fájlokban egyetlen kulcs van, azt használja; ha több különböző, egyiket sem, és a szerkesztő egy ablakban választ. A `studio_get_image_status` válasza megmondja, honnan jött a kulcs, az értékét soha. A régi fájlból a kulcsot a segéd `migrate` művelete teszi át a védett tárba, a te igened után.
 
 ### Mit küld és mit tölt le
 
@@ -73,6 +80,10 @@ A kulcsot, a tokent és az oldal jóváhagyását a segéd egy terminálablakban
 - **„Nincs bekötött Studio":** a csatlakozó hiányzik, vagy nem vagy belépve. Nézd meg a Customize › Connectors alatt, és lépj be újra.
 - **Hiányoznak a kép- vagy a Meta-eszközök:** nincs Node.js, vagy a telepítése után nem indult újra a Claude Desktop. Claude Code-ban a `/mcp` mutatja a helyi szerverek állapotát, a `claude doctor` pedig a telepítését.
 - **Nem nyílt meg az ablak:** a Claude kiírja a parancsot, nyiss egy terminált, és futtasd.
+- **„This marketplace is already added.":** a marketplace már fent van. Manage marketplaces › More actions › Check for updates, aztán a Discover részben keresd az AI+ Studiót.
+- **„A connector with this URL already exists in your organization.":** a csatlakozó már megvan a szervezetedben. Keresd meg a Customize › Connectors listán, és nyomd meg a Connect gombot.
+- **Windowson a `claude` nem ismert parancs:** a `%USERPROFILE%\.local\bin` mappa nincs a PATH-on. Vedd fel, és nyiss új ablakot.
+- **Claude Code-ban a `/mcp` nem mutat Studio-csatlakozót:** a `claude auth status` megmutatja, be vagy-e lépve a claude.ai-fiókoddal. Ha nem, `/login`. Ha be vagy lépve, de a fiókodon nincs Studio-csatlakozó, vagy a Claude Code átjárón át éri el a modellt (`ANTHROPIC_BASE_URL`), add hozzá a csatlakozót a `claude mcp add` paranccsal (Telepítés, Claude Code, 3. lépés).
 - **„Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi.":** Check for updates, aztán új feladat. Ha ezután is ezt írja, az oldal üzemeltetője állítja át a Studiót.
 - **Nem adható hozzá a marketplace:** céges fiókban az admin engedélyezi. Nézd meg, hogy pontosan `itlinekft/aiplus-plugins` áll-e.
 
@@ -82,13 +93,16 @@ A kulcsot, a tokent és az oldal jóváhagyását a segéd egy terminálablakban
 - **Egy oldal Meta-tokenje ezen a gépen:** kérd a Claude-ot, hogy vegye le az oldalt a Meta-kapuról (`studio_remove_meta_site`), és az ablakban erősítsd meg. A token a Meta oldalán ettől még érvényes, és nem jár le: a Meta üzleti beállításaiban vond vissza.
 - **A Gemini-kulcs:** a Google AI Studióban vond vissza.
 - **Minden, amit a segédek a gépeden tárolnak** (a kulcs, a tokenek, a jóváhagyott oldalak): töröld az `aiplus-studio-images` és az `aiplus-studio-meta` mappát (Windowson a `%LOCALAPPDATA%`, macOS-en és Linuxon a `~/.config` alatt). Ha kulcstartót állítottál be, ott az `aiplus-studio` bejegyzéseket is töröld.
+- **A régi kulcsfájl:** ha egy korábbi Studio-pluginból maradt, és már nem kell, töröld a `~/.claude` mappa `*-gemini.key` fájlját, és ha beállítottad, a `NANOBANANA_KULCS_FAJL` változót.
 - **A generált képek:** a Képek mappádban az `aiplus-studio` mappa.
+- **A Terminal vezérlése macOS-en:** System Settings › Privacy & Security › Automation, a Claude alatt kapcsold ki a Terminalt.
+- **A Node.js:** ha csak ehhez telepítetted, és más program nem használja, eltávolíthatod. Windowson: Gépház › Alkalmazások › Telepített alkalmazások, Node.js, Eltávolítás. macOS-en úgy, ahogy telepítetted (Homebrew-val `brew uninstall node`; a nodejs.org telepítőjénél a nodejs.org leírása szerint).
 
 ### Példák
 
 - „Írj egy cikket az új szolgáltatásunkról, és mutasd meg a kész-jelentést."
 - „Nézd át a nyitólap szövegét, és javítsd a hangnemet."
-- „Készíts képet a cikkhez, alt-szöveggel, a piszkozatba."
+- „A nyitólap bevezető szövegének végére írd be ezt a mondatot: …, és mentsd a piszkozatba."
 
 ### Licenc
 
@@ -105,49 +119,56 @@ When everything is connected, Claude answers "how do I start?" by naming your si
 - **Claude plan:** a paid Claude plan (Pro, Max, Team or Enterprise).
 - **App:** Claude Desktop on Windows 11 or macOS (<https://claude.ai/download>), or Claude Code (see its install below). On Linux, use Claude Code.
 - **Your site's Studio address:** it is in the "your website is live" email, in this form: `https://<Studio host>/api/studio/mcp/`. If you do not have it, ask the site's operator.
-- **Node.js 18 or later, only for images and the Meta door:** <https://nodejs.org/>. Editing text, articles and pages does not need it. Without it, the image and Meta tools do not appear in Claude, or Claude says the local server did not start. Restart Claude Desktop after installing it. To check it: in a terminal, type `node --version`; it should print major version 18 or later, for example `v22.11.0`. Its installer installs for the whole machine, so on a company computer it may need administrator rights.
+- **Only for images and the Meta door:** Node.js 18 or later on your computer (see the first install step). Editing text, articles and pages does not need it.
+- **Only for images:** a Gemini API key of your own from Google AI Studio (<https://aistudio.google.com/apikey>), with a Google account. Google bills image generation to the key's owner, under Google's own terms.
+- **Only for the Meta door:** a Meta business portfolio (<https://business.facebook.com>) holding the company's Facebook Page (and its Instagram account, if needed). You also need the right to create an app and a system user there (<https://developers.facebook.com>). The `meta-kapu-beallitas` skill walks you through it.
 - **Company account:** the organisation admin allows the plugin, the marketplace and the connector.
 
 ### What it is designed for, and what we measured
 
 | Surface | Text, articles, pages | Images and the Meta door | Measured |
 |---|---|---|---|
-| Claude Desktop, Cowork on your own computer | designed for it | designed for it, with Node.js | not measured: on Windows 11 only the install mechanism, with a temporary test plugin (2026-11-19) |
-| Claude Code | designed for it | designed for it, with Node.js | not measured |
+| Claude Desktop, the Cowork tab, on your own computer | designed for it; page text is edited in Cowork's browser pane | designed for it, with Node.js | measured on Windows 11 (2026-12-03): install, sign-in, choosing the site, a page edit, the article gate. Images and the Meta door: not measured |
+| Claude Desktop, the Chat tab | not tested: use the Cowork tab | not tested | not measured |
+| Claude Code | designed for articles and for what the Studio connector's tools write (the frame, the menu, company details, for example); editing page text needs the Cowork pane, which Claude Code does not have | designed for it, with Node.js | measured on Windows 11 (2026-12-03): the account's connectors and choosing the site. Images and the Meta door: not measured |
 | Claude in the browser, Cowork in the cloud | not known | no: these helpers run on your computer | not measured |
 
-The "Measured" column says what `docs/MEASURED.md` in the plugin's source repository and the `aiplus-studio-start` skill say: this plugin itself has not been installed from the marketplace on any surface yet.
+The "Measured" column says what `docs/MEASURED.md` in the plugin's source repository and the `aiplus-studio-start` skill say. macOS and Linux are not measured yet.
 
 ### Install
 
-The menu names below are those of the English Claude Desktop as of November 2026; a Hungarian interface or a later version may differ.
+The menu names below are those of the English Claude Desktop as of December 2026; a Hungarian interface or a later version may differ.
 
 #### In Claude Desktop
 
-1. **The plugin.** Customize › Plugins › Add plugin › Add marketplace, enter `itlinekft/aiplus-plugins`, then install AI+ Studio.
-2. **Your site's Studio connector.** Customize › Connectors › Add › Add custom connector. Name: for example "Company Studio". Address: the `https://<Studio host>/api/studio/mcp/` from the email. After Continue it asks for your own OAuth client ("Use your own OAuth client"): the client ID is `aiplus-studio-claude`, no client secret. Add.
-3. **Sign in, in this order.** Connect. In your browser, first sign in to your Claude account if it asks, then on the Studio's sign-in page with your editor login. There, "Engedélyezem" (allow), and finally "Open desktop app". With several sites, add one connector for each.
-4. Ask Claude: "how do I start?". The `aiplus-studio-start` skill walks you through the rest.
+1. **Node.js, only for images and the Meta door.** If you only edit text, articles and pages, skip it. To check it: in a terminal, type `node --version`; it should print major version 18 or later, for example `v22.11.0`. If it is missing, install it from <https://nodejs.org/>. Its installer installs for the whole machine, so on a company computer it may need administrator rights. Then restart Claude Desktop. Without Node.js the image and Meta tools do not appear, or Claude says the local server did not start; text work is not affected.
+2. **The plugin.** Customize › Plugins › Add plugin › Add marketplace, enter `itlinekft/aiplus-plugins`, then Sync. Under Discover, find "AI+ Studio" and press "Add AI+ Studio". The "This plugin includes local MCP servers" dialog names the two local helpers (`aiplus-studio-images`, `aiplus-studio-meta`): Continue. If Claude says "This marketplace is already added.", another AI+ module added it: then use "Check for updates" in that marketplace's More actions menu under Manage marketplaces, or the list stays stale.
+3. **Your site's Studio connector.** It may already be on your account: a colleague or the organisation admin may have added it, or you did earlier. First look at the Customize › Connectors list: if your site's connector is already there, use it and go to step 4. A Team organisation does not accept the same address twice ("A connector with this URL already exists in your organization."). If it is not there: Add connector › Add custom connector. Name: for example "Company Studio". MCP server URL: the `https://<Studio host>/api/studio/mcp/` from the email. After Continue it asks for your own OAuth client ("Use your own OAuth client"): the client ID is `aiplus-studio-claude`, no client secret. Add. This second page is not measured yet.
+4. **Sign in.** Connect opens the Studio's sign-in page in your browser: sign in there with your editor login. In our measurement no Claude sign-in was asked; if your browser does ask, do that first. The consent page names the client `aiplus-studio-claude`: "Engedélyezem" (allow), and finally "Open desktop app". With several sites, each has a connector of its own.
+5. Open a new task in the **Cowork** tab and ask Claude: "how do I start?". Pages are edited in Cowork's browser pane; the Chat tab is not tested. If other AI+ plugins are installed, Claude first asks which one to start: choose AI+ Studio. The `aiplus-studio-start` skill finds your connected sites and asks which one to work on.
 
 #### In Claude Code
 
-1. **If you do not have Claude Code yet:** the official installer, no Node.js needed. On macOS and Linux: `curl -fsSL https://claude.ai/install.sh | bash`. On Windows, in PowerShell: `irm https://claude.ai/install.ps1 | iex`; on Windows it does not need administrator rights. Guide: <https://code.claude.com/docs/en/setup>.
-2. **The plugin,** in one command: `claude plugin install aiplus-studio --marketplace itlinekft/aiplus-plugins`. Claude Code 2.1.335 knows the `--marketplace` option; since which version, we do not know. If yours does not, update it (`claude update`), or use two steps: `claude plugin marketplace add itlinekft/aiplus-plugins`, then `claude plugin install aiplus-studio@aiplus-plugins`.
-3. **Your site's Studio connector.** Your Claude account's connectors may appear by themselves; that is not measured yet. If they do not: `claude mcp add --transport http --scope user --client-id aiplus-studio-code --callback-port 48160 company-studio https://<Studio host>/api/studio/mcp/`.
-4. **Sign in:** type `/mcp` in Claude Code, pick the connector, then Authenticate. In the browser, the order is the same as in step 3 above.
-5. Ask Claude: "how do I start?".
+1. **If you do not have Claude Code yet:** the official installer, no Node.js needed. On macOS and Linux: `curl -fsSL https://claude.ai/install.sh | bash`. On Windows, in PowerShell: `irm https://claude.ai/install.ps1 | iex`; on Windows it does not need administrator rights. Guide: <https://code.claude.com/docs/en/setup>. On Windows the `claude` command goes into `%USERPROFILE%\.local\bin`. If PowerShell says `claude` is not recognized, that folder is not on your user PATH: add it and open a new window.
+2. **The plugin,** in one command: `claude plugin install aiplus-studio --marketplace itlinekft/aiplus-plugins`. Claude Code 2.1.332 and 2.1.335 know the `--marketplace` option; since which version, we do not know. If yours does not, update it (`claude update`), or use two steps: `claude plugin marketplace add itlinekft/aiplus-plugins`, then `claude plugin install aiplus-studio@aiplus-plugins`.
+3. **Your site's Studio connector.** If your claude.ai account already has a Studio connector (you added it in Claude Desktop, for example, see step 3 above) and Claude Code is signed in with that account (`/login`, "Claude account with subscription"), the account's Studio connectors appear in the `/mcp` list by themselves, under "claude.ai": you do not add them. Measured on 2026-12-03, on Windows 11, with Claude Code 2.1.335. If your account has no such connector yet, or `/mcp` does not show it, add one per site: `claude mcp add --transport http --scope user --client-id aiplus-studio-code --callback-port 48160 company-studio https://<Studio host>/api/studio/mcp/`. That route is not measured yet. In a Claude Code that ran through a gateway (`ANTHROPIC_BASE_URL`) and had never signed in to claude.ai, the account's connectors did not load (measured); whether they load through a gateway after a sign-in is not measured.
+4. **Sign in, if you added it yourself in step 3:** type `/mcp` in Claude Code, pick the connector, then Authenticate. In the browser, as in step 4 of Claude Desktop above.
+5. **Node.js, only for images and the Meta door:** as in step 1 of Claude Desktop above; then restart Claude Code.
+6. Start Claude Code in a folder (`claude`) and ask: "how do I start?". Articles and what the connector's tools write can be edited here too; page text needs the Cowork pane.
 
 #### Many machines in one company
 
 On a Team or Enterprise plan the company admin can set up Claude Code centrally, in managed settings: `extraKnownMarketplaces` adds the `itlinekft/aiplus-plugins` marketplace and `enabledPlugins` turns on `aiplus-studio@aiplus-plugins` on every machine (<https://code.claude.com/docs/en/plugins/org>). This is a Claude Code setting; we have not measured it. Each person still adds the Studio connector and signs in, one per site, as above.
 
-Measured so far: installing from a marketplace and choosing between several connectors, with a temporary test plugin, on 2026-11-19, on Windows 11, in Cowork. This plugin itself has not been installed from the marketplace yet: not tested yet.
+Measured so far: on 2026-11-19 the install mechanism and choosing between several connectors, with a temporary test plugin. On 2026-12-03 this plugin itself, on Windows 11: in Claude Desktop, in Cowork, the marketplace install, the sign-in, choosing the site, saving a page to the draft, the article gate and approving a reference; in Claude Code the account's connectors and choosing the site. Not measured: macOS, Linux, images, the Meta door, Claude in the browser and Cowork in the cloud.
 
 Update: in Claude Desktop use "Check for updates" in the marketplace menu; in Claude Code, `claude plugin update aiplus-studio`.
 
 ### The first image and the first Meta setup
 
 The helper asks for the key, the token and the site's confirmation in a terminal window on your machine, never in the chat: a command prompt window on Windows, Terminal on macOS, the default terminal on Linux (`x-terminal-emulator`). On macOS the system asks the first time whether Claude may control Terminal: allow it, or the window does not open. If the window does not open, Claude prints the command for you to run in a terminal.
+
+The image helper looks for the key in this order: the `GEMINI_API_KEY` environment variable, if it is set; its own protected store; and if neither has one, the key file of an earlier per-site Studio plugin, so that a person moving over need not enter it again: the file named in the `NANOBANANA_KULCS_FAJL` variable, and the `*-gemini.key` files in the `~/.claude` folder. If the old files hold exactly one key, it uses that one. If they hold several different keys, it uses none: the editor chooses in a window. The `studio_get_image_status` answer says where the key came from, never its value. The helper's `migrate` action moves the key from the old file into the protected store, after your yes.
 
 ### What it sends and fetches
 
@@ -165,6 +186,10 @@ The helper asks for the key, the token and the site's confirmation in a terminal
 - **"No Studio connected":** the connector is missing or not signed in. Check Customize › Connectors and sign in again.
 - **The image or Meta tools are missing:** Node.js is not installed, or Claude Desktop was not restarted after installing it. In Claude Code, `/mcp` shows the local servers' state and `claude doctor` checks the install.
 - **The window did not open:** Claude prints the command; open a terminal and run it.
+- **"This marketplace is already added.":** the marketplace is there already. Manage marketplaces › More actions › Check for updates, then find AI+ Studio under Discover.
+- **"A connector with this URL already exists in your organization.":** the connector already exists in your organisation. Find it in the Customize › Connectors list and press Connect.
+- **On Windows, `claude` is not recognized:** `%USERPROFILE%\.local\bin` is not on your PATH. Add it and open a new window.
+- **In Claude Code, `/mcp` shows no Studio connector:** `claude auth status` shows whether you are signed in with your claude.ai account. If not, `/login`. If you are signed in but your account has no Studio connector, or Claude Code reaches the model through a gateway (`ANTHROPIC_BASE_URL`), add the connector with `claude mcp add` (Install, Claude Code, step 3).
 - **"Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi."** (this Studio is not set up for the shared plugin yet, or your plugin is old): Check for updates, then start a new task. If it still says so, the site's operator switches the Studio over.
 - **The marketplace cannot be added:** on a company account the admin allows it. Check that it reads exactly `itlinekft/aiplus-plugins`.
 
@@ -174,13 +199,16 @@ The helper asks for the key, the token and the site's confirmation in a terminal
 - **One site's Meta token on this machine:** ask Claude to remove the site from the Meta door (`studio_remove_meta_site`) and confirm in the window. The token is still valid at Meta and does not expire: revoke it in Meta's business settings.
 - **The Gemini key:** revoke it in Google AI Studio.
 - **Everything the helpers store on your machine** (the key, the tokens, the confirmed sites): delete the `aiplus-studio-images` and `aiplus-studio-meta` folders (under `%LOCALAPPDATA%` on Windows, `~/.config` on macOS and Linux). If you set up the keyring, delete its `aiplus-studio` entries too.
+- **The old key file:** if one is left from an earlier Studio plugin and you no longer need it, delete the `*-gemini.key` file in the `~/.claude` folder, and the `NANOBANANA_KULCS_FAJL` variable if you set it.
 - **Generated images:** the `aiplus-studio` folder in your Pictures folder.
+- **Terminal control on macOS:** System Settings › Privacy & Security › Automation, turn off Terminal under Claude.
+- **Node.js:** if you installed it only for this and no other program uses it, you may remove it. On Windows: Settings › Apps › Installed apps, Node.js, Uninstall. On macOS, the way you installed it (with Homebrew, `brew uninstall node`; with the nodejs.org installer, as nodejs.org describes).
 
 ### Example prompts
 
 - "Write an article about our new service and show me the finish report."
 - "Review the home page text and fix the tone."
-- "Make an image for the article, with alt text, into the draft."
+- "At the end of the home page's intro text, add this sentence: …, and save it to the draft."
 
 ### Licence
 

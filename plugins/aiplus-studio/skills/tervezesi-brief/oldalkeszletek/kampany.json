@@ -1,12 +1,12 @@
 {
-  "$comment": "Starting template #7 (research 11 §5): the campaign landing and the social kit, used next to every other template. The campaign landing is an l2-solution page until STB-104 brings its own template; the form it leads to is the site's Kapcsolat or Belépés page, because l2-solution allows no core form. Social sizes are [S] in research 11 §4.2 §6: re-check against Meta's and LinkedIn's own pages before a paid campaign.",
+  "$comment": "Starting template #7: the campaign landing and the social kit, used next to every other template. The campaign landing is an l2-solution page until a campaign template of its own exists; the form it leads to is the site's Kapcsolat or Belépés page, because l2-solution allows no core form. Social sizes come from a secondary source: re-check against Meta's and LinkedIn's own pages before a paid campaign.",
   "schema": 1,
   "id": "kampany",
   "nev": "Kampány-landing és közösségi készlet",
   "ugyfeltipus": "bármelyik sablon mellé: egy kampány, egy rendezvény vagy egy ajánlat hirdetéséhez",
   "allapot": "beta",
   "kivulEsik": [
-    "közösségi bejegyzések közzététele és ütemezése (hamarosan, STB-104)"
+    "közösségi bejegyzések közzététele és ütemezése"
   ],
   "lapok": [
     {

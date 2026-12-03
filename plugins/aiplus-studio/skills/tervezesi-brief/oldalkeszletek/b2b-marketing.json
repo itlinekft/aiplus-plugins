@@ -1,5 +1,5 @@
 {
-  "$comment": "Starting template #4 (research 11 §5): the marketing site of a B2B firm of about fifty people, edited by its marketing person. Pages in menu order; `ut` is the page path (`<x>` = one page per item); `sablon` is a core template key or `cikk`; `szakaszok` are ids from ../szakasz-szotar.json, top to bottom; `kivulEsik` lists what the set leaves out on purpose. The Studio checks it in its source repository.",
+  "$comment": "Starting template #4: the marketing site of a B2B firm of about fifty people, edited by its marketing person. Pages in menu order; `ut` is the page path (`<x>` = one page per item); `sablon` is a core template key or `cikk`; `szakaszok` are ids from ../szakasz-szotar.json, top to bottom; `kivulEsik` lists what the set leaves out on purpose. The Studio checks it in its source repository.",
   "schema": 1,
   "id": "b2b-marketing",
   "nev": "B2B cég marketingoldala",

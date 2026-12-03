@@ -1,5 +1,5 @@
 {
-  "$comment": "Starting template #3 (research 11 §5): a small local service firm (a few people, one city), first drawn for the invented demo tenant of the full journey. Four content pages plus the two legal pages the Studio writes. Use it with kampany.json for the post visuals. The Studio checks it in its source repository.",
+  "$comment": "Starting template #3: a small local service firm (a few people, one city), first drawn for the invented demo tenant of the full journey. Four content pages plus the two legal pages the Studio writes. Use it with kampany.json for the post visuals. The Studio checks it in its source repository.",
   "schema": 1,
   "id": "kkv-szolgaltato",
   "nev": "Helyi szolgáltató kisvállalkozás",

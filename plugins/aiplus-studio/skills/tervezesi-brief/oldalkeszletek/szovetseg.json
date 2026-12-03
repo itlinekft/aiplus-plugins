@@ -1,5 +1,5 @@
 {
-  "$comment": "Starting template #5 (research 11 §5): an association or trade body. A member portal or login area is out of scope: the Studio is a marketing site, so the site links out to the existing member system. Pages in menu order; see b2b-marketing.json for the field meanings.",
+  "$comment": "Starting template #5: an association or trade body. A member portal or login area is out of scope: the Studio is a marketing site, so the site links out to the existing member system. Pages in menu order; see b2b-marketing.json for the field meanings.",
   "schema": 1,
   "id": "szovetseg",
   "nev": "Egyesület, szakmai szövetség",
