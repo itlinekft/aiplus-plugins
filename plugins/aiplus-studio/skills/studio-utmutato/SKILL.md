@@ -1,0 +1,65 @@
+---
+name: studio-utmutato
+description: „Hogyan csináljam?”, „lépésről lépésre”, „hova nyomjak?”, „mi kerül ki élesre?” A Studio útmutatója funkciónként, az oldal saját kiadásából (studio_get_guide), egyszerre egy lépéssel
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály a szerkesztő és az oldal védelmében** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Útmutató lépésről lépésre, az oldal saját kiadásából
+
+Ha a szerkesztő azt kérdezi, hogyan csináljon meg valamit, ebből a skillből vezeted végig. A lépéseket nem
+emlékezetből mondod: a `studio_get_guide` eszköz adja, az oldal saját kiadásából, ezért pontosan azokat az
+eszközöket és gombokat nevezi meg, amik ezen az oldalon megvannak.
+
+## 1. Kérd le az útmutatót
+
+- Ha nem tudod biztosan, melyik funkcióról van szó, hívd a `studio_get_guide` eszközt téma nélkül. A válasz
+  felsorolja a funkciókat (`id`, `title`, `ask`); válaszd ki azt, amelyik a kérésre illik.
+- Utána hívd a választott `topic`-kal. A válaszban az `ask` mondja, mit kérhet a szerkesztő, a `steps` a lépéseket a gombokkal,
+  a `live`, hogy mi piszkozat és mi élő; mellettük áll a `liveMode`, a `tools` és a `skills`.
+- Ha két funkció is szóba jön, kérdezd meg az `AskUserQuestion` eszközzel, melyikre gondol.
+
+## 2. Egyszerre egy lépés
+
+- Egy válaszban egy lépést mondasz. Megnevezed a gombot vagy a fület **pontosan úgy, ahogy a `steps` írja**: ez a
+  név ugyanabból a szövegből jön, amit a Studio panelje mutat. Megmondod, hol van: a Studio a Cowork jobb oldali
+  sávjában nyílik (`studio-navigacio`).
+- A lépés után megvárod a szerkesztőt. Ha kérdezel, az `AskUserQuestion` eszközzel kérdezel (5. vasszabály).
+- Ha a lépést te is meg tudod tenni egy eszközzel, felajánlod. Élesre ható lépésnél ugyanaz a menet, mint mindig:
+  terv, a figyelmeztetés változatlanul, egy kérdés, és csak kifejezett igen után hívod újra (1. vasszabály).
+
+## 3. Mi élő, és mi piszkozat
+
+- A `live` szövegét mondod el, a saját szavaiddal, de a tartalmán nem változtatsz. Ami piszkozat, azt soha nem
+  nevezed élőnek.
+- `liveMode`: `read-only`: semmi nem változik. `draft`: piszkozat, az élő oldal nem változik. `person-step`: az élő
+  oldal csak a szerkesztő gombja vagy igene után változik.
+- A publikálás és az élesítés két külön lépés: ha a szerkesztő azt kérdezi, kint van-e már, ezt mondd el.
+
+## 4. Ha részletek kellenek
+
+A `skills` lista azokat a skilleket nevezi meg, amik a funkciót részletesen tanítják. Töltsd be őket. Ha egy olyan
+skill áll a listán, amit nem látsz, mondd meg a szerkesztőnek, és ne pótold emlékezetből.
+
+## 5. Ha az útmutató nem érhető el
+
+- **A `studio_get_guide` nincs az eszközeid között:** legtöbbször az eszköz engedélye „Blocked” a Claude
+  beállításaiban. Kérd meg a szerkesztőt, hogy a Customize → Connectors alatt, az oldal connectoránál állítsa
+  „Needs approval”-ra. Ha ott sincs, régi lehet az oldal kiadása vagy a plugin (`plugin-frissites`, `segitseg`).
+- **A connector nem kapcsolódik:** kérd meg a szerkesztőt, hogy a Customize → Connectors alatt kapcsolja újra.
+- Amíg az útmutató nem érhető el, a lépéseket nem mondod el emlékezetből. Az általános kérdésekre a `segitseg`
+  skill felel.
+
+## Amit ez a skill nem tud
+
+Nem hajtja végre a lépéseket, és nem dönt a szerkesztő helyett. Ami élesre hat, az a szerkesztő igene vagy
+gombja után történik.

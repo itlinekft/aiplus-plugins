@@ -4,7 +4,7 @@ Plugin a Claude-hoz: egy AI+ Studio oldal szerkesztése a saját Claude-odban. M
 
 ## Magyarul
 
-Az AI+ Studio plugin skilleket ad a Claude-nak az oldal szövegeihez, a cikkekhez, a hangnemhez, a képekhez és a közösségi posztokhoz. Nem tárol cégadatot: hogy melyik oldalon dolgozik, azt a bejelentkezett Studio-csatlakozók döntik el, a szabályokat és a listákat az oldal Studiója adja. Publikálni mindig a szerkesztő publikál.
+Az AI+ Studio plugin skilleket ad a Claude-nak az oldal szövegeihez, a cikkekhez, a hangnemhez, a képekhez és a közösségi posztokhoz. Nem tárol cégadatot: hogy melyik oldalon dolgozik, azt a bejelentkezett Studio-csatlakozók döntik el, a szabályokat és a listákat az oldal Studiója adja. A Claude csak a te kifejezett igened után tesz közzé valamit, vagy küld ki posztot.
 
 Ha minden be van kötve, a Claude a „hogyan kezdjem?" kérdésre megnevezi az oldaladat, és onnan a szövegeidet szerkeszti.
 
@@ -24,7 +24,7 @@ Ha minden be van kötve, a Claude a „hogyan kezdjem?" kérdésre megnevezi az 
 |---|---|---|---|
 | Claude Desktop, a Cowork fül, a saját gépeden | erre készült; a lapok szövegét a Cowork böngésző-paneljén szerkeszti | erre készült, Node.js-szel | Windows 11-en mérve (2026-12-03): telepítés, belépés, oldalválasztás, lapszerkesztés, cikk-kapu. A kép és a Meta-kapu: nem mértük |
 | Claude Desktop, a Chat fül | nem teszteltük: használd a Cowork fület | nem teszteltük | nem mértük |
-| Claude Code | a cikkekre és arra, amit a Studio-csatlakozó eszközei írnak (például keret, menü, cégadatok); a lapok szövegének szerkesztéséhez a Cowork panelje kell, az Claude Code-ban nincs | erre készült, Node.js-szel | Windows 11-en mérve (2026-12-03): a fiók csatlakozói és az oldalválasztás. A kép és a Meta-kapu: nem mértük |
+| Claude Code | a cikkekre és arra, amit a Studio-csatlakozó eszközei írnak (például keret, menü, cégadatok); a lapok szövegének szerkesztéséhez a Cowork panelje kell, a Claude Code-ban nincs | erre készült, Node.js-szel | Windows 11-en mérve (2026-12-03): a fiók csatlakozói és az oldalválasztás. A kép és a Meta-kapu: nem mértük |
 | Claude a böngészőben, Cowork a felhőben | nem tudjuk | nem: ezek a segédek a te gépeden futnak | nem mértük |
 
 A „Mérve" oszlop azt mondja, amit a plugin forrás-tárában a `docs/MEASURED.md` lap és az `aiplus-studio-start` skill. macOS-en és Linuxon még nem mértük.
@@ -62,7 +62,7 @@ Frissítés: Claude Desktopban a marketplace menüjében „Check for updates", 
 
 A kulcsot, a tokent és az oldal jóváhagyását a segéd egy terminálablakban kéri a gépeden, nem a chatben: Windowson egy parancssor-ablakban, macOS-en a Terminalban, Linuxon az alapértelmezett terminálban (`x-terminal-emulator`). macOS-en az első alkalommal a rendszer megkérdezi, hogy a Claude vezérelheti-e a Terminalt: ezt engedélyezd, különben az ablak nem nyílik meg. Ha az ablak nem nyílik meg, a Claude kiírja a parancsot, és azt egy terminálban te futtatod.
 
-A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környezeti változó, ha be van állítva; a saját, védett tára; és ha egyikben sincs, egy korábbi, oldalanként telepített Studio-plugin kulcsfájlja, hogy az átállás után se kelljen újra beírni: a `NANOBANANA_KULCS_FAJL` változóban megadott fájl, és a `~/.claude` mappa `*-gemini.key` fájljai. Ha a régi fájlokban egyetlen kulcs van, azt használja; ha több különböző, egyiket sem, és a szerkesztő egy ablakban választ. A `studio_get_image_status` válasza megmondja, honnan jött a kulcs, az értékét soha. A régi fájlból a kulcsot a segéd `migrate` művelete teszi át a védett tárba, a te igened után.
+A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környezeti változó, ha be van állítva; a saját, védett tára; és ha egyikben sincs, egy korábbi, oldalanként telepített Studio-plugin kulcsfájlja, hogy az átállás után se kelljen újra beírni: a `NANOBANANA_KULCS_FAJL` változóban megadott fájl, és a `~/.claude` mappa `*-gemini.key` fájljai. Ha a régi fájlokban egyetlen kulcs van, azt használja; ha több különböző, egyiket sem, és a szerkesztő egy ablakban választ. A `studio_get_image_status` válasza megmondja, honnan jött a kulcs, az értékét soha. A segéd `migrate` művelete a te igened után a régi fájlból a védett tárba írja a kulcsot, és ha a tárból visszaolvasva ugyanazt kapja, a régi kulcsfájlt törli. Ha a tár nem fogadja el, a régi fájl megmarad.
 
 ### Mit küld és mit tölt le
 
@@ -73,6 +73,7 @@ A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környez
 - **A gépeden:** a segédek terminálablakot nyitnak (Windows: `cmd.exe`, macOS: a Terminal az `osascript` paranccsal, Linux: `x-terminal-emulator`). Ha a tárolót kézzel kulcstartóra állítod, a rendszer kulcstartó-eszközét hívják (macOS: `security`, Linux: `secret-tool`, Windows: PowerShell).
 - A kulcsod és a Meta-tokened a gépeden marad, egy mappában, amit csak a te felhasználód olvashat. Képet és posztot csak olyan oldalra küld, amelyet a gépeden egy ablakban jóváhagytál.
 - Az ablak addig véd, amíg a Claude nem ír a segédek mappájába, és nem vezérel terminált. Coworkben ne ossz meg olyan mappát, amelyben ezek benne vannak: az `aiplus-studio-images` és az `aiplus-studio-meta` mappa Windowson a `%LOCALAPPDATA%`, macOS-en és Linuxon a `~/.config` alatt van. Claude Code-ban ne engedélyezz olyan parancsot, amely ezekbe a mappákba ír, vagy a beállító ablakot futtatja.
+- **Átállás egy korábbi, oldalanként telepített pluginról:** a két segéd `migrate` művelete a te igened után a saját tárába teszi a régi kulcsot és a régi Meta-tokent, és a sikeres visszaolvasás után a régi fájlt törli: a képes segéd a `~/.claude` mappa `*-gemini.key` fájlját (és a `NANOBANANA_KULCS_FAJL` változó fájlját), a Meta-segéd a régi Meta-kapu `token.json` fájlját a `meta-kapu` mappában (Windowson a `%LOCALAPPDATA%`, macOS-en és Linuxon a `~/.config` alatt). A régi küldési napló (`kuldesek.json`) ott marad.
 - A segédek futás közben nem töltenek le kódot, és telemetriát nem küldenek.
 
 ### Ha valami nem megy
@@ -94,6 +95,7 @@ A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környez
 - **A Gemini-kulcs:** a Google AI Studióban vond vissza.
 - **Minden, amit a segédek a gépeden tárolnak** (a kulcs, a tokenek, a jóváhagyott oldalak): töröld az `aiplus-studio-images` és az `aiplus-studio-meta` mappát (Windowson a `%LOCALAPPDATA%`, macOS-en és Linuxon a `~/.config` alatt). Ha kulcstartót állítottál be, ott az `aiplus-studio` bejegyzéseket is töröld.
 - **A régi kulcsfájl:** ha egy korábbi Studio-pluginból maradt, és már nem kell, töröld a `~/.claude` mappa `*-gemini.key` fájlját, és ha beállítottad, a `NANOBANANA_KULCS_FAJL` változót.
+- **A régi Meta-kapu mappája:** ha egy korábbi Studio-pluginból maradt, és már nem kell, töröld a `meta-kapu` mappát (Windowson a `%LOCALAPPDATA%`, macOS-en és Linuxon a `~/.config` alatt). A `migrate` után a token már nincs benne, csak a régi küldési napló.
 - **A generált képek:** a Képek mappádban az `aiplus-studio` mappa.
 - **A Terminal vezérlése macOS-en:** System Settings › Privacy & Security › Automation, a Claude alatt kapcsold ki a Terminalt.
 - **A Node.js:** ha csak ehhez telepítetted, és más program nem használja, eltávolíthatod. Windowson: Gépház › Alkalmazások › Telepített alkalmazások, Node.js, Eltávolítás. macOS-en úgy, ahogy telepítetted (Homebrew-val `brew uninstall node`; a nodejs.org telepítőjénél a nodejs.org leírása szerint).
@@ -102,15 +104,15 @@ A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környez
 
 - „Írj egy cikket az új szolgáltatásunkról, és mutasd meg a kész-jelentést."
 - „Nézd át a nyitólap szövegét, és javítsd a hangnemet."
-- „A nyitólap bevezető szövegének végére írd be ezt a mondatot: …, és mentsd a piszkozatba."
+- „A nyitólap bevezető szövegének végére írd be ezt a mondatot: »Hétköznap reggel 8 és délután 4 között telefonon is elérsz minket.«, és mentsd a piszkozatba."
 
 ### Licenc
 
-Apache-2.0, ITLine Kft. Biztonsági bejelentés: lásd a `SECURITY.md`-t az adattárban.
+Apache-2.0, ITLine Kft. Biztonsági hibát ne nyilvános hibajegyben jelezz, hanem a security@itline.hu címen. A bejelentést 5 munkanapon belül visszaigazoljuk.
 
 ## In English
 
-The AI+ Studio plugin gives Claude skills for the text of a site, articles, tone, images and social posts, for a site that runs on the AI+ Studio. It holds no company data: the signed-in Studio connectors decide which site you work on, and each Studio supplies its own rules and lists. A person always publishes.
+The AI+ Studio plugin gives Claude skills for the text of a site, articles, tone, images and social posts, for a site that runs on the AI+ Studio. It holds no company data: the signed-in Studio connectors decide which site you work on, and each Studio supplies its own rules and lists. Claude publishes, or sends a post, only after your explicit yes.
 
 When everything is connected, Claude answers "how do I start?" by naming your site, and edits your text from there.
 
@@ -168,7 +170,7 @@ Update: in Claude Desktop use "Check for updates" in the marketplace menu; in Cl
 
 The helper asks for the key, the token and the site's confirmation in a terminal window on your machine, never in the chat: a command prompt window on Windows, Terminal on macOS, the default terminal on Linux (`x-terminal-emulator`). On macOS the system asks the first time whether Claude may control Terminal: allow it, or the window does not open. If the window does not open, Claude prints the command for you to run in a terminal.
 
-The image helper looks for the key in this order: the `GEMINI_API_KEY` environment variable, if it is set; its own protected store; and if neither has one, the key file of an earlier per-site Studio plugin, so that a person moving over need not enter it again: the file named in the `NANOBANANA_KULCS_FAJL` variable, and the `*-gemini.key` files in the `~/.claude` folder. If the old files hold exactly one key, it uses that one. If they hold several different keys, it uses none: the editor chooses in a window. The `studio_get_image_status` answer says where the key came from, never its value. The helper's `migrate` action moves the key from the old file into the protected store, after your yes.
+The image helper looks for the key in this order: the `GEMINI_API_KEY` environment variable, if it is set; its own protected store; and if neither has one, the key file of an earlier per-site Studio plugin, so that a person moving over need not enter it again: the file named in the `NANOBANANA_KULCS_FAJL` variable, and the `*-gemini.key` files in the `~/.claude` folder. If the old files hold exactly one key, it uses that one. If they hold several different keys, it uses none: the editor chooses in a window. The `studio_get_image_status` answer says where the key came from, never its value. After your yes, the helper's `migrate` action writes the key from the old file into the protected store, and once the store reads it back unchanged, it deletes the old key file. If the store refuses, the old file stays.
 
 ### What it sends and fetches
 
@@ -179,6 +181,7 @@ The image helper looks for the key in this order: the `GEMINI_API_KEY` environme
 - **On your machine:** the helpers open a terminal window (Windows: `cmd.exe`, macOS: Terminal through `osascript`, Linux: `x-terminal-emulator`). If you switch the store to the keyring by hand, they call the system keychain tool (macOS: `security`, Linux: `secret-tool`, Windows: PowerShell).
 - Your key and your Meta token stay on your machine, in a folder only your user can read. Images and posts go only to a site you confirmed in a window on your machine.
 - The window protects only while Claude can neither write the helpers' folders nor drive a terminal. In Cowork, do not share a folder that contains them: `aiplus-studio-images` and `aiplus-studio-meta` sit under `%LOCALAPPDATA%` on Windows and under `~/.config` on macOS and Linux. In Claude Code, do not allow a command that writes into those folders or runs the setup window.
+- **Moving over from an earlier per-site plugin:** after your yes, the two helpers' `migrate` actions put the old key and the old Meta token into their own store, and once it reads back, delete the old file: the image helper the `*-gemini.key` file in the `~/.claude` folder (and the file named in `NANOBANANA_KULCS_FAJL`), the Meta helper the old Meta door's `token.json` in the `meta-kapu` folder (under `%LOCALAPPDATA%` on Windows, `~/.config` on macOS and Linux). The old send log (`kuldesek.json`) stays there.
 - The helpers download no code at run time and send no telemetry.
 
 ### Something is wrong
@@ -200,6 +203,7 @@ The image helper looks for the key in this order: the `GEMINI_API_KEY` environme
 - **The Gemini key:** revoke it in Google AI Studio.
 - **Everything the helpers store on your machine** (the key, the tokens, the confirmed sites): delete the `aiplus-studio-images` and `aiplus-studio-meta` folders (under `%LOCALAPPDATA%` on Windows, `~/.config` on macOS and Linux). If you set up the keyring, delete its `aiplus-studio` entries too.
 - **The old key file:** if one is left from an earlier Studio plugin and you no longer need it, delete the `*-gemini.key` file in the `~/.claude` folder, and the `NANOBANANA_KULCS_FAJL` variable if you set it.
+- **The old Meta door's folder:** if one is left from an earlier Studio plugin and you no longer need it, delete the `meta-kapu` folder (under `%LOCALAPPDATA%` on Windows, `~/.config` on macOS and Linux). After `migrate` it holds no token, only the old send log.
 - **Generated images:** the `aiplus-studio` folder in your Pictures folder.
 - **Terminal control on macOS:** System Settings › Privacy & Security › Automation, turn off Terminal under Claude.
 - **Node.js:** if you installed it only for this and no other program uses it, you may remove it. On Windows: Settings › Apps › Installed apps, Node.js, Uninstall. On macOS, the way you installed it (with Homebrew, `brew uninstall node`; with the nodejs.org installer, as nodejs.org describes).
@@ -208,8 +212,8 @@ The image helper looks for the key in this order: the `GEMINI_API_KEY` environme
 
 - "Write an article about our new service and show me the finish report."
 - "Review the home page text and fix the tone."
-- "At the end of the home page's intro text, add this sentence: …, and save it to the draft."
+- "At the end of the home page's intro text, add this sentence: 'You can also reach us by phone on weekdays from 8 am to 4 pm.', and save it to the draft."
 
 ### Licence
 
-Apache-2.0, ITLine Kft. To report a security problem, see `SECURITY.md` in the source repository.
+Apache-2.0, ITLine Kft. Report a security problem privately at security@itline.hu, never in a public issue. We acknowledge a report within 5 working days.
