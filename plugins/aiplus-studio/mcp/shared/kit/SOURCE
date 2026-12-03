@@ -1,0 +1,4 @@
+@itline/aiplus-kit kit-v0.12.7 1f95b5b3f49c: kit/ts/secrets/index.mjs -> secrets.mjs, kit/ts/mcp/index.mjs -> mcp.mjs
+commit  1f95b5b3f49c (2026-12-03)
+copied  2026-12-03
+rule    do not edit here: change it in the kit, then copy both files again from a kit tag and rewrite MANIFEST.sha256; mcp/shared/shared.test.mjs fails on any in-place edit

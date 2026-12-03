@@ -1,0 +1,146 @@
+---
+name: kozossegi-beallitasok
+description: „Állítsuk be a közösségi posztokat”, „más hangon írj”, „a zárt csoportba előbb menjen”. A cég saját közösségi beállításai egy fájlban, ezekből dolgozik minden poszt-, naptár- és kampány-skill.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Közösségi beállítások: a cég saját szabályai egy fájlban
+
+Minden cég másképp posztol. Az egyik a Facebookon van jelen, a másik a LinkedInen, és a hangja, a ráérő napjai,
+meg az is, amit soha nem írna le, cégenként változik. Ezeket a szerkesztő egyszer mondja el, és a `kozossegi/beallitasok.md` fájlba kerülnek a
+mappájában. A `kozossegi-poszt`, a `tartalom-naptar`, az `esemeny-kampany` és az `ujrahasznositas` skill munka
+előtt ezt a fájlt olvassa el, ezért a szerkesztőnek nem kell minden alkalommal újra elmondania.
+
+## 0. Mi igaz most
+
+- A fájl a szerkesztő mappájában van, és a szerkesztő is átírhatja kézzel. Ha átírta, az ő változata számít.
+- Ha a szerkesztő azt kéri, hogy egy szabály minden új feladatban és a kollégáinál is érvényes legyen („ezentúl a
+  posztok végére mindig tedd oda a webcímet”), az nem ennek a fájlnak a dolga, hanem skill-kiegészítés a Studióban:
+  `studio_set_skill_supplement`, a `kozossegi-poszt` skillhez, vagy `altalanos` néven, ha minden skillre vonatkozik
+  (az `alapszabalyok` skill „Skill-kiegészítések” része). Ezt mentheted a Studióba. A fájl csak a szerkesztő gépén él.
+- A cég webcíme a Studio kapcsolatának leírásában áll („Az oldal nyilvános címe: …”). A Studio címe, ahol dolgozol,
+  nem az oldal címe, azt ne ajánld fel.
+- Chatben nincs mappa, ott a beállítás csak a beszélgetésig él. A tartós beállításhoz Cowork kell, ezt mondd meg.
+
+## 1. Az első beállítás
+
+Ha a fájl még nincs meg, az `AskUserQuestion` eszközzel kérdezz, egyszerre legfeljebb négy kérdést, és a
+következő kört csak a válasz után teszed fel. A sorrend:
+
+1. Melyik csatornán posztol a cég? A lehetőségek a Facebook-oldal, a Facebook zárt csoport, az Instagram, a
+   LinkedIn, a YouTube, az X és a Google Cégprofil.
+2. Ritmus: heti hány poszt, melyik napokon, hánykor, és ha van zárt csoport, előbb oda menjen-e, a nyilvános
+   változat pedig másnap.
+3. Hang: tegez vagy magáz, és három-öt szó a cég saját szavaival arról, milyen a hangja. Ha van néhány régi,
+   jól sikerült posztja, kérd el őket, és tedd a `kozossegi/mintak/` mappába.
+4. Felhívás és tiltások: mit tegyen az olvasó a poszt végén, hova mutasson a link, mely hashtagek kellenek
+   mindig, és mit nem szabad soha leírni.
+
+A többit az alapértékekkel töltöd ki, és megmondod, hogy bármikor átírható.
+
+## 2. A fájl
+
+```text
+# Közösségi beállítások
+
+## Csatornák
+- Facebook-oldal: igen
+- Facebook zárt csoport: nem
+- Instagram: nem
+- LinkedIn: igen
+- YouTube: nem
+- X: nem
+- Google Cégprofil: nem
+
+## Ritmus
+- heti posztszám: 2
+- napok: kedd, csütörtök
+- időpont: 9:00
+- zárt csoport előbb, nyilvános másnap: nem
+
+## Formák
+- karusszel: nem, diák száma: 5
+- story: nem
+
+## Hang
+- megszólítás: te
+- a cég hangja: <három-öt szó a szerkesztőtől>
+- minta-posztok: kozossegi/mintak/
+
+## Felhívások
+- alapértelmezett: <például „Hívjon minket”>
+- link-cél: <a weboldal lapja>
+
+## Hashtagek
+- mindig: <üres, ha nincs>
+- soha: <üres, ha nincs>
+
+## Tiltott állítások
+- <amit a cég soha nem írna le>
+
+## Álláspontok
+- <téma>: <a cég álláspontja, a saját szavaival>
+
+## Jóváhagyás
+- jóváhagyó: <ki hagyja jóvá a posztokat, csatornánként, ha más-más>
+
+## Esemény-csomag
+- nyilvános posztok: 4
+- zárt csoportos posztok: 4
+- hírlevelek: 3
+- emlékeztető: 1
+- utolsó hívás: 1
+- Meta-hirdetés: 5 elsődleges szöveg, 5 címsor
+
+## Hírlevél
+- eszköz: <például Systeme vagy Mailchimp, a szöveget a szerkesztő másolja be>
+
+## Újrahasznosítás
+- Shorts darabszám: 5–10
+- hírlevél: igen
+
+## Kép
+- MI-vel készült kép jelölése: igen
+```
+
+A fájl tetejére írd oda, mikor módosult utoljára, és ki kérte.
+
+## 3. Módosítás
+
+Ha a szerkesztő azt mondja, hogy „más hangon írj”, „csütörtök helyett pénteken” vagy „a zárt csoportba előbb
+menjen”, a fájl megfelelő sorát írod át. Előtte megmutatod a régi és az új sort, és az `AskUserQuestion`
+eszközzel megkérdezed, hogy mehet-e. A naptár már megírt soraihoz nem nyúlsz. Ha egy módosítás azokat is
+érinti, megkérdezed, hogy a következő héttől érvényes legyen-e, vagy a meglévő sorokat is írd át.
+
+## 4. Hogyan használják a többi skillek
+
+- A csatornák listája dönti el, milyen piszkozat készül. Amit a fájl kizár, arra nem írsz.
+- A ritmus adja a naptár napjait. Ha a zárt csoport előbb kap posztot, a nyilvános változat másnapra kerül.
+- A hang és a minta-posztok minden szöveg előtt újra elolvasandók, nem csak az elsőnél, mert egy hosszú naptár
+  végére a hang különben elszürkül.
+- A tiltott állítás akkor is kimarad, ha a forrás tartalmazza. Ha emiatt egy poszt értelmét veszti, szólsz.
+- Az álláspontot a cég szavaival veszed át. Olyan témában, amelyről nincs álláspont a fájlban, nem írsz
+  véleményt a cég nevében, hanem megkérdezed a szerkesztőt.
+- A jóváhagyót minden piszkozat tetejére odaírod. A Studióba mentett posztot ő hagyja jóvá a Studio
+  „Közösségi” fülén, a saját belépésével. A „jóváhagyva” állapot csak az ő szavára kerül be. Ha a szerkesztő nem azonos vele, a piszkozat „jóváhagyásra vár” marad, és megmondod, kinek kell megmutatni.
+- A `hangnem` skill szabályai ezek mellett is érvényesek. Ha a kettő ütközik, a szerkesztőt kérdezed.
+
+## 5. Amit nem csinálsz
+
+- Nem írod át a fájlt kérés nélkül, és nem töltöd ki kitalált adattal.
+- Nem ígérsz olyan posztolást, ami a szerkesztő igene nélkül megy ki. A meta-kapu is csak az ő igenére küld.
+- Nem írsz a fájlba jelszót, kulcsot vagy belépési adatot, akkor sem, ha a szerkesztő kéri. Ezeknek a helye a
+  csatorna saját felülete.
+
+A menet az Anthropic `knowledge-work-plugins` csomagjának `social-content-engine` skilljét követi, amely Apache-2.0
+licencű, és a magyar csatornákra meg a Studio szabályaira igazítja.

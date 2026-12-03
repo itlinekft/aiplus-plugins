@@ -1,0 +1,63 @@
+{
+  "$comment": "Starting template #3 (research 11 §5): a small local service firm (a few people, one city), first drawn for the invented demo tenant of the full journey. Four content pages plus the two legal pages the Studio writes. Use it with kampany.json for the post visuals. The Studio checks it in its source repository.",
+  "schema": 1,
+  "id": "kkv-szolgaltato",
+  "nev": "Helyi szolgáltató kisvállalkozás",
+  "ugyfeltipus": "néhány fős helyi szolgáltató (kertész, szerelő, takarító, javító), egy városban, ahol a tulajdonos vagy egy munkatárs szerkeszti az oldalt",
+  "allapot": "beta",
+  "kivulEsik": [
+    "webshop, online fizetés",
+    "időpontfoglaló (ha kell, a beagyazas saját blokk)",
+    "árlista (csak az ügyféltől kapott, érvényes árral, az arazo-csomagok saját blokkban)"
+  ],
+  "lapok": [
+    {
+      "id": "fooldal",
+      "menu": "Főoldal",
+      "ut": "/",
+      "sablon": "l1-landing",
+      "szakaszok": ["hero", "szolgaltatas-racs", "elony-sav", "folyamat", "gyik", "kapcsolat"],
+      "megjegyzes": "A nyitó szakasz egy mondatban mondja meg, mit csinál a cég és hol. A főoldal a kapcsolat szakasszal zárul."
+    },
+    {
+      "id": "szolgaltatasok",
+      "menu": "Szolgáltatások",
+      "ut": "/szolgaltatasok",
+      "sablon": "l3-index",
+      "szakaszok": ["lapcim", "szolgaltatas-racs", "gyik"],
+      "megjegyzes": "Minden kártya egy szolgáltatás: név, egy-két mondat, és ha van, egy fotó."
+    },
+    {
+      "id": "rolunk",
+      "menu": "Rólunk",
+      "ut": "/rolunk",
+      "sablon": "l4-content",
+      "szakaszok": ["lapcim", "proza", "csapat"],
+      "megjegyzes": "Csapattag csak az ügyfél által megadott névvel és szereppel; addig [KITÖLTENDŐ]."
+    },
+    {
+      "id": "kapcsolat",
+      "menu": "Kapcsolat",
+      "ut": "/kapcsolat",
+      "sablon": "l5-explainer",
+      "szakaszok": ["proza", "kapcsolat"],
+      "megjegyzes": "A proza a működési területet és a nyitvatartást mondja el; utána a kapcsolati keret."
+    },
+    {
+      "id": "impresszum",
+      "menu": "Impresszum",
+      "ut": "/impresszum",
+      "sablon": "l4-content",
+      "szakaszok": ["proza"],
+      "jogi": true
+    },
+    {
+      "id": "adatkezeles",
+      "menu": "Adatkezelési tájékoztató",
+      "ut": "/adatkezelesi-tajekoztato",
+      "sablon": "l4-content",
+      "szakaszok": ["proza"],
+      "jogi": true
+    }
+  ]
+}

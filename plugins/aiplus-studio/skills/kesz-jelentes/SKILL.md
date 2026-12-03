@@ -1,0 +1,138 @@
+---
+name: kesz-jelentes
+description: A szabványos „kész" jelentés cikk és lap-mentés után, a megerősítés-kérés ELŐTT, változás blokkonként, validate, auditok, review, forrás-fedezet, lap-műveletnél a TERV, és amit NEM ellenőriztél.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Kész-jelentés: ugyanaz a rovat minden gépen
+
+A „kész / megírtam / megvan" szavakat **csak ezzel a jelentéssel együtt** írod le. Ez az,
+amit a szerkesztő elolvas, mielőtt IGENT mond, és ez az, amitől két szerkesztő két gépen
+ugyanazt kapja. A rovatok kötelezők; **egy üres rovat = nem kész**.
+
+⚠ **Cikknél és a főoldalnál** a szerkesztő a Publish GOMBOT nyomja meg a Studióban, oda
+a jelentés vezet.
+
+⚠⚠ **EZ A BEKEZDÉS 2026-09-27-én ÁTÍRÓDOTT.** Eddig úgy szólt, hogy a Publikálás, az Elvetés, az
+Élesítés és az Elrejtés „emberi kézben áll, az ajtón nincs rájuk metódus". Azóta **a négyből
+három elérhető gépi úton is** (`kozzetetel`, `lathatova`, `visszavonas`, plusz a `lapArchival`),
+hogy ezen a példányon megvannak-e, a `sugo()` mondja meg, és **2026-11-10 óta újra te alkalmazod őket**: a
+terv után a szerver figyelmeztetését VÁLTOZATLANUL megmutatod, EGY megnevező kérdéssel igent kérsz („Publikáljam a
+teli-faultetes lap piszkozatát (hu)? Írd: igen”), és csak kifejezett igen után hívod újra ugyanazzal a
+terv-azonosítóval. Ez a menü-írásra, az archiválásra, a visszaállításra, a nyelvi változatra és a közösségi poszt
+jóváhagyására is áll. Közzétételnél egy lépés is elég, ha a szerkesztő ez után a jelentés után kifejezetten
+közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza. Az **Elvetés** (a
+draft eldobása) csak emberi gomb marad. A jelentés mellé a kapott TERV is kimegy (10. rovat).
+
+## Az alak
+
+```markdown
+## Kész-jelentés: <slug vagy lap-út> · <dátum> · plugin <verzió>
+
+### 1. Mi változott: blokk és mező szerint
+| blokk / mező | volt | lett |
+|---|---|---|
+| `bevezeto-0` (bekezdés) | „…első 40 karakter…" | „…első 40 karakter…" |
+
+### 2. Szabály-ellenőrzés
+- ⚠ Ma NINCS szerver-oldali szabály-ellenőrzés. A rovat értéke: „nem futott, nincs ilyen
+  végpont", és ez nem kihagyható sor.
+- ami helyette FUTOTT: a szerver cikk-kapujának válasza (elutasítás vagy figyelmeztetés), szó szerint
+
+### 3. Pontszámok
+- ⚠ Ma NINCS szerver-oldali pontozás. A rovat értéke: „nem futott, nincs pontozó".
+- ⚠ **Nincs sikerjelentés proxy-jelből**: attól, hogy nem jött hibaüzenet, semmit nem mértél.
+
+### 4. Tartalmi review (tartalmi-review skill, subagentben)
+- MEGALAPOZATLAN: <n>, <állítás, miért>
+- KIVEENDŐ: <n>, …
+- vagy: „NEM FUTOTT, mert …"
+
+### 5. Forrás-fedezet (forras-lap)
+- számszerű állítás a szövegben: <n> · a forrás-lapon forrással: <n>
+- forrás nélkül: <lista, vagy „nincs">
+- a forrás-lap helye: forras/<slug>.md
+
+### 6. Megbízó-utalás és idézet
+| utalás / idézet | kiadható? | honnan tudjuk |
+⚠ Ha a figyelő lista üres, írd oda: „a névre-figyelés gépileg TÉTLEN".
+
+### 7. Kép
+- kép: generált (helyi segéd) | feltöltött | meglévő | nincs, és MIT ÁLLÍT a kép
+- alt-szöveg: „…"
+
+### 8. Amit NEM ellenőriztem
+- … (kötelező; „semmi" nem elfogadható válasz)
+
+### 9. Következő lépés: emberi
+- a lap/cikk állapota KÉT sorban, sosem egybe vonva:
+  - A LAP: él | nem él | ütemezett (a Studio sávja: „Lap: …")
+  - A MUNKÁM: a draftban vár publikálásra (a `ment()` válasza `draft: true`; a sáv: „mentett,
+    nem publikált") | publikálva
+  ⚠ lapnál az „él" NEM azt jelenti, hogy a te mentésed kint van, az a draftban vár, amíg
+  ember a Studióban közzé nem teszi
+- CIKKNÉL: ugyanez a két sor, A CIKK: él | ütemezett | rejtett; A MUNKÁM: a `cikk_blokk_ir`
+  válasza `draft: true` → a cikk DRAFTJÁBAN vár, a látogató a régit látja. A kivitel a Studio
+  cikk-nézetén (`/studio?cikk=<szlug>`): Publikálás… · Élesítés · Elrejtés… · Archiválás…, a
+  szerkesztő gombja; az ajtó ehhez csak tervet ad (`cikk-iras`)
+- LAPNÁL: mit kérek, Publikálás (a draft előléptetése) | Elvetés (a draft törlése) | Élesítés | Elrejtés | archiválás | nyelvi változat | menü-írás
+- ⚠ ÉLESRE HATÓ műveletnél (Publikálás · Élesítés · Elrejtés · Archiválás · menü-írás): a rovatba a SZERVER
+  `figyelmeztetes` szövege kerül **VÁLTOZATLANUL**, alá a terv mért hatóköre (`nyelvek`,
+  `menupontok`, `erintettUtak`, `visszafordithato`), és a `tervAzonosito`. Ne fogalmazd át, a
+  saját mondatod ugyanarról a műveletről két különböző dolognak látszik, és az egyik elavul
+
+### 10. A TERV: lap- és cikk-műveletnél, a kapott válaszból MÁSOLVA
+- terv-azonosító: <a válasz `tervAzonosito` mezője>
+- amit a művelet érint: lapok × nyelvek, és mi lesz utána (látható / nem látható / törölve / létrejön)
+- archiválásnál: a szerver `figyelmeztetes`-e, az `erintettUtak` darabszáma és a `menupontok`, ÉS a lapra mutató bejövő hivatkozások, azok 404-re fognak vezetni, és az archiválás NEM írja át őket. ⚠ A „törlés" ARCHIVÁLÁS: a dokumentumok visszaállíthatók, de az út azonnal 404, mondd ki mindkettőt, egyik felét sem
+- menü-írásnál: nyelvenként a feloldott cél
+- élesre ható műveletnél a végén a GOMB, nevesítve: „<művelet>, <lap(ok)>, <nyelvek>: a Studióban a
+  <gomb neve> gomb" (pl. „Élesítés, /rolunk, hu, en: a lap alatti sávban az Élesítés gomb"; menünél
+  „a Menü fülön a Menü mentése gomb"). Igent nem kérsz, és azonosítóval nem hívod újra.
+- nyelvi változatnál a kérdés a végén, NEVESÍTVE: „Nyelvi változat, <lap(ok)>, <nyelvek>. Írd be: igen".
+  A puszta „Alkalmazzam?" TILOS. Homályos válaszra („jó", „oké") UGYANEZT kérdezed még EGYSZER;
+  csak „igen" után hívod újra a fenti azonosítóval
+```
+
+## A rovatok forrásai: honnan jön a szám
+
+| rovat | forrás |
+|---|---|
+| 1 | a `write_block` / `mezoIr` válaszai és a `read_block` ELŐTTE, nem emlékezetből |
+| 2 | a szerver cikk-kapujának válasza; ⚠ pontozó ellenőrzés nincs, ezt írd oda |
+| 3 | ⚠ nincs pontozó, ezt írd oda |
+| 4 | a subagent kimenete (A/B alak) |
+| 5 | a `forras-lap` táblája vs. a cikk törzse, számold meg, ne becsüld |
+| 6 | a forrás-lap „Megbízó-utalás és idézet" táblája |
+| 7 | a `kep` skill menete |
+| 8 | **te**, mi az, amit nem futtattál, nem néztél meg, nem tudtál |
+| 9 | a `ment()` / `cikk_blokk_ir` válasza; a Studio URL (`studio-navigacio`) |
+
+## A szabályok
+
+- **Lapnál** (ajtó vagy overlay) a 2–4. rovat „nem értelmezhető, lap", de az 1., 5., 6.,
+  8., 9. ugyanúgy kötelező. Egy hero-cím is állítás.
+- **Ne minősítsd** („jó", „elég") azt, amit nem mértél. Ami nem futott, az „nem futott", nem
+  „rendben".
+- **A 8. rovat a legfontosabb.** A „nem ellenőriztem" sor nem gyengeség: enélkül a jelentés
+  többet állít, mint amennyit mértél. Tipikus tartalma: „a review nem futott, mert nincs
+  subagent"; „a forrás-lap a szerkesztő szavából készült, dokumentum nélkül"; „az EN
+  útvonalat nem néztem meg".
+- **A szerkesztő NEM kérte?** Akkor is leteszed, de **rövidebben nem szabad**: a rovatok
+  maradnak, a sorok lehetnek egy szavasak. A „ne beszélj kéretlenül" munkamód itt nem áll,
+  a kész-jelentés a munka része, nem kommentár.
+
+## Amit ez NEM bizonyít
+
+Hogy a cikk jó. A jelentés azt mutatja, **mit mértél és mit nem**, a döntés a szerkesztőé,
+a gomb az övé.

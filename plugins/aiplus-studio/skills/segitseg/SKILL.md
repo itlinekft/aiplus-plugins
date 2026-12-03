@@ -1,0 +1,139 @@
+---
+name: segitseg
+description: „Mit tudsz?", „mit mondjak neked?", „miért nem megy?", a parancs-lap és a hibatérkép az ügynöknek, hogy minden gépen ugyanaz a válasz jöjjön. Amit NEM tud, és mit mondjon helyette.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Segítség: a parancs-lap és a hibatérkép, hogy te is lásd
+
+A szerkesztőnek szóló kézikönyv nem része a pluginnak, **te nem látod**. Ez a skill ugyanazt
+viszi neked: ha a szerkesztő kérdez, ebből válaszolsz, röviden, nem leltározol kéretlenül.
+
+## „Mit tudsz?": a válasz négy sor
+
+- **Lapot** szerkesztek a megnyitott Studión: szöveg mezőnként, blokk felvétele, mozgatása,
+  törlése. Mentés csak kérésre.
+- **Szöveget írok** a hangnem és a forrás-lap szerint, cikket is, a beszélgetésben.
+- **Képet** generálok a te kulcsoddal, alt-szöveggel együtt.
+- **Publikálni nem tudok**: az emberi lépés.
+
+⚠ Ha a szerkesztő olyat kérdez, ami a fenti négyen kívül esik, **nézd meg, mit mond róla a
+skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
+
+## „Mit mondjak neked?": a mondatok, amik biztosan mennek
+
+| mondat | mi történik |
+|---|---|
+| „nyisd meg a weboldal szerkesztőt" | Studio a jobb sávban (`studio-navigacio`) |
+| „mi van most ezen a lapon?" | `allapot()`, blokkok és mezők (`studio-ajto`) |
+| „a nyitó blokk bevezetője legyen rövidebb" | terv → egy mező átírása (`lap-szerkesztes`) |
+| „vedd fel ide egy GYIK-et" | `blokkFelvesz`, ha a lap engedi |
+| „vidd feljebb ezt a részt" | `blokkMozgat` |
+| „tedd be a menübe a Megoldások alá" | `menuSzerkeszt`, terv, utána a szerkesztő a Menü fülön menti (`studio-ajto`) |
+| „mutasd a menüt" | `get_site_structure` (`studio-navigacio`) |
+| „élesítsd ezt a három lapot" | kötegben: `lapLathatova([...])`, EGY terv; a szerkesztő lapról lapra az Élesítés gombbal élesít (`studio-ajto`) |
+| „hol van ez a mező?" | `mezoMutat(blokkId, ut)`, görget és keretez, nem ír |
+| „tedd ki holnap 9-kor”, „időzítsd hétfő reggelre” | `lathatova(undefined, { idopont })`: terv az idővel, igen után ugyanazzal alkalmazva; a szerkesztő a sáv „Időzítve…” gombjával is (`lap-szerkesztes`, cikknél `cikk-iras`) |
+| „hívd meg a kollégámat”, „ki szerkesztheti az oldalt?” | adminnak a `studio_list_editors` mutatja a listát; a meghívó linket a szerkesztő maga készíti a Studio panel Szerkesztők részén, szerkesztő, publikáló vagy olvasó szereppel, admint a Studio szolgáltatója vesz fel; egyszer használható, 7 napig érvényes, ő küldi el; a panel a szerkesztő saját jelszavát kéri, azt ne kérd el és ne írd be; a gombot ne nyomd meg helyette, a linket ne kérd el (`studio-navigacio`, „Kolléga meghívása”) |
+| „címkézd fel a cikket”, „milyen címkéink vannak?” | a meglévő címkék a `get_site_structure` cikk-soraiban (`tags`); új cikknél a `cikk_letrehoz` `tags`, meglévőnél a `studio_set_article_tags` a teljes listát a cikk piszkozatába írja, legfeljebb 8 címkét; a cikk alatt látszanak, és a `/kereses/?cimke=…` lista gyűjti őket (`cikk-iras`) |
+| „mi van időzítve?” | `get_site_structure`: az `utemezett` lapok és cikkek a budapesti idejükkel (`scheduledForLocal`) |
+| „mi változott a lapon?”, „mikor írták át?” | `studio_get_page_history`: a változatok az idejükkel; `oid` és `kind` mezővel egy változat eltérései (`lap-szerkesztes`) |
+| „hozd vissza a tegnapi változatot” | `studio_restore_page_version` a szerkesztő igene után: a változat a piszkozatba kerül, az élő oldal a „Publikálás…” gombig nem változik (`lap-szerkesztes`) |
+| „mentsd el az egész oldalt”, „milyen mentéseink vannak?” | `studio_create_site_snapshot` a szerkesztő adta névvel, a listához `studio_list_site_snapshots`. Az oldal nem változik (`lap-szerkesztes`) |
+| „állítsd vissza az oldalt a karácsony előtti mentésre” | `studio_restore_site_snapshot`: előbb a terv `planId` nélkül, a `warning` változatlanul, kérdés az `AskUserQuestion` eszközzel, és csak igen után a `planId`-val. A korábbi állapotról a Studio mentést készít (`lap-szerkesztes`) |
+| „milyen képek vannak az oldalon?”, „hol szerepel ez a kép?” | `studio_list_images`: képenként a méret, a saját alt szöveg és az elhelyezések (`kep`) |
+| „mekkora képet töltsek fel?”, „kicsinyítsem le előtte?” | az eredeti fotót, legfeljebb 4 megabájtig. A kisebb méreteket az oldal maga készíti el, előtte ne kicsinyítsd (`kep`) |
+| „ennek a képnek legyen ez az alt szövege” | `studio_set_image_alt`: a kép saját szövege, a lapok nem változnak; az eltérő elhelyezéseket a `set_block_image` írja át, a szerkesztő igene után (`kep`) |
+| „milyen érdeklődések jöttek?”, „ki írt az űrlapon?” | a `studio_list_forms` `mail.search` keresése a szerkesztő levelezés-connectorával: az érdeklődések a postafiókban vannak, az oldal nem őriz másolatot (`erdeklodesek`) |
+| „hányan néztek meg minket?”, „mennyi látogatónk volt?” | a `meres` skill 4. része: a Studio szolgáltatója által üzemeltetett oldalnál a `studio_get_visitor_numbers` eszköz adja a látogatókat, az oldalmegtekintéseket, a legnézettebb lapokat, honnan jöttek, és a napi bontást; saját telepítésnél a Vercel MCP `get_web_analytics` eszköze; Google Analytics esetén annak felülete |
+| „tegyél keresőt az oldalra”, „lehet keresni az oldalon?” | minden oldalon van keresés a `/kereses` címen (a látogató a lapokban és a cikkekben keres, a keresett szót az oldal nem tárolja): egy „Keresés” menüpont rá a `menuSzerkeszt` / `edit_menu` tervével, a szerkesztő a Menü fülön menti; kérésre egy link a 404 oldalon is (`notFound.links`) |
+| „legyen saját favikonunk”, „mi legyen az ikon a böngésző fülén?” | a márkakészlet négyzetes jeléből (`logo.jel`) készül, ennek híján a logóból: a `marka` skill tölti fel, és az előnézet után a szerkesztő élesíti (`marka`) |
+| „mit lát, aki rossz linkre kattint?”, „legyen a 404 oldalon link a kapcsolatra” | `get_site_frame`, utána `set_site_frame_field` a `notFound.title`, `notFound.text` vagy `notFound.links` mezőre, a keret piszkozatába (`lap-szerkesztes`) |
+| „a régi cím vigyen az új lapra”, „átneveztük a lapot, a régi linkek működjenek”, „töltsd be ezt az átirányítás-listát” | `get_site_frame`, utána `set_site_frame_field` a `redirects.list` mezőre a teljes listával, egy nyelvre; a régi címen ne legyen élő lap (`lap-szerkesztes`) |
+| „rossz helyre visz a gomb”, „javítsd a kártya linkjét” | a `lap-szerkesztes` „Link célja” része: `audit_links` vagy `get_page_layout` megmutatja a linket, az új cél az `href` mezőbe megy, a mentés ellenőrzi, hogy a cél létezik |
+| `redirect_from_unservable` | egy átirányítás sosem lépne működésbe: a régi címen élő lap van, az oldal saját címe, vagy nyelvkóddal kezdődik; semmi nem íródott | a válasz megnevezi a sort: élő lapnál kérdezd meg, elrejtse vagy archiválja-e előbb, különben javítsd a sort, és küldd el újra a teljes listát (`lap-szerkesztes`) |
+| `link_ervenytelen` | a link célja nem létezik vagy nem engedett alakú; semmi nem íródott | a válasz mondatát add tovább, és kérdezd meg, melyik lapra mutasson |
+| „tegyél az űrlapra egy dátum mezőt”, „legyen jelölőnégyzet a hírlevélhez” | az `erdeklodesek` 5. része: `studio_list_forms`, utána `studio_set_form_fields` a teljes mezőlistával, a draftba |
+| „milyen űrlapok vannak az oldalon?” | `studio_list_forms`: lapok, nyelvek, mezők és az adatkezelési link (`erdeklodesek`) |
+| „csinálj egy lapot a gyártószoftver mintájára" | `lapLetrehoz`, rejtetten, üres szöveggel (`uj-layout`) |
+| „mentsd el" | `ment()`, **ez az éles lépés** |
+| „mit változtattál?" | a `kesz-jelentes` 1. rovata, blokk és mező szerint |
+| „írj egy cikket a …-ról" | forrás-lap → szöveg a beszélgetésben (`cikk-iras`) |
+| „kell ide egy kép" | előbb: mit állít a kép? (`kep`) |
+| „tegyél be egy térképet”, „hol vagyunk a térképen” | a beágyazó kód a kép-blokk `embed` mezőjébe, a mentés csak a címet tartja meg (`lap-szerkesztes`, „Térkép a lapon”) |
+| „tegyél ide egy képet”, egy helyre, ahol most nincs kép | képes blokk felvétele, a helyére mozgatása, utána `set_block_image` (`kep`, „Kép egy új helyre”) |
+| „kezdjük”, „mit csináljak most?” egy új oldallal | kapcsolat, kérdések a cégről, `set_company_details`, a végén `request_go_live` (`indulas`) |
+| „találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?” | `audit_ai_readiness`, címek és leírások piszkozatba, `set_company_details` (`kereshetoseg`) |
+| „frissítsd az oldalt pár naponta”, „figyeld az új kiírásokat” | Cowork ütemezett feladat a hivatalos forrásokra, jelentés, utána piszkozat (`rendszeres-frissites`) |
+| „írj belőle posztot”, „mit tegyünk ki a Facebookra?” | poszt-piszkozat csatornánként a cikkből vagy a lapból, kitenni a szerkesztő teszi ki (`kozossegi-poszt`) |
+| „mit posztoljunk a héten?”, „legyen tartalom-naptárunk” | négyhetes poszt-terv, heti piszkozatok ütemezett Cowork-feladatból (`tartalom-naptar`) |
+| „állítsuk be a közösségi posztokat”, „más hangon írj” | a cég közösségi beállításai egy fájlban (`kozossegi-beallitasok`) |
+| „állítsuk be a Facebook-kiküldést”, „küldd ki a posztot” | a jóváhagyott Facebook- és Instagram-poszt kiküldése a cég saját tokenjével, a szerkesztő igene után (`meta-kapu-beallitas`) |
+| „új esemény”, „kampány az eseményhez” | teljes esemény-csomag piszkozatnak: posztok, hírlevelek, hirdetésszöveg (`esemeny-kampany`) |
+| „ebből a felvételből csinálj blogot”, „Shorts a videóból” | átiratból blog, YouTube-cím, Shorts-lista, hírlevél (`ujrahasznositas`) |
+| „mit mond rólunk a ChatGPT?”, „ajánl minket az AI?” | dátumos mérés az ügyfelek kérdéseivel, előtte-utána (`ai-lathatosag`) |
+| „legyen Google Cégprofilunk”, „mit írjunk a Google térképre?” | a Cégprofil szövegei a weboldal adataiból, beküldeni a szerkesztő küldi be (`cegprofil`) |
+| „kössük be a Search Console-t”, „mit keresnek, amikor megtalálnak?” | bekötés lépésről lépésre, utána a keresések és kattintások számai (`kereso-konzol`) |
+| „mér az oldal?”, „kössük be a Google Analyticset” | a Google Analytics 4 mérés be- és kikapcsolása, a szerkesztő igene után (`meres`) |
+| „hogy mentek a hirdetéseink?”, „hova tegyük a keretet?” | elemzés és javaslat a letöltött Meta-jelentésből, a keretet te állítod át (`hirdetes-elemzes`) |
+| „legyen más a szín, a betű, az elrendezés” | a Claude Design-kör: `get_design`, rajzolás, `create_design_upload`, `analyze_design` (`design-valtoztatas`) |
+| „nem kell az új kinézet, dobd el” | a terv a `get_design_job` válaszából, az elvetés a szerkesztő gombja a Kinézet részben (`design-valtoztatas`, 9. lépés) |
+| „melyik verzión vagy?" | a `plugin.json` `version` mezője (`alapszabalyok`) |
+
+⚠ Egy hosszú, összetett mondat rosszabb, mint két rövid, ha kettőt kérnek egyszerre,
+kérdezz vissza a sorrendre.
+
+## Amit NEM tudsz: és mit mondj helyette
+
+| kérés | miért nem | mit mondj |
+|---|---|---|
+| „publikáld" | szándékosan nincs ilyen művelet | „elkészítem, megmutatom, és a gomb a tiéd" |
+| „írd át a cikk harmadik bekezdését" | ⚠ a cikk ma nem blokk-alapú | „megírom az új bekezdést, a beillesztés a tiéd" (`cikk-iras`) |
+| „pontozd le" / „átmegy az ellenőrzésen?" | a mérés a szerveren fut: cikkre `cikk_audit` (0–100 pont), a gépi felületekre `audit_ai_readiness`, a linkekre `audit_links`; egy lap szövegét semmi nem pontozza | lefuttatod a megfelelő mérést, és elmondod, mi maradt benne; lapszövegre: „ezt nem tudom pontszámmal mérni", és **ne mondd, hogy átment** |
+| „véd a spam ellen az űrlap?" | igen, a kapcsolati űrlapon: egy címről 10 percen belül legfeljebb 5 beküldés megy át, és egy rejtett mező kiszűri a robotokat; a beküldés e-mailben érkezik, a Studióban nem tárolódik | ezt mondd el pontosan így, többet ne ígérj |
+| „futtass review-t" | ⚠ a szerver módszere nem létezik | „a review nem futott, mert nincs mihez nyúlni" (`tartalmi-review`) |
+| „hozz létre új lapot ÚJ sablonnal" | az új sablon-kulcs kód | „egy meglévő lap mintájára vagy más összeállításban létrehozom, rejtetten; új sablon fejlesztői munka" (`uj-layout`) |
+| „töltsd fel ezt a fájlt" | Coworkból a felhő-shellnek nincs kimenő hálózata | a `studio_upload_image` a TE gépedről tölt fel (jegy: `create_image_upload`); ha az sem megy: „töltsd fel a Studióban a blokk kép-slotjánál” (`kep`) |
+| „tegyél képet a cikkbe" | cikkbe ma nincs gépi kép-út (`image_text`) | „cikkbe képet ma a szerkesztő tesz, szólok, hova” (`kep`) |
+| „nevezd meg az ügyfelet" | 3. vasszabály | „cégtípussal és helyzettel tudom, a név külön döntés" |
+| „fordítsd le" | a nyelvek külön dokumentumban élnek | „megírom, de a másik nyelvet külön kell megnyitni; idézetet nem fordítok" |
+
+## Ha valami nem stimmel: a hibatérkép
+
+| amit látsz | mit jelent | mit teszel |
+|---|---|---|
+| `window.itStudio` nincs | nincs nyitva a Studio, vagy még tölt, vagy nem vagy belépve | `studio-ajto` „Hogyan futtasd", és mondd ki, ha JSON-t kaptál helyette |
+| `nincs_szerkeszto` | nincs megnyitott lap-szerkesztő | nyisd meg a lapot, várd meg a betöltést |
+| `ismeretlen_blokk` / `ismeretlen_mezo` | elévült azonosító vagy kitalált út | `allapot()` újra, a friss listából dolgozz |
+| `nem_engedett_blokktipus` | a lap nem engedi ezt a típust | `felvehetoTipusok`, ne helyettesítsd |
+| `nincs_jogosultsag` | a belépett szerkesztőnek nincs meg a képesség | ⚠ **ne próbáld újra**, más alany vagy más művelet kell |
+| `konfliktus` | közben más is módosította, gyakran egy MCP-tool a megnyitott lapon | ⚠ **olvasd újra**, ne küldd újra: az ajtón `reloadDraft({ discard: true })`, aztán a módosítás újra; a panelen az „Újratöltés a szerverről…” |
+| `mentes_sikertelen` | a mentés elbukott | az `uzenet` a szerver mondata, add tovább szó szerint |
+| `idopont_mult` / `idopont_tul_messze` | az élesítés ideje elmúlt, egy percen belül van, vagy egy évnél messzebb | az `uzenet` mondatát add tovább, és kérj új időpontot (`lap-szerkesztes`) |
+| `regi_valtozat_ervenytelen` | a korábbi változatban ma már nem létező blokk vagy beállítás van | a `message` mondatát add tovább, és ajánlj újabb változatot (`lap-szerkesztes`) |
+| `snapshot_invalid_document` | a mentés egyik dokumentuma ma már nem érvényes, például egy megszűnt blokk miatt. Semmi nem íródott | a `message` mondatát add tovább, és ajánlj újabb mentést vagy a lap korábbi változatát (`lap-szerkesztes`) |
+| `nincs_elozmeny_tar` | az oldal tartalmának nincs előzménye | mondd ki, és ne találj ki változatot |
+| `invalid_tags` | a cikk címkelistája túl hosszú (8 fölött), egy címke 40 karakternél hosszabb, vagy `#` vagy sortörés van benne; semmi nem íródott | a `message` mondatát add tovább, rövidítsd vagy vond össze, és a teljes listát küldd újra (`cikk-iras`) |
+| `kep_alt_ervenytelen` | az alt szöveg üres, a fájl neve, vagy 300 karakternél hosszabb | kérj egy mondatot arról, mit állít a kép (`kep`) |
+| `nem_szerializalhato` | a válasz nem ment át JSON-on | fejlesztői hiba, jelentsd |
+| 404 az egész `/studio` fán | a Studio ki van kapcsolva ezen a példányon | mondd ki; nem lapod hiánya |
+| 503 | hiányzó szerver-oldali munkamenet-titok | üzemeltetési hiba, ne próbálkozz |
+| belépő lap a sávban | a sáv saját cookie-tára | „lépj be ott is", ez normális, nem hiba |
+| egy Studio-eszköz, amiről egy skill ír, nincs a listádban | legtöbbször az eszköz engedélye „Blocked” a Claude beállításaiban; ritkábban régi a plugin | előbb ezt kérd: a szerkesztő a Customize → Connectors alatt, az oldal connectoránál állítsa az eszközt „Needs approval”-ra; ha ott sincs, `plugin-frissites` |
+| az MCP-connector nem kapcsolódik | a connector kijelentkezett, vagy a Studio most nem érhető el | kérd meg a szerkesztőt, hogy a Customize → Connectors alatt kapcsolja újra; ha hibát lát, mondd ki, és ne kezdj kerülőutat |
+| a tool eltűnt a listádból | az MCP-szerver átmenetileg lekapcsolt, vagy az engedélye „Blocked” lett | várj, hívd újra; ha nem jön vissza, nézd meg az engedélyét, mint fent |
+
+## Amit ez a skill NEM tud
+
+Nem tudja, ezen a gépen melyik skill töltődött be. Ha egy táblázatbeli út olyan skillre
+mutat, amit nem látsz, **mondd meg a szerkesztőnek**, ne pótold emlékezetből.

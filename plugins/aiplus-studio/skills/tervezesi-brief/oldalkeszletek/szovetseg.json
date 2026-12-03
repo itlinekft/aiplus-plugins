@@ -1,0 +1,158 @@
+{
+  "$comment": "Starting template #5 (research 11 §5): an association or trade body. A member portal or login area is out of scope: the Studio is a marketing site, so the site links out to the existing member system. Pages in menu order; see b2b-marketing.json for the field meanings.",
+  "schema": 1,
+  "id": "szovetseg",
+  "nev": "Egyesület, szakmai szövetség",
+  "ugyfeltipus": "egyesület vagy szakmai szövetség, tagsággal, rendezvényekkel és hírekkel",
+  "allapot": "beta",
+  "kivulEsik": [
+    "tagi belépő és tagnyilvántartás (a meglévő tagi rendszerre linkelünk)",
+    "esemény-regisztráció fizetéssel"
+  ],
+  "lapok": [
+    {
+      "id": "fooldal",
+      "menu": "Főoldal",
+      "ut": "/",
+      "sablon": "l1-landing",
+      "szakaszok": [
+        "hero",
+        "szolgaltatas-racs",
+        "szamok",
+        "elony-sav",
+        "gyik",
+        "kapcsolat"
+      ],
+      "megjegyzes": "A szolgáltatás-kártyák itt azt mutatják, mit kap a tag. Taglétszám csak valós számmal."
+    },
+    {
+      "id": "rolunk",
+      "menu": "Rólunk",
+      "ut": "/rolunk",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "csapat"
+      ],
+      "megjegyzes": "A csapat itt a vezetőség és az elnökség."
+    },
+    {
+      "id": "tagsag",
+      "menu": "Tagság",
+      "ut": "/tagsag",
+      "sablon": "l2-solution",
+      "szakaszok": [
+        "lapcim",
+        "elony-sav",
+        "folyamat",
+        "gyik",
+        "cta-sav"
+      ],
+      "megjegyzes": "A folyamat a belépés menete; a gomb a Belépés lapra visz."
+    },
+    {
+      "id": "belepes",
+      "menu": "Belépés",
+      "ut": "/tagsag/belepes",
+      "sablon": "l5-explainer",
+      "szakaszok": [
+        "proza",
+        "kapcsolat",
+        "regisztracio"
+      ],
+      "megjegyzes": "A Studio űrlapja kapcsolatfelvételre elég. Ha a belépéshez saját mezők kellenek, az a regisztráció szakasz, és az ügyfél saját blokkja lesz."
+    },
+    {
+      "id": "esemenyek",
+      "menu": "Események",
+      "ut": "/esemenyek",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "szolgaltatas-racs"
+      ],
+      "megjegyzes": "Eseménykártyák, mindegyik a saját eseménylapjára visz."
+    },
+    {
+      "id": "esemeny",
+      "menu": "Egy esemény (minta)",
+      "ut": "/esemenyek/<esemeny>",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "program",
+        "eloadok",
+        "beagyazas"
+      ],
+      "megjegyzes": "A jelentkezés a Belépés lap mintájára külön lap. A térkép az ügyfél saját blokkja."
+    },
+    {
+      "id": "hirek",
+      "menu": "Hírek",
+      "ut": "/hirek",
+      "sablon": "l5-materials",
+      "szakaszok": [
+        "cikk-lista"
+      ]
+    },
+    {
+      "id": "hir",
+      "menu": "Egy hír (minta)",
+      "ut": "/articles/<hir>",
+      "sablon": "cikk",
+      "szakaszok": []
+    },
+    {
+      "id": "tagjaink",
+      "menu": "Tagjaink",
+      "ut": "/tagjaink",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "szolgaltatas-racs"
+      ],
+      "megjegyzes": "Tagnévsor kártyákkal. Tag neve és logója csak a tag engedélyével."
+    },
+    {
+      "id": "dokumentumok",
+      "menu": "Dokumentumok",
+      "ut": "/dokumentumok",
+      "sablon": "l5-materials",
+      "szakaszok": [
+        "cikk-lista"
+      ]
+    },
+    {
+      "id": "kapcsolat",
+      "menu": "Kapcsolat",
+      "ut": "/kapcsolat",
+      "sablon": "l5-explainer",
+      "szakaszok": [
+        "proza",
+        "kapcsolat"
+      ]
+    },
+    {
+      "id": "impresszum",
+      "menu": "Impresszum",
+      "ut": "/impresszum",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "proza"
+      ],
+      "jogi": true
+    },
+    {
+      "id": "adatkezeles",
+      "menu": "Adatkezelési tájékoztató",
+      "ut": "/adatkezelesi-tajekoztato",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "proza"
+      ],
+      "jogi": true
+    }
+  ]
+}

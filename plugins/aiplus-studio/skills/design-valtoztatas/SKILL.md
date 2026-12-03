@@ -1,0 +1,127 @@
+---
+name: design-valtoztatas
+description: „Legyen más a szín, a betű, az elrendezés.” Mi szerkeszthető a Studióban azonnal, és mi megy a Claude Design-kör útján: a kinézet elkészítése, az előnézet, az élesítés vagy az elvetés.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# A design változtatása: mi a tiéd, és mi megy a design-körön
+
+Az oldal két rétegből áll. A **tartalom** a szöveg, a kép, a blokkok sorrendje, a lapok és a menü, ez a
+Studióban szerkeszthető, most rögtön. A **kinézet** a színek, a betűk, a térközök, egy blokk formája és egy
+új fajta szakasz, ez a design-ból készült kód. Ezt nem a Studióban írod át, hanem a Claude Designban rajzolja újra a
+szerkesztő, és mi alakítjuk át oldallá.
+
+| amit kér | szint | ki és hogyan |
+|---|---|---|
+| egy mondat, egy cím, egy kép, egy ár | 1. tartalom | te, a `lap-szerkesztes` szerint, a képet a `create_image_upload` úton |
+| blokk be, ki vagy másik sorrendbe, új lap, menüpont | 2. szerkezet | te, a `lap-szerkesztes` és az `uj-layout` szerint, a menü pedig terv, amit a szerkesztő hagy jóvá |
+| más szín, betű, elrendezés, egy blokk új formája, új fajta szakasz | 3. kinézet | a design-kör, lent |
+
+⛔ A kinézetet ne próbáld szövegmezőkkel utánozni, például színkódot írni egy címbe. Mondd ki, hogy ez a
+design-kör, és vezesd végig rajta.
+
+## Hogyan beszélj a kinézetről
+
+- A blokkot a látható nevén nevezd meg, úgy, ahogy a lapon kinéz („a zöld kártyasor a főoldal közepén”), az
+  azonosítót csak zárójelben. Ha a szerkesztő azt mondja, „ez itt”, nézd meg a panelen, melyik lapon van, vagy
+  kérdezd meg, melyik szakaszra gondol.
+- Előbb az oldal meglévő blokkjaival dolgozz: a színt, a betűt és az elrendezést a design-kör a blokkok
+  megtartásával is átírja. Új fajta szakasz csak akkor kell, ha a meglévők közül egyik sem jó.
+- Ha a szerkesztő nem tudja, hogyan kérje, AskUserQuestion-nel ajánlj fel kész kéréseket, például „legyenek
+  egyformák a kártyák” vagy „komolyabb, sötétebb színeket szeretnék”.
+
+## A design-kör, lépésenként
+
+1. **A mostani design:** `get_design` verziószám nélkül felsorolja a tárolt verziókat. Egy verzióval
+   visszaadja a `DESIGN.md`-t, az átadási jegyzetet és a lapokat szövegként.
+2. **Rajzolás:** a szerkesztő a Claude Designban dolgozik, a saját projektjében. Ha új beszélgetést
+   kezd, add oda neki a `get_design` szövegét, abból folytatja. A modell legalább Opus legyen.
+3. **Feltöltés:** a Claude Design „Project archive” exportja a `create_design_upload` úton jön be. A
+   válasz `next` mezője adja a `curl` parancsot. A 4 MB fölötti zipből előbb a lapok által nem használt
+   képek mennek ki.
+4. **Elemzés:** az `analyze_design` megmondja, melyik szakasz megy meglévő blokkra, és melyikhez kell
+   új. Ezt mondd el a szerkesztőnek a saját szavaiddal, a szakaszok nevével.
+5. **Átalakítás:** ha az elemzés szerint a design építhető, és a szerkesztő kéri az új kinézetet, indítsd
+   el a `start_design_job` hívással. A kódos részt a Studio csapatának gépe végzi, a kinézet megírását te,
+   a 6. lépés szerint. A válasz `eta` mezője mondja meg a várható időt. Az élő oldal és a publikált tartalom közben nem változik. Egyszerre egy munka
+   futhat. Ha a tool elutasítja, mondd el a szerkesztőnek a válasz kiútját, és ne indítsd újra ugyanazt.
+   Az indítás előtt ajánld fel a mentést az egész oldalról (`lap-szerkesztes`, „Mentés az egész oldalról”): a munka a
+   lapok piszkozataiba ír, és a mentés a mostani tartalmat őrzi meg. A kinézetet nem menti.
+   Az indítás után rögtön nyisd meg a Studiót a beépített böngésző-panelen az Indulás fülön a válasz
+   `studioUrl` linkjével, a `studio-navigacio` skill szerint, és hagyd ott. A szerkesztő így a chat mellett
+   látja a munkát, és nem kell kérnie.
+6. **Várakozás:** a munka állapotát a `get_design_job` adja. Minden hívásához a szerkesztőnek engedélyt kell
+   adnia, ezért az indítás után egy perccel kérdezd le először, mert a rád váró lépés általában az első két percben
+   jön, utána pedig hárompercenként. A két lekérdezés között percenként írj egy rövid sort, a homokozóban egy
+   `sleep 60` paranccsal várva: az utolsó válasz `allapot`, `nextStep` és `eta` mezője alapján írd meg, hol tart a
+   munka és nagyjából mennyi van hátra. Hosszabb csendes várakozás után a szerkesztő nem tudja, dolgozol-e.
+   Hibánál a válaszban ott a kód és a teendő.
+   Ha a válaszban `pack` mező van, a kinézet megírása rád vár, ne várj tovább. Hívd a `get_design_pack`-ot
+   paraméter nélkül: a válasza a bemeneti fájlokat is hozza a `files` mezőben. Ha a `batches` értéke 1-nél
+   nagyobb, a többi köteget a `batch` paraméterrel kérd le. Végezd el, amit az `instruction` kér, és az összes
+   kimeneti fájlt egyetlen `submit_design_pack` hívással küldd be: a `files` listában fájlonként a `file` és a
+   teljes `content`, ugyanabban a hívásban `done: true` értékkel. Így a szerkesztőnek csak kétszer kell
+   engedélyt adnia. Közben írd meg neki egy sorban, hogy most te írod a kinézetet, és ez néhány percig tart.
+   A lezárás után folytasd a lekérdezést ugyanígy, háromperces körökben.
+7. **Előnézet:** ha a munka `elonezeten`, a panelen töltsd be az `elonezet` linkjét, hogy a szerkesztő
+   azonnal lássa, és a chatben is add oda neki. A mostani oldal szövegei és SEO-adatai átkerülnek az új
+   kinézet piszkozataiba. Amit nem sikerült átvinni, azt a `nemAtvitt` lista sorolja fel: mutasd meg neki,
+   mert ezeket a szövegeket kézzel kell visszaírni.
+   Ha az oldal még épül, a terv menüje már a menüben van, a terv új lapjai rejtetten ott vannak a Studióban, a régi
+   „MINTA:” lapokat pedig a Studio elrejtette. Élő oldalon a menü javaslat marad, azt a szerkesztő menti.
+   Ha a munka `hiba` állapotban áll meg, vagy a válasz megállapításokat sorol, ne a nyers listát add tovább.
+   Mondd el egyenként, magyarul, mi a baj, és kinek a dolga: amit a következő kör magától javít, amit a
+   szerkesztő ír vissza a Studióban, és amit nekünk kell megnéznünk. Ez utóbbiból fejlesztési kérés lesz
+   (`uj-layout`). Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
+   szerkesztő nem élesít. Az összevetéshez add oda egymás alatt a két linket: az élő oldalt és az előnézetet.
+8. **Élesítés:** ha a szerkesztőnek tetszik, ő élesíti a Studióban, az Indulás fülön, az „Élesítem az új
+   kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével. MCP-n
+   át az élesítés nem indítható, ne is próbáld. Ha azt mondja, hogy megnyomta, kövesd a munkát a
+   `get_design_job` hívással úgy, mint a 6. lépésben, amíg `elesitve` nem lesz, és minden kör után írj
+   egy sort. Utána a szerkesztő a Studióban közzéteszi a piszkozatokat, élő oldalon a menüt is.
+9. **Elvetés:** ha a szerkesztőnek nem kell az új kinézet („dobd el”, „nem kérem”), ő veti el ugyanott, az
+   Indulás fül Kinézet részében, az „Elvetem az új kinézetet…” gombbal, majd az „Igen, elvetem” gombbal. Előtte
+   mutasd meg neki a `get_design_job` válaszának `elvetesTerv` lépéseit változatlanul: az előnézet újra az élő
+   oldalt mutatja, a munka érintetlen piszkozatai törlődnek, amit valaki átírt, megmarad, az élő oldal és a
+   publikált tartalom nem változik. Ha márkakészlet is várt az előnézeten, az is lekerül, utána a készletet újra
+   el kell menteni (`marka`). MCP-n át az elvetés sem indítható. Ha megnyomta, kövesd a munkát a
+   `get_design_job` hívással, amíg `elvetve` nem lesz. Ha a munka `elvetes_bukott` hibával visszakerül az
+   előnézetre, az élő oldal akkor sem változott: mondd meg neki, hogy szóljon annak, aki meghívta a Studióba.
+
+## A design Claude-ban készül, artifactként
+
+Az önálló Claude Design december 14-én bezár, utána a weboldal terve Claude-ban készül, artifactként. A tervezés
+munkarendje a `tervezesi-brief` skillben van; ezt a sorrendet kövesd.
+
+1. **Először az arculat.** Készíts a cégnek egy Design System artifactot a logóval, a színekkel, a betűpárral és a hangnemmel. Ha már van ilyen, azt használd, és a `marka` skill szerint vidd be a Studióba.
+2. **Utána a vászon.** Egy Design artifactban rajzold meg az oldal lapjait, ezzel a design systemmel. Minden lap egy teljes szélességű tábla, és a fájl neve a lap azonosítója, például `Fooldal.dc.html`. A közösségi bejegyzések képei ugyanerre a vászonra kerülnek, fix méretű táblára. Minden szakaszt és minden szöveget, gombot, linket és képet jelölj meg a brief szerint, mert a Studio a jelölésből bontja vissza a lapot.
+3. **Csomagolás.** Ha a szerkesztő szerint a terv kész, az Artifact eszközzel olvasd ki az artifactból ezeket:
+   - a `project/canvas.json` fájlt;
+   - minden táblát, amit a `canvas.json` `boards` mezője felsorol, `project/<név>.dc.html` néven;
+   - a `project/ds/` mappa fájljait;
+   - a `project/support.js` fájlt, ha kiolvasható.
+
+   Keresd meg a táblákban és a `ds/` stíluslapjaiban a `/_blob/<azonosító>` címeket, és mindegyik fájlt töltsd le az azonosítójával. Tedd őket a `project/blobs/` mappába beszédes névvel, és írd meg a `project/blobs.json` fájlt így: `{"blobs": {"<azonosító>": "blobs/<fájlnév>"}}`. A táblákban a címeket ne írd át, azt a Studio csinálja meg.
+4. **Feltöltés.** Zipeld be a `project/` mappát, hívd a `create_design_upload` eszközt, és futtasd a válaszban kapott `curl` parancsot a zippel, a `DESIGN.md` és az `ATADAS.md` fájllal. Ha a zip túl nagy, a nagy fotókat hagyd ki belőle, és egyenként töltsd fel őket a `create_image_upload` úton. Ha a `curl` a hálózati proxytól kap 403-at (a homokozó nem éri el a Studiót), ne kerülgesd: mondd meg a szerkesztőnek, hogy a szervezet adminja a Claude beállításaiban (Organization settings, Capabilities, Additional allowed domains) vegye fel a Studio címét (`<site.host>`), utána próbáld újra.
+5. **Ellenőrzés.** Az `analyze_design` megmondja, mi köthető a meglévő blokkokra. A `posztKepek` lista a fix méretű táblákat sorolja: ezek a bejegyzések képei, lap nem lesz belőlük.
+
+Ha a feltöltés hibával jön vissza, a válasz `nextStep` mondata megmondja, mit kell pótolni, például egy hiányzó táblát vagy képet. Pótold, és tölts fel újra egy új jeggyel.
+
+## Ha egy közzététel ezt mondja
+
+> „Ez a lap az új design blokkjait használja, és az élő oldal még a régi designnal fut. Előbb az új
+> designt kell élesíteni, utána a lapot.”
+
+Ez nem hiba, hanem védelem: a lap az új design blokkját használja, amit az élő oldal még nem ismer.
+Mondd el a szerkesztőnek, hogy előbb az élesítés jön, ez a 8. lépés, és a lap addig piszkozat marad.
+Ne próbáld a blokkot kicserélni csak azért, hogy a közzététel átmenjen.

@@ -1,0 +1,162 @@
+---
+name: kep
+description: Kép a weboldalra, mit VISEL a kép (mért állítást, nem díszt), alt-szöveg, generálás a szerkesztő saját kulcsával (helyi segéd), és hogy a feltöltés miért emberi lépés.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Kép: a kép állít valamit, vagy nincs rá szükség
+
+A briefben ez a képekre lett kimondva, és ez a lap legfontosabb mondata:
+
+> **Ha egy képről levehető a szám és semmit nem veszít, akkor az a kép dísz volt.**
+
+A 4. vasszabály ugyanez mondatokra. Képnél annyiban élesebb, hogy a dísz-kép nemcsak üres,
+hanem **drága**: helyet foglal, tölt, és azt sugallja, hogy bizonyít.
+
+⚠ **Stilizált ábra nem fabrikál bizonyítékot**, mert láthatóan ábra. Egy fotórealisztikus,
+kitalált „képernyőkép" viszont igen: az úgy néz ki, mint egy mérés. Ilyet ne generálj.
+
+## Mielőtt képet kérnél
+
+Három kérdés, ebben a sorrendben:
+
+1. **Mit állít a kép?** Ha nincs rá egymondatos válasz, a kép nem kell.
+2. **Van rá forrás?** Ha a kép egy számot visel, a szám a `forras-lap`-on áll.
+3. **Kell-e egyáltalán generálni?** Egy meglévő, valódi kép mindig erősebb, mint egy
+   generált. Kérdezd meg, van-e.
+
+## Generálás: a szerkesztő SAJÁT kulcsával
+
+Az `aiplus-studio-images` helyi segéd a pluginban él, és a képet a **szerkesztő gépén** állítja
+elő, az **ő** kulcsával. Nem az oldal számlájára megy, és a Studióban nincs képgeneráló végpont, tehát ez az egyetlen út.
+
+| tool | hol | mire |
+|---|---|---|
+| `studio_get_image_status` | aiplus-studio-images | **ezzel kezdj**, van-e kulcs, melyik modell, hova ír, mely oldalakra tölthet fel |
+| `studio_generate_image` | aiplus-studio-images | a kép a kimeneti mappába; a válasz `imageId` mezője kell a feltöltéshez |
+| `create_image_upload` | Studio MCP | rövid életű jegy (15 perc, EGY sikeres feltöltésre) + `uploadUrl` |
+| `studio_upload_image` | aiplus-studio-images | a kimeneti mappa képe a jeggyel, csak jóváhagyott oldalra; a válasz `url` mezője `/api/assets/<név>` |
+| `studio_setup_image_access` | aiplus-studio-images | ablak a szerkesztő gépén: `key` a saját kulcsa, `site` az oldal jóváhagyása, `migrate` a régi kulcsfájl áttétele |
+| `set_block_image` | Studio MCP | a kép egy lap KÉP-SLOTJÁBA, a DRAFTBA, mért mérettel; `alt` nélkül a kép saját alt szövegével |
+| `studio_list_images` | Studio MCP | a lapokon elhelyezett képek: méret, saját alt szöveg, elhelyezések. Csak olvas |
+| `studio_set_image_alt` | Studio MCP | a kép SAJÁT alt szövege; a lapok nem változnak |
+
+Az ajtón ugyanez: `kepBeallit(blokkId, ut, assetUrl, alt)`, utána `ment()` (`studio-ajto`).
+
+⚠ **A feltöltés CSAK tárol.** Semmi nem jelenik meg tőle, az elhelyezés külön hívás, és az is
+a DRAFTBA ír. A közzététel a szerkesztőé.
+
+**A kulcs SOHA nincs a repóban, és a chatben sem.** A szerkesztő a `studio_setup_image_access`
+`key` műveletével megnyíló ablakba illeszti be, és a kulcs a gépén marad, a segéd védett mappájában.
+Claude Code-ban a `GEMINI_API_KEY` env is jó. Ha `configured: false` jön vissza, ezt mondd el, és
+ajánld fel az ablakot. Ha a válasz régi kulcsfájlt jelez, a `migrate` művelet átteszi.
+
+**Feltölteni csak jóváhagyott oldalra lehet.** Az első feltöltés előtt hívd a
+`studio_setup_image_access` eszközt `site` művelettel, az oldal azonosítójával (a `studio_allapot`
+válaszának `site.id` mezője), és a szerkesztő az ablakban jóváhagyja az oldalt. Ezt csak egyszer kell
+megtenni oldalanként és gépenként.
+
+⚠ **Az oldal képstílusa a promptba kerül:** a `studio_generate_image` `style` mezőjébe a `szabalyok`
+válaszának `hang.kepStilus` mezőjét add. Csak akkor kapcsold ki (`useStyle: false`), ha a szerkesztő
+kifejezetten mást kér, és akkor mondd is ki, hogy kikapcsoltad.
+
+## Amit a kép NEM tartalmazhat
+
+- **Ügyfél- vagy partnerlogó.** A 3. vasszabály: valódi név csak szerződés ÉS dokumentált
+  hozzájárulás után, és egy *generált* logó ezt fogalmilag nem tudja teljesíteni.
+- **Szöveg.** A modell rosszul írja, és a szöveg nem fordítható. A tiltás a promptban áll.
+- **Kitalált termék-nézet.** Ha nem a mi felületünk, ne nézzen ki annak.
+- **Generált ember**, ha a szerkesztő nem kérte kifejezetten, az arcokhoz saját fotó kell.
+
+## Alt-szöveg: kötelező, és mondjon valamit
+
+Az `alt="kép"` átmegy minden gépi ellenőrzésen, és **használhatatlan** annak, aki
+képernyőolvasóval olvassa. A plugin kapuja a `set_block_image`-en a megadott üres és placeholder
+alt-szöveget elutasít, a túl rövidre figyelmeztet; a szerver az ürest mindenhol elutasítja
+(MCP, ajtó, mentés). Ha az `alt` mezőt kihagyod, a szerver a kép saját alt szövegét teszi a lapra,
+és ha a képnek nincs ilyen, név szerint elutasítja. ⚠ Az alt NYELVENKÉNT kell: a kép a lap egy nyelvi dokumentumába kerül, a
+másik nyelvre külön hívás, a saját alt-jával.
+
+Az alt-szöveg **azt mondja el, amit a kép ÁLLÍT**, nem azt, hogy mi látható rajta
+díszítésként.
+
+## A képek listája és az alt szöveg
+
+„Milyen képek vannak az oldalon?”, „hol szerepel ez a kép?”, „jók az alt szövegek?”: `studio_list_images`.
+Képenként adja a méretet, a kép saját alt szövegét (`alt`, ha még nincs, `null`) és minden elhelyezését (`uses`)
+a lappal, a nyelvvel, a slottal és az ott álló alt szöveggel. A saját szavaiddal mondd el, és ítéld meg az alt
+szövegeket: azt mondják-e el, amit a kép állít.
+
+- A lista csak a lapokon elhelyezett képeket mutatja. A feltöltött, de sehol nem használt kép, az archivált lap, a
+  cikkek, a márkakészlet és a keret képei nincsenek benne (`scope`). Ha erre kérdeznek, mondd ki.
+- „Ennek a képnek legyen ez az alt szövege”: `studio_set_image_alt` a kép címével (`/api/assets/…`) és a szöveggel.
+  Ez a kép saját szövege. A lapok ettől nem változnak, és közzétenni sem kell.
+- Ha a válaszban a `differingUses` nem üres, azokon a lapokon más alt szöveg áll. Kérdezd meg a szerkesztőt, hogy
+  azokat is átírd-e. Ha igen, a `set_block_image` egyenként írja át őket a piszkozatba, és a közzététel az övé.
+- Egy kép későbbi elhelyezésénél a `set_block_image` `alt` nélkül a kép saját szövegét kapja. Ha az adott lapon más
+  szöveg illik, add meg az `alt` mezőt, mert a megadott szöveg erősebb. Új feltöltésnél, vagy ha a képnek még nincs
+  saját szövege, az `alt` kötelező.
+- A kép saját szövege egy nyelven van. Más nyelvű lapra mindig add meg az `alt` mezőt azon a nyelven.
+- `kep_alt_ervenytelen`: a szöveg üres, a fájl neve, vagy 300 karakternél hosszabb. Kérj egy mondatot arról, mit
+  állít a kép.
+
+## Hova tehető kép: a slot
+
+Csak **kép-slotba**. A slotokat a `get_page_layout` `imageSlots`-a adja (az ajtón az `allapot()`
+blokkjainak `kepek`-je). Hogy melyik blokk visz képet, azt a téma dönti el: a prózai szakaszok
+(`solution-prose`, `content-section`, `explainer-section`) a szövegük után, és a téma saját
+blokkjai közül azok, amelyeknek kép-helyük van. Sok témán önálló képblokk is van. Slot nélküli
+helyre nem tehetsz képet: a `no_such_slot` válasz a lap slot-listáját adja.
+
+**Előbb nézd meg, van-e már üres slot a kért helyen.** Ha a kért hely melletti blokknak üres a kép-slotja, és a kép ott
+éppen a kért helyen jelenik meg, azt töltsd ki a `set_block_image`-dzsel. A prózai szakaszok a képet a szövegük után
+mutatják, ezért egy ilyen szakasz üres slotja a mögötte lévő hézagba esik. Így a lap felépítése nem változik. Mondd meg
+a szerkesztőnek, melyik szakaszhoz került a kép. Új képblokkot akkor vegyél fel, ha ilyen üres slot nincs, vagy a
+szerkesztő külön képet kér.
+
+**Kép egy új helyre**, ha nincs ilyen slot („tegyél ide egy képet a két szakasz közé”), az ajtón:
+
+1. `allapot()`: a `felvehetoTipusok` közül válassz egy képet vivő típust, a téma képblokkját
+   vagy egy `content-section`-t.
+2. `blokkFelvesz(tipus)`: az új blokk a lap végére kerül, üres szövegekkel és kép nélkül. A
+   szövegeit a szerkesztő kérése szerint töltsd ki (`lap-szerkesztes`), a kitöltetlen mezőt
+   hagyd üresen.
+3. `blokkMozgat(id, "fel")` lépésenként, amíg a kért helyre nem ér.
+4. `set_block_image` a blokk új slotjára (az `allapot()` `kepek`-je mondja meg az utat), majd
+   ment. Ha a képet nem kapod meg, a blokkot élesítés előtt töröld: üresen egy üres sáv lenne.
+
+Ha a lapon nincs képet vivő felvehető típus, mondd ki: ez a téma ide nem ad képes blokkot. A
+kódkérés vagy egy új dizájn hozhat ilyet. Képet szöveg-mezőbe ne írj.
+
+⚠ **Cikkbe ma nincs gépi kép-út.** A `cikk_blokk_ir` bekezdésből nem csinál képet (`image_text`).
+Mondd ki, és kérdezd meg a szerkesztőt.
+
+## A feltöltés
+
+⚠ Coworkban a felhő-konténer shelljének **nincs kimenő hálózata**, onnan a feltöltés nem
+megy. A `studio_upload_image` a SZERKESZTŐ gépéről tölt fel, jeggyel, ez a gépi út. Saját fotónál kérd meg
+a szerkesztőt, hogy tegye a képet a `studio_get_image_status` által mutatott kimeneti mappába, és a fájl nevével hívd.
+
+**Az eredeti fotót töltsd fel**, legfeljebb 4 megabájtig. A telefonra és a kisebb kijelzőkre szánt méreteket az oldal
+maga készíti el, ezért előtte ne kicsinyítsd és ne tömörítsd újra.
+
+Ha ez sem járható: **„töltsd fel a Studióban, az Aktuális Tartalom fülön, a blokk kép-slotjánál"**,
+ott alt nélkül a gomb nem is aktív. Ne kezdj kerülőutat, és ne találj ki kép-címet: a szerver
+csak LÉTEZŐ saját képet (`/api/assets/<név>`) fogad el (`bad_url`), külső címet nem tölt le.
+
+## A kész-jelentésben
+
+- honnan jött a kép: generált | feltöltött | meglévő;
+- az alt-szöveg, szó szerint;
+- **mit állít a kép**, egy mondatban;
+- ha stock vagy placeholder maradt: mondd ki, hogy cserélendő.

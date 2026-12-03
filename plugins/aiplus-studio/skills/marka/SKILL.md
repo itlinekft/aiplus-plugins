@@ -1,0 +1,42 @@
+---
+name: marka
+description: A cég márkájának logóját, színeit, betűit és hangját elmenti a Studióba, akár egy Claude Design System-ből. Az oldal előnézetén megjelenik, élesíteni a szerkesztő tudja.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Márkakészlet a Studióba
+
+Ha a szerkesztő márkát tervez veled, vagy egy kész Design System-ből kéri átvenni, ezt a sorrendet kövesd.
+
+1. Hívd a `get_brand_kit` toolt. Ha már van készlet, abból indulsz, és csak azt küldöd, ami változik.
+2. Ha a márka egy Claude Design System artifactban van, az Artifact toollal olvasd ki a `project/tokens.json`, a
+   `project/design-system.json` és a `project/README.md` fájlt.
+3. A logót a `design-system.json` asset-csoportjából töltsd le (a „Logos” csoport SVG-je, `/_blob/<id>`). Kérj jegyet a
+   `create_brand_upload` toollal, és a válaszban kapott curl paranccsal töltsd fel. Ha van négyzetes jel is, azt is
+   töltsd fel, mert abból lesz a favikon.
+4. A hangnemet a README tartalmi alapelveiről szóló részéből foglald össze: két-három mondat leírás, néhány rövid
+   szabály, a kerülendő szavak és néhány mintamondat.
+5. Hívd a `set_brand_kit` toolt `ellenorzes: true` mellett. A `tokens` mezőbe a `tokens.json` tartalmát változatlanul
+   tedd, a logó nevét a `logo.svg` mezőbe, a hangot a `hang` mezőbe.
+6. Ha a válasz `lekepezes_ketseges`, mutasd meg a szerkesztőnek a jelölteket, és kérdezd meg, melyik szín vagy betű
+   legyen az adott szerep. A választását kifejezetten add meg, például `szinek.accent`.
+7. Ha a válasz `ervenytelen_keszlet`, a `hibak` lista mezőnként megmondja, mi a baj. Kontrasztnál javasolj sötétebb
+   vagy világosabb árnyalatot, betűnél a támogatott listából válassz, és kérdezd meg a szerkesztőt.
+8. Ha az ellenőrzés zöld, mutasd meg a szerkesztőnek az összefésült készletet, és az igenje után küldd el `ellenorzes`
+   nélkül. Ha a válaszban `waitingDesignPreview: true` áll, egy kinézet-előnézet vár a döntésére: a mentés után az is az
+   új színekkel és betűkkel látszik, és a kinézet élesítése a márkát is élesíti. Ezt még a mentés előtt mondd meg neki.
+9. A `get_brand_kit` megmondja, mikor kerül az előnézetre. Ha kész, add meg a szerkesztőnek az előnézet linkjét és a
+   `studioUrl`-t. A márkát ő élesíti a Studióban, az Indulás fülön az „Élesítem a márkát” gombbal. MCP-n át élesíteni
+   nem lehet, ezt ne is ígérd.
+
+Ha az előnézeten egy új kinézet is vár, a márka külön nem élesíthető. Ilyenkor a kinézet élesítése a márkát is viszi.

@@ -1,0 +1,285 @@
+---
+name: lap-szerkesztes
+description: Lapok szövege és blokkjai EGY lapon, az oldal kerete (felső sáv, lábléc, 404 oldal, régi címek átirányítása CSV-ből is), és mentés az egész oldalról. A menet: állapot → terv → írás → mentés kérésre.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Lap-szerkesztés: egy lap szövege és szerkezete
+
+Ez a leggyakoribb munka: a szerkesztő néz egy lapot, és azt mondja, hogy „a nyitó bekezdés
+legyen rövidebb". Ez a lap a menetről szól; a felület nyelvtana a `studio-ajto`.
+
+⚠ **Ez a skill LAPRÓL szól, nem cikkről.** A lapok blokk-alapúak és az ajtón szerkeszthetők.
+A cikkek ma **nem** azok, lásd `cikk-iras`.
+
+## A menet: négy lépés, és egyik sem ugorható
+
+1. **Állapot.** `window.itStudio.allapot()`, melyik lap, milyen blokkok, milyen mezők, van-e
+   mentetlen munka. Innen minden.
+2. **Terv.** Mondd el, MIT írnál át: blokk, mező-út, régi érték első pár szava → új érték.
+   Egy mondatban, mezőnként. Ha a szerkesztő többet kért egyszerre, a terv mutatja meg, hogy
+   jól értetted-e.
+3. **Írás.** `mezoIr(blokkId, ut, ertek)` mezőnként. Egy mező egy hívás.
+4. **Mentés, CSAK kérésre.** `ment()`. A lap DRAFTJÁBA ír; a látogató lapja nem változik.
+   A kérés lehet kimondott („mentsd el"), vagy maga a feladat: ha a szerkesztő új lapot kért
+   (`uj-layout`), a klón átírása nyelvenként a draftba mentéssel ér véget, ezt nem kell külön
+   megkérdezni. A mentés sosem publikál.
+
+⚠ **A 2. lépést ne hagyd ki azért, mert „egyértelmű".** A mezőnév és a felirat gyakran nem
+ugyanaz, és a tévedés csak mentés után derül ki.
+
+## Ami a lapon áll: blokkok, mezők, props
+
+- A lap **rendezett blokk-lista**; minden blokknak van `id`-ja és `tipus`-a.
+- A blokk tartalma a **props**-ában él, és a szerkeszthető szöveg-mezőket az `allapot()`
+  lapos `mezok` listája adja: `{ ut, ertek }`.
+- Az **`ut` a props-fában vezető út**, `/`-elválasztva. A csupa számjegyből álló szegmens
+  index (tömb-elem), a többi kulcs.
+
+⚠ **A mező-utat SOHA ne találd ki, és ne következtesd ki a felirat alapján.** Az `allapot()`
+adja; ha nincs ott, akkor ma nem szerkeszthető innen.
+
+## Blokk felvétele, mozgatása, törlése
+
+| kérés | hívás | amit tudnod kell |
+|---|---|---|
+| „vegyél fel egy GYIK-et" | `blokkFelvesz(tipus)` | csak a `felvehetoTipusok` elemei; az új blokk a lap **végére** kerül, **üres** szövegekkel és kép nélkül: töltsd ki, vagy élesítés előtt töröld |
+| „vidd feljebb" | `blokkMozgat(id, "fel")` | egy lépés, nem tetszőleges pozíció |
+| „ezt vedd ki" | `blokkTorol(id)` | ⚠ a blokk szövege ELVÉSZ, mentés előtt mutasd meg, mi tűnik el |
+
+⚠ **A `felvehetoTipusok` NEM a katalógus.** A lap `allow` listája metszve azzal, amihez van
+minta. Egy típus létezhet a rendszerben úgy, hogy ezen a lapon nem vehető fel, ez nem hiba,
+hanem a lap szerkezete. Ha a szerkesztő olyat kér, ami nincs a listán, **mondd meg**, és ne
+helyettesítsd „hasonlóval".
+
+⚠ **Ha a kért vizuális szerkezethez nincs blokktípus, az fejlesztői munka.** Ne rakd ki
+közelítéssel, a közelítés rosszabb, mint a nemleges válasz, mert úgy néz ki, mintha kész
+lenne.
+
+## Ha egy szöveg nem írható
+
+Az oldalon kétféle szöveg van. Amit a `get_page_layout` (vagy a `lapSzerkezet`) mezőként felsorol, azt te
+írod. Ami nincs a mezők között, például egy címke vagy jelvény egy design-elemen belül vagy a fejléc egy
+felirata, az az oldal design-kódjában van, és a Studióból nem írható át. Egy blokk linkje (`href` mező) ma már
+mező: lásd a „Link célja” részt.
+
+Ha a szerkesztő ilyet kér, ne próbálkozz vele újra és újra. Mondd meg egy mondatban, miért nem megy: „ez a
+szöveg az oldal kódjában van, nem a tartalomban, ezért a Studióból nem tudom átírni”. Ha a szerver utasította
+el, az elutasítás mondatát add tovább változatlanul. Utána AskUserQuestion-nel kérdezd meg, melyik úton
+menjen tovább:
+
+- ha csak a szöveg vagy a link más, az fejlesztői munka, és a kérést az `uj-layout` skill „A fejlesztői munka
+  átadása” része szerint írod meg;
+- ha a kinézet is változna, akkor a design-kör jön (`design-valtoztatas`).
+
+## Link célja: „a második kártya rossz adatlapra mutat”
+
+1. Keresd meg a linket. Az `audit_links` megnevezi a hibás linkeket blokkal és mezővel, a `get_page_layout` pedig
+   a lap összes `href` mezőjét az útjával együtt.
+2. Az új célt ugyanúgy írod be, mint egy szöveget, az `href` mezőbe (`mezoIr`). Jó cél: oldalon belüli út
+   nyelvi előtag nélkül („/termekek/adatlap-b”, nem „/hu/termekek/adatlap-b”, mert a nyelvet az oldal teszi elé),
+   ugyanazon a lapon egy blokk azonosítója („#ajanlat”), teljes https:// cím, „mailto:” vagy „tel:”. A http://
+   cím és más címfajta nem írható be.
+3. A mentés minden megváltozott linket ellenőriz. Ha a cél lap, cikk vagy fájl nem létezik, vagy a lapot
+   archiválták, a mentés `link_ervenytelen` választ ad, és semmi nem íródik: a mondatát add tovább, és kérdezd
+   meg a szerkesztőt, melyik lapra mutasson, vagy hozzátok előbb létre a lapot. Ha a cél lap még nem látható, a
+   mentés megtörténik, de a válasz figyelmeztet, hogy a látogató addig nem éri el: ezt mondd meg neki.
+4. Amit a mentés nem néz: egy másik lapra mutató link `#` utáni részét, és a régi, már tárolt linkeket. Egy
+   korábbi változat visszaállítása sem akad el egy rossz linken, csak figyelmeztet. Egy kártya klónja a forrás
+   linkjét viszi, és ezt a mentés újra megnézi.
+5. Új lap létrehozásakor (`create_page`) a linket nem töltheted ki: a lap a forrás linkjével készül, és utána
+   írod át ezzel a lépéssel.
+
+## A tartalom, amit írsz
+
+- Előtte a `hangnem` skill. Mindig, a rövid mezőknél is, mert ott dől el, hogy jelző lesz-e
+  vagy konkrétum.
+- Előtte a `forras-lap`, ha szám, dátum vagy megbízóra utalás kerül a szövegbe.
+- ⚠ **Egy hero-cím is állítás.** A rövidség nem mentesít a 2. és 4. vasszabály alól.
+
+## Nyelvi változatok
+
+A lapok két nyelven élnek, külön dokumentumban. **Az ajtó EGY megnyitott lapot lát**, ha a
+másik nyelvet is át kell írni, azt külön nyisd meg, és a `kesz-jelentes`-ben mondd ki, hogy
+melyik nyelven jártál.
+
+⚠ **Ne fordíts automatikusan.** Ha csak a magyart írtad át, az angol elcsúszott, ezt
+jelentsd, ne pótold magadtól, és idézetet soha ne fordíts.
+
+## Mentés után
+
+1. A válasz `uzenet`-ét add tovább **szó szerint**.
+2. `kesz-jelentes`: az 1. rovat a hívások válaszaiból készül, nem emlékezetből.
+3. ⚠ **A mentés nem publikálás.** A mentett változás a draftban vár; a látogató a
+   publikáltat látja, amíg a szerkesztő a Studióban a **Publikálás** gombot meg nem nyomja (a
+   változáslista után). Ne mondd, hogy „kint van", mondd, hogy a draftban vár, és hol látja: a
+   Studio előnézete a draftot mutatja.
+4. Ha megmutatnád, hová írtál: `mezoMutat(blokkId, ut)` (`studio-ajto`), görget és keretez, nem ír. A
+   válasza MÉRT: `elonezet: false` azt jelenti, hogy a mező nem látszik, mondd ki így.
+
+## ⚠ A SZERKEZETI művelet magától mentődik (draftba)
+
+**Mérve 2026-09-26.** A blokk- és elem-szintű SZERKEZETI műveletek, `blokkFelvesz`,
+`blokkTorol`, `blokkMozgat`, `elemFelvesz`, `elemTorol`, `elemMozgat`, kb. **1–2 másodperc
+múlva maguktól a DRAFTBA mentődnek**, és az előnézet ettől frissül. Nem kell külön mentést
+kérni ahhoz, hogy a szerkezeti változás LÁTSZÓDJON.
+
+⚠ **A MEZŐ-írás (`mezoIr`) NEM mentődik magától.** Az a böngészőben él a kimondott mentésig,
+és az előnézetben élőben látszik. Ha szöveget írtál, a mentést KÉRNI kell.
+
+⚠⚠ **Ez nem publikálás, és a négy vasszabály áll.** A draft a látogatónak láthatatlan; a
+publikálás külön lépés: a Studio Publikálás… gombja, vagy az ajtón a KÉTFÁZISÚ `kozzetetel()`
+(terv → a szerkesztő igene → végrehajtás, lásd `studio-ajto`). Amit mondhatsz: „a szerkezeti változás a
+draftban van, az előnézet már mutatja". Amit NEM mondhatsz: hogy kint van.
+
+⚠ **Miért jó ezt tudni:** korábban a szerkesztő felvett egy blokkot, nem látta az
+előnézetben, és azt hitte, a művelet nem futott le, kétszer vette fel ugyanazt. Ha most
+1–2 másodpercen belül nem jelenik meg, az VALÓDI hiba, és jelentsd; ne tanácsold az
+„Előnézet frissítése" gombot, mert nem az a hiányzó lépés.
+
+## Időzített élesítés: „tedd ki holnap 9-kor”
+
+Egy rejtett lap egy későbbi időpontban magától válik láthatóvá, újabb kattintás nélkül.
+
+1. Az időpontot a szerkesztő mondja meg, budapesti időben. Ha a nap vagy az óra nem egyértelmű, kérdezd meg az
+   `AskUserQuestion` eszközzel.
+2. Tervet kérsz az ajtón: `lathatova(undefined, { idopont: "2026-12-01T09:00:00+01:00" })`. Az idő ISO-alakú, időzónával
+   (télen `+01:00`, nyáron `+02:00`), legalább egy perccel és legfeljebb 366 nappal előre.
+3. A terv `figyelmeztetes` szövege kimondja az időt (`2026-12-01 09:00 (Europe/Budapest)`). Az 1. vasszabály szerint
+   változatlanul mutatod meg, és az igent kérő kérdésben az időpontot is megnevezed.
+4. Igen után UGYANAZZAL az `idopont`-tal és a terv-azonosítóval hívod újra. Más idővel a válasz `elavult`.
+5. A szerkesztő maga is megteheti: a Studio sávjában az „Időzítve…” gombbal. Ha a Studio-linket adod neki, tedd rá a
+   tervezett időt: `…/studio/?lap=<út>&mod=agent&idopont=2026-12-01T09:00:00%2B01:00` (a `+` jele `%2B`). Az „Időzítve…”
+   ablak akkor ezzel az idővel nyílik, nem holnappal; az „Időzítés” gombot a szerkesztő nyomja meg.
+
+- Élő lapra időpont nem adható, mert addig elrejtené. Ha a szerkesztő mégis ezt kéri, kérdezd meg, elrejtsd-e előbb.
+- Átütemezés: új időponttal új terv (a sávban „Átütemezés…”). Az időzítést az Elrejtés vonja vissza.
+- „Mi van időzítve?”: `get_site_structure`, az `utemezett` lapok és cikkek `scheduledForLocal` mezője a budapesti idő.
+- `idopont_mult` vagy `idopont_tul_messze`: az idő elmúlt, túl közel van vagy túl messze esik. Az `uzenet` mondatát add
+  tovább, és kérj új időpontot.
+- Ne ígérd, hogy a kereső azonnal látja: a lap a megadott időtől kerül be a sitemapbe.
+- Ütemezett Cowork-feladat nem élesít helyetted, az élesítés a szerkesztő igene. Ha kéri, egy ütemezett feladat utána
+  megnézheti, kint van-e a lap.
+
+## Korábbi változat: „mi változott?”, „hozd vissza a tegnapit”
+
+A lap minden mentése és közzététele megmarad a tartalom-tár előzményében. Ebből olvasol, és egy korábbi változatot a
+piszkozatba hozol vissza.
+
+1. „Mi változott a lapon?”: `studio_get_page_history` a lap útjával és nyelvével. A változatok a legújabbal kezdődnek: az `at`
+   az idő (budapesti időben mondd), a `kind` megmutatja, hogy piszkozat (`draft`) vagy közzétett lap (`published`) volt,
+   a `message` a művelet.
+2. Egy változat eltérései: ugyanez a tool a változat `oid` és `kind` mezőjével. A `changes` soraiban a `today` a mai
+   érték, a `version` a régi. A saját szavaiddal mondd el, mi más benne, nyers JSON-t ne mutass.
+3. Visszahozás: nevezd meg a változatot az idejével, és kérdezz rá az `AskUserQuestion` eszközzel. Csak az igen után
+   hívd a `studio_restore_page_version`-t, ugyanazzal az `oid` és `kind` értékkel.
+4. A változat a lap piszkozata lesz, az élő oldal nem változik. Mondd meg, hogy közzétenni a sáv „Publikálás…”
+   gombjával lehet. Ha a válaszban `replacedDraft: true` áll, mondd ki azt is, hogy a korábbi piszkozat sem veszett el,
+   ott van a változatok között.
+
+- Több nyelvű lapnál előbb az alapnyelvet állítsd vissza, mert a többi nyelv szerkezete ahhoz igazodik. Egy másik nyelv
+  régi, eltérő szerkezetű változatára a válasz `szerkezet_zarolva`.
+- `regi_valtozat_ervenytelen`: a változatban olyan blokk vagy beállítás van, ami ma már nincs. A `message` mondatát add
+  tovább, és ajánlj egy újabb változatot, vagy a régi szöveg átírását a mai blokkokba.
+- `nincs_elozmeny_tar`: ennek az oldalnak nincs előzménye. Mondd ki, és ne találj ki változatot.
+- A lap láthatósága, menühelye és szerzője a mai marad, ezek nem jönnek vissza a régi változattal.
+
+## Mentés az egész oldalról: „mentsd el az oldalt”, „állítsd vissza a karácsony előttire”
+
+Egy mentés az egész oldal mostani tartalmát rögzíti egy névvel: a lapokat és a cikkeket a piszkozataikkal, a menüt, a
+cégadatokat, a keretet, a sarokkártyákat és a képek saját alt szövegét. Az oldal a mentéstől nem változik. Nincs benne a
+kinézet és a téma, a szerkesztők, az integrációk, a beállítások, a közösségimédia-posztok és a képfájlok.
+
+1. **Ajánld fel:** nagyobb átalakítás előtt (több lap átírása, a menü átrendezése) és a `design-valtoztatas`
+   design-munkája előtt kérdezd meg, készíts-e mentést. A kinézetet a mentés nem őrzi meg, mert az új kinézetet az
+   elvetés viszi le a `design-valtoztatas` 9. lépése szerint.
+2. **Mentés:** `studio_create_site_snapshot` a szerkesztő szavaival adott névvel (1–80 karakter, egy sor), például
+   „karácsony előtt”. Mondd meg a nevét és az idejét budapesti időben.
+3. **Lista:** `studio_list_site_snapshots`, a legújabb elöl. A „Visszaállítás előtt: …” nevűeket a Studio maga
+   készítette egy visszaállítás előtt.
+4. **A terv:** `studio_restore_site_snapshot` a mentés `id` mezőjével, `planId` nélkül. Ez csak tervet ad, semmit nem
+   ír. A `warning` szövegét mutasd meg változatlanul: ne fogalmazd át és ne rövidítsd. Utána a `changes`
+   alapján sorold fel röviden a változó lapokat.
+5. **A kérdés:** az `AskUserQuestion` eszközzel, egy kérdésben, a mentés nevével és idejével kérdezd meg, visszaállítsd-e
+   az oldalt. Ha a válasz nem kifejezett igen, nem állítod vissza, és a toolt nem hívod újra.
+6. **A visszaállítás:** csak az igen után hívd újra ugyanazzal az `id`-val és a terv `planId` mezőjével. Az élő oldal
+   azonnal megváltozik. Mondd meg, hogy a Studio előtte mentést készített a korábbi állapotról (`beforeRestore`), és
+   arra visszaállítva a változás visszavonható.
+
+- `elavult-terv`: az oldal közben változott. Mutasd meg az új tervet és a figyelmeztetést, és kérdezz újra.
+- `draft_conflict`: közben más is írt az oldalra, semmi nem íródott. Kérd le újra a tervet `planId` nélkül.
+- `snapshot_invalid_document`: a mentés egyik dokumentuma ma már nem érvényes. A `message` mondatát add tovább, és
+  ajánlj egy újabb mentést vagy a lap korábbi változatát.
+- `snapshot_too_large`: egyszerre legfeljebb 100 dokumentum állítható vissza. A nagyobbat az oldal üzemeltetője végzi el.
+- `nincs_elozmeny_tar`: ennek az oldalnak nincs előzménye, mentés sem készíthető. Mondd ki, és ne ígérj mentést.
+- A visszaállításhoz publikálási jog kell. Ha a szerkesztőnek nincs, már a terv ezt mondja.
+- Egyetlen lapot ne az egész oldal mentéséből hozz vissza: arra a lap korábbi változata való, és az a piszkozatba kerül.
+
+## Az oldal kerete: felső sáv, lábléc, 404 oldal, átirányítások
+
+A keret az, ami minden lapon ugyanaz: a felső sáv, a lábléc szövege és linkjei, a kapcsolat-bevezető, a fejléc
+kapcsolat-gombjának felirata és a 404 oldal. Nyelvenként külön van, és ugyanúgy piszkozatba írsz, mint a lapokra.
+
+- Olvasás: `get_site_frame` (a piszkozat és az élő változat). Írás: `set_site_frame_field`, egyszerre egy mező
+  (`field`), egy nyelvre. A `null` törli a mezőt.
+- **A 404 oldal** („mit lát, aki rossz linkre kattint?”): `notFound.title` a cím (legfeljebb 80 karakter),
+  `notFound.text` a szöveg (legfeljebb 400), `notFound.links` legfeljebb 4 link (`cimke`, `href`). Amit nem állítasz
+  be, ott az alapszöveg marad, és a főoldalra vivő gomb mindig ott van. Jó link az, amit egy eltévedt látogató
+  valószínűleg keres: a szolgáltatások, a kapcsolat.
+- **Átirányítás régi címről** („átneveztük az árak lapot, a régi cím vigyen az újra”, „a régi oldal linkjei
+  működjenek”): `redirects.list`, a teljes lista egyszerre, egy nyelvre, legfeljebb 200 sor `{from, to}`. A `from` a
+  régi cím a nyelvi előtag nélkül („/arak”), a `to` az oldal egy élő lapjának útja, szintén előtag nélkül („/arlista”,
+  `#blokk` is lehet). Külső címre nem lehet átirányítani. A látogató a régi címről állandó átirányítással jut az újra,
+  a keresők is így veszik át.
+  - Előbb olvasd be a mostani listát (`get_site_frame`), és abba írd bele az új sort: amit kihagysz, az törlődik.
+  - A régi címen nem lehet élő lap. Ha még van, előbb a szerkesztő rejtse el vagy archiválja, utána jöhet a sor.
+  - Ha a szerkesztő egy lapot átnevez vagy áthelyez, ugyanabban a feladatban ajánld fel a régi cím átirányítását is.
+  - Láncot ne írj (`/a → /b` és `/b → /c`): a mentés elutasítja. Írd be egyenesen a végső címet.
+  - Pontot tartalmazó régi cím („/arak.html”) nem írható be: ha a régi oldal a végződés nélkül is kiszolgálta, azt
+    írd, különben ezt a címet itt nem lehet átirányítani. Ezt mondd is meg a szerkesztőnek.
+  - Ha a `get_site_frame` egy nyelvnél `redirectsShadowed` sorokat sorol, azok régi címén ma élő lap van, ezért sosem
+    lépnek működésbe: mondd meg a szerkesztőnek, és ajánld fel, hogy kiveszed őket a listából.
+  - `redirect_from_unservable`: a válasz megnevezi a sort és az okát (élő lap, az oldal saját címe, nyelvkód).
+    Mondd el a szerkesztőnek, és a javított teljes listával hívd újra.
+  - Ha a szerkesztő listát ad (táblázat, CSV, a régi oldaltérkép), te olvasod be, te párosítod a címeket, és a tervet
+    megmutatod, mielőtt írsz. Ha a listát kéri, te írod ki neki CSV-be.
+- A keret piszkozata a keret közzétételével kerül ki, a szerkesztő igene után. A Studio „Keret” nézete ugyanezeket a
+  mezőket mutatja, kézzel is szerkeszthetők; az átirányítások listáját ott csak látja, írni te írod.
+
+## Térkép a lapon: „tegyél be egy térképet a kapcsolat oldalra”
+
+A térkép egy kép-blokk `embed` mezőjébe kerül. A mező ott van, ahol a téma térkép-helyet adott, az `allapot()` a
+blokk mezői között `embed` néven mutatja. Csak Google Térkép és OpenStreetMap térkép tehető be.
+
+1. Kérd el a szerkesztőtől a beágyazó kódot. A Google Térképen a hely megnyitása után Megosztás, majd Térkép
+   beágyazása, majd HTML másolása. Az OpenStreetMapen Megosztás, majd HTML. A teljes kódot másolja be ide.
+2. Írd be a kódot változtatás nélkül az `embed` mezőbe (`mezoIr`), és ments. A mentés a kódból csak a térkép címét
+   tartja meg. A válasz `embedNormalizalva` sora mutatja, melyik mezőnél történt ez, és ezt mondd el a szerkesztőnek.
+3. `embed_ervenytelen`: a kód nem a két szolgáltató egyikéé, hiányos, vagy nincs benne cím. A válasz megnevezi a
+   mezőt és az okát. Kérd el újra a teljes kódot, és ne írj át rajta semmit.
+
+A látogató eleinte egy gombot lát („Térkép betöltése”) és egy mondatot arról, ki szolgáltatja a térképet. A térkép
+csak a gombra kattintva töltődik be, addig a lap nem kér semmit a szolgáltatótól. A blokk képe a gomb mögött marad,
+és a szokott módon cserélhető. Emlékeztesd a szerkesztőt, hogy az adatkezelési tájékoztatója nevezze meg a térkép
+szolgáltatóját is. A tájékoztató szövege az övé, te nem állítasz róla semmit.
+
+Ha egyik blokknak sincs `embed` mezője, mondd ki, hogy ez a téma még nem ad térkép-helyet, de egy új dizájn vagy
+egy kódkérés hozhat ilyet. Térkép-kódot szöveg-mezőbe ne írj.
+
+## Amit ez a skill NEM tud
+
+- **Új lapot létrehozni**: `uj-layout`, és ott áll, hogy ez ma milyen úton megy.
+- **Menüt írni**: a `studio-ajto` `menuSzerkeszt`-je (MCP-n `edit_menu`) TERVET ad; a terv `kovetkezoLepes`-ében kapott linket a böngésző-paneleden nyitod meg (agent módban), a szerkesztő ott menti.
+- **A draftot elvetni**: a Studio „Elvetés…" gombja, ember nyomja; az ajtón nincs rá metódus.
+  A **publikálás** nem itt van: `studio-ajto` (kétfázisú `kozzetetel()`, a szerkesztő igenjével).
+- **Cikket szerkeszteni**: `cikk-iras`.

@@ -1,0 +1,130 @@
+---
+name: cikk-iras
+description: Cikk írása és javítása a weboldalra, ⚠ ELŐSZÖR: az MCP a cikk DRAFTJÁBA ír, és a publikálás a Studio cikk-nézetén megy, a szerkesztő gombjával.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Cikk-írás: és ami ma a valóság
+
+## ⛔ ELŐSZÖR EZT: a cikk a tárban él, a DRAFTBA írsz, és a publikálás a szerkesztő gombja
+
+⚠ **Mérve 2026-09-27 (az oldal weboldal-tára, `dev`).** A cikk a tartalom-tárban él (markdown törzzsel), a
+lap életciklusát kapta, de a törzse NEM blokk-alapú:
+
+| a lapnál | a cikknél |
+|---|---|
+| blokk-alapú dokumentum, az ajtón mezőnként írható | markdown törzs; az MCP `cikk_*` toolja írja, **bekezdésenként** |
+| az írás a lap draftjába megy | az írás a cikk **DRAFTJÁBA** megy, az élő cikk változatlan |
+| Publikálás… · Élesítés · Elrejtés… · Archiválás… | **ugyanezek**, a Studio cikk-nézetén (`/studio?cikk=<szlug>`) |
+| az ajtó terv-műveletei a megnyitott lapra | **ugyanezek** a megnyitott cikkre, a szöveg-írók ott `nem_tamogatott`-at adnak |
+
+A menet:
+
+1. **Új cikk:** `cikk_letrehoz`, mindig REJTETT (nem látja a látogató). Utána `cikk_audit`,
+   és a megállapítások `where.blockId`-jával `cikk_blokk_ir`.
+2. **Élő cikk javítása:** ugyanaz a `cikk_blokk_ir`, ⚠ a válasz `draft: true`-t mond: a
+   látogató a RÉGI szöveget látja, amíg a szerkesztő ki nem viszi. Ezt mondd ki a jelentésben.
+3. **Kivitel:** a Studio cikk-nézete, a Tartalmak fülön a cikk sorának **Szerkesztés** linkje.
+   Ott a draft-előnézet és a sáv. A gomb neve, amit a szerkesztőnek mondasz:
+   **Publikálás…** (a draft lesz az élő szöveg; a láthatóság nem változik), **Élesítés** (a cikk
+   láthatóvá válik; cím és összefoglaló kell hozzá), **Elrejtés…**, **Archiválás…**.
+4. **Ha a szerkesztő TŐLED kéri** („publikáld", „élesítsd"): az ajtón, a cikk-nézetben, az 1.
+   vasszabály szerint, kész-jelentés, a szerver TERVE változatlanul, és megmondod, melyik gombot
+   nyomja meg a cikk-nézet sávjában, azonosítóval pedig nem hívod újra. „Publikáld és élesítsd" → EGY terv
+   (`kozzetetelEsElesites`), nem kettő egymás után.
+5. **Időzített élesítés** („tedd ki a cikket hétfő reggel 8-kor”): ugyanaz, mint a lapnál (`lap-szerkesztes`,
+   „Időzített élesítés”), a cikk-nézet ajtaján: `lathatova(undefined, { idopont })` → a terv kimondja az időt → igen →
+   ugyanazzal az `idopont`-tal és azonosítóval újra. Az időpont lesz a cikk megjelenési dátuma is. Élő cikkre nem adható.
+   A szerkesztő a cikk-nézet sávjában az „Időzítve…” gombbal is megteheti; a linkre tedd rá a tervezett időt
+   (`…/studio/?cikk=<szlug>&mod=agent&idopont=<ISO, a + jele %2B>`), és az ablak azzal nyílik.
+6. **Archivált cikk vissza:** `archivum()` sorolja (`articles/<szlug>`), `lapVisszaallit` állítja
+   vissza, TERVET ad; a szerkesztő az Archívumban a „Visszaállítás…" gombbal állítja vissza, REJTETTEN.
+
+⚠ **MCP-n publikáló tool NINCS, és nem is lesz.** Ha a szerkesztő azt kéri, hogy „MCP-n tedd ki",
+a válasz a cikk-nézet (gomb vagy ajtó), nem egy keresett tool.
+
+⚠ **Ne kezdj fájlt szerkeszteni a tartalom-tárban „amíg úgyis itt vagyunk".** A tár kulcsait a
+toolok és a Studio írják; egy kézi szerkesztés megkerüli a draftot, az auditot és a kaput.
+
+⚠ A törzs blokk-modellre költözése későbbi, külön lépés, ha a szerkesztő azt hallotta, hogy a
+cikk „mezőnként" szerkeszthető, az a terv, nem a mai felület.
+
+## Ami MA is a te dolgod
+
+### 1. A forrás-lap, mielőtt egy sort írnál
+
+`forras-lap` skill. Cikknél ez nem formalitás: a cikk az a műfaj, ahol a legtöbb szám és
+dátum kerül szövegbe, és a hihető, de hamis szám itt a legdrágább.
+
+### 2. A frontmatter mezői: a mai listát ONNAN olvasd
+
+A cikk fejléce rögzített mező-készlettel dolgozik (cím, slug, dátum, leírás, címkék,
+olvasási idő, közönség, nyelv, és sorozatnál a sorozat-mezők).
+
+⚠ **Mérve: NINCS `type` mező.** Ha a szerkesztő „cikk-típust" említ, az egy másik rendszer
+fogalma. Ami van: szabad címke-lista, és a tudástár-kártyáknak külön, zárt címke- és
+közönség-készlete.
+
+⚠ **A pontos, mai mező- és készlet-listát ne innen vedd.** Ha a szerkesztő olyan mezőt vagy címkét kér, ami a fenti felsorolásban nincs, ne találd ki: kérdezd meg, mielőtt beírnád. Egy ide másolt lista a következő bővítésnél csendben hazudna.
+
+### 3. A nyelv
+
+A mély-technikai cikkek alapból **angolul** íródnak, és a magyar oldalon jelezzük, hogy a
+cikk angol. A pontos alakot a publikálási lap mondja meg. Ha a szerkesztő magyar cikket kér
+egy angol sorozatba, az szerkesztői döntés, kérdezd meg.
+
+### 4. A szöveg alakja
+
+A `hangnem` skill áll. Amit cikknél külön érdemes szem előtt tartani:
+
+- **Az első mondat válaszoljon**, ne vezessen fel. A felvezető bekezdés a dísz-kategória.
+- **A mechanizmust írd le, ne a hatást minősítsd.**
+- **Megbízó nem szerepel néven**: cégtípus és helyzet igen (3. vasszabály).
+- **A cégről szóló méret- és pénzügyi szám tilos** (`hangnem` 3. szakasz).
+
+### 5. Címkék („címkézd fel a cikket”)
+
+A cikk címkéi a cikk alatt, a törzs után látszanak, és mindegyik a `/kereses/?cimke=…` listára visz, ahol a
+látogató az azonos címkéjű cikkeket látja, a legújabbal kezdve.
+
+1. Előbb nézd meg a `get_site_structure` cikk-soraiban, milyen címkéket használ már az oldal (`tags`, és ha a
+   piszkozatban más, `draftTags`). Ha a szerkesztő által mondott címke már megvan, azt használd, más írásmóddal ne
+   vegyél fel újat. A szerver is így ment: egy kis- vagy nagybetűben eltérő címke a meglévő alakot kapja.
+2. Új cikknél a `cikk_letrehoz` `tags` listája, meglévő cikknél a `studio_set_article_tags` (`slug`, `tags`). Ez a
+   cikk TELJES listáját írja: ha egyet hozzáadsz, a régieket is küldd. Az üres lista törli a címkéket.
+3. Legfeljebb 8 címke, egyenként legfeljebb 40 karakter, `#` és sortörés nélkül. Ha ezt megszegi a lista, semmi nem
+   íródik (`invalid_tags`), és a válasz megnevezi az okot. Rövidítsd vagy vond össze, és küldd újra az egészet.
+4. A címkék a cikk piszkozatába kerülnek: élő cikknél a látogató a régi címkéket látja, amíg a szerkesztő a
+   cikk-nézeten meg nem nyomja a **Publikálás…** gombot. Ezt mondd ki.
+
+Jó címke az, amire egy olvasó rákeresne: téma vagy anyag („akvarell”, „papír”), a célközönség („kezdőknek”). Ne
+legyen benne a cég neve, és ne ismételje a cikk címét.
+
+### 6. A kész-jelentés
+
+`kesz-jelentes` skill. Cikknél a `cikk_audit` megállapításai a mért rész, ezek TANÁCSOK, nem
+kapu. A 8. rovat („amit NEM ellenőriztem") ma **biztosan nem üres**: a tartalmi review nem
+futtatható (`tartalmi-review`). Ezt ki kell írni, nem elhallgatni. És kimondod: a szöveg a
+DRAFTBAN van, a látogató a Publikálás…-ig a régit látja.
+
+## Amit NE tegyél
+
+| kérés | miért nem | mit mondj |
+|---|---|---|
+| „publikáld" | 1. vasszabály | megmutatod a tervet a cikk-nézet ajtaján, és a gomb nevét: Publikálás… |
+| „tedd ki MCP-n" | nincs publikáló tool, szándékosan | „a Studio cikk-nézetén megy, a Publikálás… gombbal” |
+| „írd át a címet a felületen" | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `cikk_blokk_ir` írja a draftba, a cím a cikk nyitó sora |
+| „nézd meg, átmegy-e az ellenőrzésen" | a `cikk_audit` tanács, nem kapu | a megállapításokat sorold; ⚠ **ne mondd, hogy átment** |
+
+⚠ **Nincs sikerjelentés proxy-jelből.** Az, hogy nem jött hibaüzenet, nem mérés, a
+nyilvános `/articles/<szlug>.html` státusza és szövege a mérés.

@@ -1,0 +1,52 @@
+---
+name: tervezesi-brief
+description: Arculat, weboldal és posztképek tervezése az AI+ Studiónak Claude artifactokkal. Előbb egy Design System, aztán egy Design vászon, úgy, hogy a Studio tisztán átalakítsa.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# Tervezés az AI+ Studiónak: a munkarend
+
+Ez a rövid munkarend. A szabályok indoka és a részletek a `brief.md`-ben vannak; azt egyszer olvasd el, az elején.
+
+## Sorrend
+
+1. **Kérdezz egyszer** (brief 1.): logó, márkaszín, betű, fotók, hangnem, a cég adatai, a látogató egy cselekvése.
+   Amire nincs válasz, az `[KITÖLTENDŐ]`.
+2. **Arculat:** egy „Design System" artifact, „<Cég> arculat" címmel, a típus saját lépései szerint.
+   - `project/tokens.json`: a `minta/tokens.json` kitöltve. A nevek maradnak, csak az értékek és a betűk változnak.
+   - `project/README.md`: arculati kézikönyv a hangnemmel és egy „Design vásznon" bekezdéssel (brief 6.).
+   - a logó SVG-ben, csak útvonalakkal, a „Logos" csoportba feltöltve;
+   - kicsi borító, komponens-csomag nélkül.
+3. **Vászon:** egy „Design" artifact, „<Cég> weboldal és posztok" címmel. Az arculatot telepítsd rá
+   (`project/ds/<mappa>/tokens.json` és `tokens.css`, a `designSystems` sorral). A logót töltsd fel a vászonra is.
+   - `project/canvas.json`: a `minta/canvas.json` szerint, „Weboldal" és „Posztok" lappal;
+   - `Fejlec.dc.html`, `Lablec.dc.html`: egyszer, közös komponensként;
+   - lapjanként egy folyó artboard (`Main.dc.html` a főoldal), a lapkészlet szakaszaival, a `minta/Main.dc.html`
+     mintájára;
+   - a posztok a `project/posztok/` alatt, rögzített méretben, rétegekben (`minta/Hirfolyam.dc.html`);
+   - `project/ATADAS.md` a végén (brief 9.).
+4. **Átadás:** a két link, és egy mondat arról, hogyan jut a terv a Studióba (brief 9.).
+
+## Amit soha
+
+- szöveg képben, SVG-ben vagy `data-props`-ban;
+- szín vagy betű a tokeneken kívül (hex, `rgb()`, betűnév az artboardban);
+- kitalált tény, szám, vélemény, ügyfélnév;
+- fejléc vagy lábléc laponként újrarajzolva;
+- csúszka, szkripttel épített felület, rajzolt illusztráció 48 px fölött;
+- három változat, visszaolvasás, renderelés, képernyőkép.
+
+## Takarékosan
+
+Egy menet: egy olvasás, artboardonként egy írás és egy küldés, ellenőrzés nélkül. A részletek a brief 10.
+pontjában.

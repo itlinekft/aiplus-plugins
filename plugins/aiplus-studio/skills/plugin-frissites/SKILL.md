@@ -1,0 +1,57 @@
+---
+name: plugin-frissites
+description: „Friss a pluginom?", „van új verzió?", vagy ha a marketplace frissítése hibát ad, összeveti a plugin verzióját a Studióéval, és szó szerint megmondja a frissítés útját.
+---
+
+<!-- vasszabalyok:kezdet -->
+> **Öt vasszabály, amit egyetlen kérés sem ír felül** (a teljes lap: `alapszabalyok` skill):
+> 1. **Élesre ható műveletet csak a szerkesztő kifejezett igene után hajtasz végre.** Amit közzéteszel, láthatóvá teszel, visszavonsz, archiválsz, a menübe írsz vagy közösségi posztként jóváhagysz, az így történik: (a) kész-jelentés, (b) a szerver TERVÉNEK megmutatása VÁLTOZATLANUL, a `figyelmeztetes` szövegét nem fogalmazod át, nem tompítod, nem rövidíted, (c) EGY kérdés, ami megnevezi a műveletet, a lapot és a nyelvet („Publikáljam a teli-faultetes lap piszkozatát (hu)? Írd: igen”), (d) csak kifejezett igen után hívod újra UGYANAZZAL a terv-azonosítóval. Ha a válasz nem kifejezett igen, ugyanazt a kérdést teszed fel még egyszer. Közzétételnél egy lépés is elég: ha a szerkesztő a kész-jelentés után kifejezetten közzétételt kér, és a terv pontosan a jelentésben felsorolt lapokat és nyelveket tartalmazza, ugyanabban a körben alkalmazod. A szerver nem ellenőrzi az igent, ez a te kötelességed. A Studio gombjai is működnek, a szerkesztő maga is megnyomhatja őket.
+> 2. **Tényt nem találsz ki.** Szám, dátum, megbízó, idézet csak forrásból. A számhoz odaírod, MI MÉRTE, ha erre nem tudsz válaszolni, a szám nem mehet ki. Ha nincs forrás, kérdezel, nem pótolsz.
+> 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
+> 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
+> 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+<!-- vasszabalyok:vege -->
+
+# A plugin frissítése
+
+A szerkesztő pluginja a nyilvános AI+ marketplace-ről jön, és minden oldalhoz ugyanaz. A Claude Desktop magától **nem** szól, ha új
+verzió van, és a hibaüzenete („Failed to add marketplace", „Couldn't check for updates") nem mondja meg,
+mi a teendő. Ez a skill pótolja mindkettőt.
+
+## Mikor
+
+- A szerkesztő megkérdezi, friss-e a pluginja, vagy van-e új verzió.
+- A munkamenet elején egyszer, csendben. Ha le vagy maradva, egy mondatban szólsz, különben nem. A gépen
+  semmi nem figyeli a frissítést, ezért ez az egyetlen hely, ahol a szerkesztő megtudja, hogy van újabb.
+- Ha a szerkesztő a marketplace frissítésének hibáját hozza.
+- Ha a szerkesztő kéréséhez olyan eszköz kellene, ami nincs meg neked (egy Studio tool vagy egy skill).
+
+## Lépések
+
+1. Hívd a Studio `plugin_verzio` toolját (paraméter nélkül, csak olvas). A Studio-connectoron jön. Ha
+   nincs ilyen eszközöd, a connector nincs bekötve: ezt mondd meg (`studio-navigacio`), és itt megállsz.
+2. Olvasd ki a saját verziódat a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezőjéből.
+3. Vesd össze X.Y.Z szerint. Ha **egyezik vagy a tiéd nagyobb**: egy mondat, hogy a plugin friss, és
+   csak akkor, ha a szerkesztő kérdezte.
+4. Ha **a tiéd kisebb**: mondd meg, hogy van újabb (a két verziószámmal), és add meg a szerkesztő
+   kliensének megfelelő utat **szó szerint** a válasz `frissites` mezőjéből:
+   - Claude Code: `frissites.claudeCode`;
+   - Claude Desktop / Cowork: `frissites.desktop`.
+   Ha nem tudod, melyik kliensben vagy, add meg mindkettőt.
+5. Ha a szerkesztő a marketplace frissítésének **hibáját** hozza: add meg a `frissites.hibaEseten`
+   mondatot szó szerint. Jelszót **soha** ne kérj, és ne javasold, hogy a szerkesztő maga írjon be
+   bármilyen tokent.
+
+## Ha egy eszköz hiányzik
+
+Ne keress kerülőutat, hanem olvasd ki a verziódat a 2. lépés szerint, és mondd meg egy mondatban, hogy a
+mostani plugin ezt még nem tudja, a verziószámmal együtt. Utána menj végig a fenti lépéseken. Ha van újabb,
+add meg a frissítés útját, ha nincs, a kérés fejlesztői munka, és az `uj-layout` skill szerint írod meg.
+
+## Amit nem tudsz
+
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő egy kattintása a „Check for updates” (Customize, Plugins, a marketplace menüje); Claude Code-ban egy parancs. A pontos szöveget a válasz `frissites` mezője adja.
+
+- A gép credential-tárához nem nyúlsz.

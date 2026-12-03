@@ -1,0 +1,155 @@
+{
+  "$comment": "Starting template #4 (research 11 §5): the marketing site of a B2B firm of about fifty people, edited by its marketing person. Pages in menu order; `ut` is the page path (`<x>` = one page per item); `sablon` is a core template key or `cikk`; `szakaszok` are ids from ../szakasz-szotar.json, top to bottom; `kivulEsik` lists what the set leaves out on purpose. The Studio checks it in its source repository.",
+  "schema": 1,
+  "id": "b2b-marketing",
+  "nev": "B2B cég marketingoldala",
+  "ugyfeltipus": "B2B szolgáltató vagy gyártó cég, nagyjából ötven fővel, ahol egy marketinges szerkeszti az oldalt",
+  "allapot": "beta",
+  "kivulEsik": [],
+  "lapok": [
+    {
+      "id": "fooldal",
+      "menu": "Főoldal",
+      "ut": "/",
+      "sablon": "l1-landing",
+      "szakaszok": [
+        "hero",
+        "szamok",
+        "szolgaltatas-racs",
+        "elony-sav",
+        "folyamat",
+        "gyik",
+        "kapcsolat"
+      ]
+    },
+    {
+      "id": "megoldasok",
+      "menu": "Megoldások",
+      "ut": "/megoldasok",
+      "sablon": "l3-index",
+      "szakaszok": [
+        "lapcim",
+        "szolgaltatas-racs",
+        "gyik"
+      ]
+    },
+    {
+      "id": "megoldas",
+      "menu": "Egy megoldás (minta)",
+      "ut": "/megoldasok/<megoldas>",
+      "sablon": "l2-solution",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "folyamat",
+        "elony-sav",
+        "szamok",
+        "gyik",
+        "cta-sav"
+      ],
+      "megjegyzes": "Ezt a lapot egyszer rajzold meg; a többi megoldás-lap ugyanezt a szerkezetet kapja."
+    },
+    {
+      "id": "iparagak",
+      "menu": "Iparágak",
+      "ut": "/iparagak",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "szolgaltatas-racs"
+      ]
+    },
+    {
+      "id": "esettanulmanyok",
+      "menu": "Esettanulmányok",
+      "ut": "/esettanulmanyok",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "szolgaltatas-racs"
+      ]
+    },
+    {
+      "id": "esettanulmany",
+      "menu": "Egy esettanulmány (minta)",
+      "ut": "/esettanulmanyok/<eset>",
+      "sablon": "l2-solution",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "szamok",
+        "velemenyek",
+        "cta-sav"
+      ],
+      "megjegyzes": "Szám és vélemény csak az ügyfél engedélyével; addig [KITÖLTENDŐ]."
+    },
+    {
+      "id": "tudastar",
+      "menu": "Tudástár",
+      "ut": "/tudastar",
+      "sablon": "l5-materials",
+      "szakaszok": [
+        "cikk-lista"
+      ]
+    },
+    {
+      "id": "cikk",
+      "menu": "Egy cikk (minta)",
+      "ut": "/articles/<cikk>",
+      "sablon": "cikk",
+      "szakaszok": []
+    },
+    {
+      "id": "karrier",
+      "menu": "Karrier",
+      "ut": "/karrier",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "elony-sav"
+      ]
+    },
+    {
+      "id": "rolunk",
+      "menu": "Rólunk",
+      "ut": "/rolunk",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "lapcim",
+        "proza",
+        "csapat"
+      ]
+    },
+    {
+      "id": "kapcsolat",
+      "menu": "Kapcsolat",
+      "ut": "/kapcsolat",
+      "sablon": "l5-explainer",
+      "szakaszok": [
+        "proza",
+        "kapcsolat"
+      ]
+    },
+    {
+      "id": "impresszum",
+      "menu": "Impresszum",
+      "ut": "/impresszum",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "proza"
+      ],
+      "jogi": true
+    },
+    {
+      "id": "adatkezeles",
+      "menu": "Adatkezelési tájékoztató",
+      "ut": "/adatkezelesi-tajekoztato",
+      "sablon": "l4-content",
+      "szakaszok": [
+        "proza"
+      ],
+      "jogi": true
+    }
+  ]
+}

@@ -33,6 +33,13 @@
       "source": "./plugins/aiplus-kereso",
       "version": "0.1.6",
       "description": "AI+ Kereső: ingyenes AI+ modul. Rangsorolt keresés a cég saját irataiban (szerződések, ajánlatok, számlák, levelek, jegyzőkönyvek; PDF, Word, Excel, e-mail) a saját Claude-odban: magyarul kérdezel, toldalékkal és ékezet nélkül is talál, és minden válasz megnevezi a fájlt. Az index a gépeden készül és ott marad (a mappádba nem ír); amit a Claude elolvas belőle, azt a Claude feldolgozza. Első lépés: „hogyan kezdjem a keresőt?”. Node.js kell hozzá; ha a gépen lévő túl régi, a modul első indításkor letölti a hivatalos Node.js-t. English: AI+ Search: free AI+ module. Ranked search over the company's own files (contracts, offers, invoices, mails, minutes; PDF, Word, Excel, e-mail) in your own Claude: ask in Hungarian, inflected or without accents, and every answer names the file. The index is built on your computer and stays there (it never writes into your folder); what Claude reads from it, Claude processes. First step: “how do I start the search?”. Needs Node.js; if the installed one is too old, the module downloads the official Node.js on first start."
+    },
+    {
+      "name": "aiplus-studio",
+      "displayName": "AI+ Studio",
+      "source": "./plugins/aiplus-studio",
+      "version": "1.0.0",
+      "description": "Hungarian website editing for Claude: oldalak, cikkek, hangnem, képek és közösségi posztok egy AI+ Studio oldalon. Az AI+ Studio plugin a Claude-ban dolgozó szerkesztőnek szól: skillek az oldal szövegeihez, cikkekhez, képekhez, közösségi posztokhoz és a kész-jelentéshez. Egy plugin minden oldalhoz: a bejelentkezett Studio-csatlakozók döntik el, melyik oldalon dolgozik. Publikálni mindig ember publikál. English: AI+ Studio is the shared plugin for editing a website that runs on the AI+ Studio, in your own Claude: skills for page text, articles, tone, images and social posts. One plugin serves every site: the Studio connectors you are signed in to decide which site you work on. A person always publishes."
     }
   ]
 }

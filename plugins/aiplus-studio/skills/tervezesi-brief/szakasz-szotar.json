@@ -1,0 +1,182 @@
+{
+  "$comment": "The closed section vocabulary of the Studio design brief (openspec change design-brief, D2). One row per section kind. `szerep` is an adapter role and `blokkok` the core block types that carry it, both from the Studio's source repository; `statusz` is derived there: mag = a `teljes` candidate, ugynok = only `reszleges`, hiany = none. Read it, do not edit it.",
+  "schema": 1,
+  "szakaszok": [
+    {
+      "id": "hero",
+      "cimke": "Nyitó szakasz",
+      "szerep": "hero",
+      "blokkok": ["landing-hero"],
+      "statusz": "ugynok",
+      "ok": "Csak a főoldalon. A mag nyitó blokkja egy kettévágott alapállítást és két-három rövid pontot vár; a terv nyitó szakaszát erre kell rátölteni."
+    },
+    {
+      "id": "lapcim",
+      "cimke": "Lap eleje",
+      "szerep": "lapcim",
+      "blokkok": ["solution-definition", "content-section"],
+      "statusz": "mag",
+      "ok": "A belső lapok nyitása: cím, egy-két mondat, legfeljebb egy kép."
+    },
+    {
+      "id": "szolgaltatas-racs",
+      "cimke": "Szolgáltatás-kártyák",
+      "szerep": "kartyak",
+      "blokkok": ["content-cards", "landing-solutions", "solution-branch-cards", "solution-modules"],
+      "statusz": "mag",
+      "ok": "Kártyarács: cím, rövid leírás, link a saját lapjára."
+    },
+    {
+      "id": "elony-sav",
+      "cimke": "Előnyök",
+      "szerep": "kartyak",
+      "blokkok": ["content-items", "landing-persona", "solution-modules"],
+      "statusz": "mag",
+      "ok": "Három-hat tétel: név és egy-két mondat."
+    },
+    {
+      "id": "csapat",
+      "cimke": "Csapat",
+      "szerep": "kartyak",
+      "blokkok": ["content-items", "content-cards"],
+      "statusz": "mag",
+      "ok": "Név, szerep, rövid bemutatkozás; a hosszabb bemutatkozás külön lapon, kártya-linkkel."
+    },
+    {
+      "id": "szamok",
+      "cimke": "Számok",
+      "szerep": "metrika",
+      "blokkok": ["landing-metrics", "solution-proof"],
+      "statusz": "mag",
+      "ok": "Érték, utótag, címke. Csak valós, az ügyféltől kapott szám."
+    },
+    {
+      "id": "folyamat",
+      "cimke": "Folyamat, lépések",
+      "szerep": "lepesek",
+      "blokkok": ["landing-workflow", "solution-build"],
+      "statusz": "ugynok",
+      "ok": "A főoldali változat fotót és előtte/most ábrát is vár; a belső lapon egyszerű lépéslista."
+    },
+    {
+      "id": "gyik",
+      "cimke": "Gyakori kérdések",
+      "szerep": "gyik",
+      "blokkok": ["landing-faq", "solution-faq"],
+      "statusz": "mag",
+      "ok": "Kérdés és válasz párok. Az AI-válaszok forrása is."
+    },
+    {
+      "id": "cta-sav",
+      "cimke": "Cselekvésre hívó sáv",
+      "szerep": "cta",
+      "blokkok": ["solution-cta", "explainer-cta"],
+      "statusz": "mag",
+      "ok": "Egy mondat és egy gomb. A főoldalon nincs ilyen blokk: ott a kapcsolat szakasz zár."
+    },
+    {
+      "id": "kapcsolat",
+      "cimke": "Kapcsolat, űrlap",
+      "szerep": "urlap",
+      "blokkok": ["landing-contact", "contact-section"],
+      "statusz": "mag",
+      "ok": "A keret a terv, az űrlap mezői a Studióéi (név, e-mail, üzenet). Telefon és cím a szakasz szövegében."
+    },
+    {
+      "id": "proza",
+      "cimke": "Szöveges szakasz",
+      "szerep": "proza",
+      "blokkok": ["content-section", "solution-prose", "solution-situation", "explainer-section", "landing-about"],
+      "statusz": "mag",
+      "ok": "Cím, bekezdések, legfeljebb egy kép."
+    },
+    {
+      "id": "tablazat",
+      "cimke": "Táblázat",
+      "szerep": "tablazat",
+      "blokkok": ["explainer-section", "content-table"],
+      "statusz": "mag",
+      "ok": "Szabad táblázat a magyarázó lapon; a tartalmi lapon rögzített oszlopokkal."
+    },
+    {
+      "id": "program",
+      "cimke": "Program",
+      "szerep": "tablazat",
+      "blokkok": ["explainer-section", "content-table"],
+      "statusz": "mag",
+      "ok": "Rendezvény programja táblázatként: időpont, cím, előadó."
+    },
+    {
+      "id": "eloadok",
+      "cimke": "Előadók",
+      "szerep": "kartyak",
+      "blokkok": ["content-items", "content-cards"],
+      "statusz": "mag",
+      "ok": "Név, szerep, egy mondat. Fotó csak az ügyféltől kapott képpel."
+    },
+    {
+      "id": "cikk-lista",
+      "cimke": "Cikkek, anyagok listája",
+      "szerep": "cikklista",
+      "blokkok": ["materials-grid"],
+      "statusz": "ugynok",
+      "ok": "A mag anyagrácsa címkékkel és szűrővel; a cikk-oldal maga a Studio cikk-rendszeréé."
+    },
+    {
+      "id": "idovonal",
+      "cimke": "Történet, idővonal",
+      "szerep": "idovonal",
+      "blokkok": ["landing-about"],
+      "statusz": "ugynok",
+      "ok": "Csak a főoldalon, a bemutatkozó blokk részeként."
+    },
+    {
+      "id": "velemenyek",
+      "cimke": "Vélemények",
+      "szerep": "idezet",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "Nincs mag-blokk. Csak valós, írásban engedélyezett vélemény; az ügyfél saját blokkja lesz."
+    },
+    {
+      "id": "logo-racs",
+      "cimke": "Logók",
+      "szerep": "galeria",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "Nincs mag-blokk. Csak olyan logó, amelynek használatát a gazdája engedte."
+    },
+    {
+      "id": "galeria",
+      "cimke": "Képgaléria",
+      "szerep": "galeria",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "Nincs mag-blokk; előzménye az asztalos téma saját galéria-blokkja."
+    },
+    {
+      "id": "arazo-csomagok",
+      "cimke": "Árak, csomagok",
+      "szerep": "arlista",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "Nincs mag-blokk. Ár csak az ügyféltől kapott, érvényes számmal."
+    },
+    {
+      "id": "beagyazas",
+      "cimke": "Térkép, beágyazás",
+      "szerep": "interaktiv",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "Nincs mag-blokk; külső szkriptet a mag nem tölt be. Térkép, időpontfoglaló, videó-lejátszó ide tartozik."
+    },
+    {
+      "id": "regisztracio",
+      "cimke": "Regisztráció saját mezőkkel",
+      "szerep": "urlap",
+      "blokkok": [],
+      "statusz": "hiany",
+      "ok": "A Studio űrlapja kapcsolat-űrlap. Jegytípus, létszám, tagsági adatok: az ügyfél saját blokkja."
+    }
+  ]
+}

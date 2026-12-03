@@ -1,0 +1,127 @@
+{
+  "$comment": "Starting template #7 (research 11 §5): the campaign landing and the social kit, used next to every other template. The campaign landing is an l2-solution page until STB-104 brings its own template; the form it leads to is the site's Kapcsolat or Belépés page, because l2-solution allows no core form. Social sizes are [S] in research 11 §4.2 §6: re-check against Meta's and LinkedIn's own pages before a paid campaign.",
+  "schema": 1,
+  "id": "kampany",
+  "nev": "Kampány-landing és közösségi készlet",
+  "ugyfeltipus": "bármelyik sablon mellé: egy kampány, egy rendezvény vagy egy ajánlat hirdetéséhez",
+  "allapot": "beta",
+  "kivulEsik": [
+    "közösségi bejegyzések közzététele és ütemezése (hamarosan, STB-104)"
+  ],
+  "lapok": [
+    {
+      "id": "kampany",
+      "menu": "Kampány (minta)",
+      "ut": "/<kampany>",
+      "sablon": "l2-solution",
+      "szakaszok": [
+        "lapcim",
+        "elony-sav",
+        "folyamat",
+        "velemenyek",
+        "gyik",
+        "cta-sav"
+      ],
+      "megjegyzes": "Nem kerül a főmenübe. A gomb a jelentkezési vagy a kapcsolati lapra visz."
+    }
+  ],
+  "kozossegi": {
+    "formatumok": [
+      {
+        "id": "hirfolyam",
+        "nev": "Hírfolyam, álló",
+        "szelesseg": 1080,
+        "magassag": 1350,
+        "arany": "4:5"
+      },
+      {
+        "id": "negyzet",
+        "nev": "Négyzetes és körhinta-kártya",
+        "szelesseg": 1080,
+        "magassag": 1080,
+        "arany": "1:1"
+      },
+      {
+        "id": "tortenet",
+        "nev": "Történet",
+        "szelesseg": 1080,
+        "magassag": 1920,
+        "arany": "9:16",
+        "szovegmentes": {
+          "felul": 0.25,
+          "alul": 0.35
+        }
+      },
+      {
+        "id": "linkedin-link",
+        "nev": "LinkedIn link-kép",
+        "szelesseg": 1200,
+        "magassag": 627,
+        "arany": "1.91:1"
+      },
+      {
+        "id": "megosztasi-kep",
+        "nev": "Megosztási kép (OG)",
+        "szelesseg": 1200,
+        "magassag": 630,
+        "arany": "1.91:1"
+      },
+      {
+        "id": "video-borito",
+        "nev": "Videó-borító",
+        "szelesseg": 1280,
+        "magassag": 720,
+        "arany": "16:9"
+      }
+    ],
+    "sablonok": [
+      {
+        "id": "bejelentes",
+        "nev": "Bejelentés",
+        "formatumok": [
+          "hirfolyam",
+          "negyzet",
+          "linkedin-link"
+        ]
+      },
+      {
+        "id": "cikk-ajanlo",
+        "nev": "Cikkajánló",
+        "formatumok": [
+          "hirfolyam",
+          "linkedin-link",
+          "megosztasi-kep"
+        ]
+      },
+      {
+        "id": "esemeny",
+        "nev": "Esemény",
+        "formatumok": [
+          "hirfolyam",
+          "negyzet",
+          "tortenet"
+        ]
+      },
+      {
+        "id": "idezet",
+        "nev": "Idézet vagy vélemény",
+        "formatumok": [
+          "negyzet",
+          "hirfolyam"
+        ],
+        "megjegyzes": "Csak valós, engedélyezett idézettel."
+      },
+      {
+        "id": "korhinta",
+        "nev": "Körhinta, három-öt kártya",
+        "formatumok": [
+          "negyzet"
+        ],
+        "kartyak": {
+          "min": 3,
+          "max": 5
+        }
+      }
+    ]
+  }
+}
