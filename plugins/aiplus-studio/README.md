@@ -78,7 +78,7 @@ A képes segéd a kulcsot ebben a sorrendben keresi: a `GEMINI_API_KEY` környez
 
 ### Ha valami nem megy
 
-- **„Nincs bekötött Studio":** a csatlakozó hiányzik, vagy nem vagy belépve. Nézd meg a Customize › Connectors alatt, és lépj be újra.
+- **„Nincs bekötött Studio":** a csatlakozó hiányzik, ki van kapcsolva ehhez a beszélgetéshez, vagy nem vagy belépve. Nézd meg a beszélgetés „+” menüjében a „Connectors” alatt, aztán a Customize › Connectors alatt (a „Blocked” állapotot állítsd „Needs approval”-ra), és lépj be újra.
 - **Hiányoznak a kép- vagy a Meta-eszközök:** nincs Node.js, vagy a telepítése után nem indult újra a Claude Desktop. Claude Code-ban a `/mcp` mutatja a helyi szerverek állapotát, a `claude doctor` pedig a telepítését.
 - **Nem nyílt meg az ablak:** a Claude kiírja a parancsot, nyiss egy terminált, és futtasd.
 - **„This marketplace is already added.":** a marketplace már fent van. Manage marketplaces › More actions › Check for updates, aztán a Discover részben keresd az AI+ Studiót.

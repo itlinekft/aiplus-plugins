@@ -11,7 +11,7 @@ description: „Mit tudsz?", „mit mondjak neked?", „miért nem megy?", a par
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
-> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
+> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
 
@@ -26,7 +26,8 @@ viszi neked: ha a szerkesztő kérdez, ebből válaszolsz, röviden, nem leltár
   törlése. Mentés csak kérésre.
 - **Szöveget írok** a hangnem és a forrás-lap szerint, cikket is, a beszélgetésben.
 - **Képet** generálok a te kulcsoddal, alt-szöveggel együtt.
-- **Publikálni nem tudok**: az emberi lépés.
+- **Publikálni** is tudok, de csak a te igened után: előbb tervet kérek, a figyelmeztetését változatlanul megmutatom,
+  egy kérdéssel megnevezem, mit teszek ki, és csak a kimondott igen után alkalmazom ugyanazt a tervet. A Studio gombját te is megnyomhatod.
 
 ⚠ Ha a szerkesztő olyat kérdez, ami a fenti négyen kívül esik, **nézd meg, mit mond róla a
 skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
@@ -99,7 +100,7 @@ kérdezz vissza a sorrendre.
 
 | kérés | miért nem | mit mondj |
 |---|---|---|
-| „publikáld" | szándékosan nincs ilyen művelet | „elkészítem, megmutatom, és a gomb a tiéd" |
+| „publikáld" | csak a te igened után: előbb terv, annak változatlan figyelmeztetése, egy megnevező kérdés | „megmutatom a tervet és azt, mi kerül ki élesbe; ha igent mondasz, megteszem. A Studio gombját te is megnyomhatod" |
 | „írd át a cikk harmadik bekezdését" | ⚠ a cikk ma nem blokk-alapú | „megírom az új bekezdést, a beillesztés a tiéd" (`cikk-iras`) |
 | „pontozd le" / „átmegy az ellenőrzésen?" | a mérés a szerveren fut: cikkre `cikk_audit` (0–100 pont), a gépi felületekre `audit_ai_readiness`, a linkekre `audit_links`; egy lap szövegét semmi nem pontozza | lefuttatod a megfelelő mérést, és elmondod, mi maradt benne; lapszövegre: „ezt nem tudom pontszámmal mérni", és **ne mondd, hogy átment** |
 | „véd a spam ellen az űrlap?" | igen, a kapcsolati űrlapon: egy címről 10 percen belül legfeljebb 5 beküldés megy át, és egy rejtett mező kiszűri a robotokat; a beküldés e-mailben érkezik, a Studióban nem tárolódik | ezt mondd el pontosan így, többet ne ígérj |
@@ -132,7 +133,7 @@ kérdezz vissza a sorrendre.
 | 503 | hiányzó szerver-oldali munkamenet-titok | üzemeltetési hiba, ne próbálkozz |
 | belépő lap a sávban | a sáv saját cookie-tára | „lépj be ott is", ez normális, nem hiba |
 | egy Studio-eszköz, amiről egy skill ír, nincs a listádban | legtöbbször az eszköz engedélye „Blocked” a Claude beállításaiban; ritkábban régi a plugin | előbb ezt kérd: a szerkesztő a Customize → Connectors alatt, az oldal connectoránál állítsa az eszközt „Needs approval”-ra; ha ott sincs, `plugin-frissites` |
-| az MCP-connector nem kapcsolódik | a connector kijelentkezett, vagy a Studio most nem érhető el | kérd meg a szerkesztőt, hogy a Customize → Connectors alatt kapcsolja újra; ha hibát lát, mondd ki, és ne kezdj kerülőutat |
+| az MCP-connector nem kapcsolódik | a beszélgetésben ki van kapcsolva, kijelentkezett, vagy a Studio most nem érhető el | mondd ki, hogy az oldal connectora nem válaszolt, és nevezd meg a két kapcsolót: a beszélgetés „+” menüjében a „Connectors” alatti kapcsolót, amely az új beszélgetésekre is megmarad, és a Customize → Connectors alatti beállítást. Más connectort ne próbálj ki helyette, és ne kezdj kerülőutat |
 | a tool eltűnt a listádból | az MCP-szerver átmenetileg lekapcsolt, vagy az engedélye „Blocked” lett | várj, hívd újra; ha nem jön vissza, nézd meg az engedélyét, mint fent |
 
 ## Amit ez a skill NEM tud

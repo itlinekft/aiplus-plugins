@@ -1,6 +1,6 @@
 ---
 name: cikk-iras
-description: Cikk írása és javítása a weboldalra, ⚠ ELŐSZÖR: az MCP a cikk DRAFTJÁBA ír, és a publikálás a Studio cikk-nézetén megy, a szerkesztő gombjával.
+description: Cikk írása és javítása a weboldalra, ⚠ ELŐSZÖR: az MCP a cikk DRAFTJÁBA ír, és a publikálás a Studio cikk-nézetén megy, a szerkesztő igene után vagy a gombjával.
 ---
 
 <!-- vasszabalyok:kezdet -->
@@ -11,7 +11,7 @@ description: Cikk írása és javítása a weboldalra, ⚠ ELŐSZÖR: az MCP a c
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Kérd az üzemeltetőt, vagy frissítsd a plugint: Check for updates.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
-> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
+> **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, egy rövid mondatban mondd ki, hogy ehhez a skillhez nincs kiegészítés. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
 
@@ -51,8 +51,8 @@ A menet:
 6. **Archivált cikk vissza:** `archivum()` sorolja (`articles/<szlug>`), `lapVisszaallit` állítja
    vissza, TERVET ad; a szerkesztő az Archívumban a „Visszaállítás…" gombbal állítja vissza, REJTETTEN.
 
-⚠ **MCP-n publikáló tool NINCS, és nem is lesz.** Ha a szerkesztő azt kéri, hogy „MCP-n tedd ki",
-a válasz a cikk-nézet (gomb vagy ajtó), nem egy keresett tool.
+⚠ **Külön, keresett publikáló tool nincs.** Ha a szerkesztő azt kéri, hogy „MCP-n tedd ki",
+a válasz a cikk-nézet ajtaja (a 4. pont: terv, igen, majd ugyanaz a terv), vagy a gombja, nem egy keresett tool.
 
 ⚠ **Ne kezdj fájlt szerkeszteni a tartalom-tárban „amíg úgyis itt vagyunk".** A tár kulcsait a
 toolok és a Studio írják; egy kézi szerkesztés megkerüli a draftot, az auditot és a kaput.
@@ -123,7 +123,7 @@ DRAFTBAN van, a látogató a Publikálás…-ig a régit látja.
 | kérés | miért nem | mit mondj |
 |---|---|---|
 | „publikáld" | 1. vasszabály | megmutatod a tervet a cikk-nézet ajtaján, és a gomb nevét: Publikálás… |
-| „tedd ki MCP-n" | nincs publikáló tool, szándékosan | „a Studio cikk-nézetén megy, a Publikálás… gombbal” |
+| „tedd ki MCP-n" | nincs külön publikáló tool | „a Studio cikk-nézetének ajtaján megy: megmutatom a tervet, és a te igened után kiteszem; a Publikálás… gombot te is megnyomhatod” |
 | „írd át a címet a felületen" | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `cikk_blokk_ir` írja a draftba, a cím a cikk nyitó sora |
 | „nézd meg, átmegy-e az ellenőrzésen" | a `cikk_audit` tanács, nem kapu | a megállapításokat sorold; ⚠ **ne mondd, hogy átment** |
 
