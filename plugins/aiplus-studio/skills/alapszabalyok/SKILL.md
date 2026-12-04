@@ -87,6 +87,7 @@ a gépen elavult.
 | - | `cegprofil` | „legyen Google Cégprofilunk”: leírás, kategória, szolgáltatások, fotólista és válasz az értékelésekre a weboldal adataiból, beküldeni a szerkesztő küldi be |
 | - | `kereso-konzol` | „kössük be a Search Console-t”, „mit keresnek, amikor megtalálnak?”: bekötés lépésről lépésre a böngészőben, a belépés és a jóváhagyás a szerkesztőé; utána keresések, megjelenések, kattintások |
 | - | `meres` | „mér az oldal?”, „kössük be a Google Analyticset”: a Google Analytics 4 mérés be- és kikapcsolása a Studióban, terv és a szerkesztő igene után; hirdetési pixelt nem kapcsol |
+| - | `hirlevel` | „legyen hírlevél-feliratkozás”, „írj hírlevelet a múlt havi cikkekből”: feliratkozás egy kapcsolati blokkon, a kulcs az oldal környezetében; a hírlevél piszkozata a szolgáltatónál, kiküldeni a szerkesztő küldi ki |
 | - | `hirdetes-elemzes` | „hogy mentek a hirdetéseink?”, „hova tegyük a keretet?”: a Meta-jelentésből elemzés és javaslat, a keretet a szerkesztő állítja át |
 | 0 | `studio-navigacio` | a Studio a jobb sávban, belépés, `?mod=agent` |
 | 1 | `forras-lap` | **a tények forrással, MIELŐTT írsz**, ami nincs rajta, az kérdés |

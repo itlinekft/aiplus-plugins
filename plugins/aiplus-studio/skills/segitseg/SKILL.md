@@ -87,6 +87,7 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „legyen Google Cégprofilunk”, „mit írjunk a Google térképre?” | a Cégprofil szövegei a weboldal adataiból, beküldeni a szerkesztő küldi be (`cegprofil`) |
 | „kössük be a Search Console-t”, „mit keresnek, amikor megtalálnak?” | bekötés lépésről lépésre, utána a keresések és kattintások számai (`kereso-konzol`) |
 | „mér az oldal?”, „kössük be a Google Analyticset” | a Google Analytics 4 mérés be- és kikapcsolása, a szerkesztő igene után (`meres`) |
+| „legyen hírlevél-feliratkozás”, „írj hírlevelet a cikkekből”, „töröld a listáról” | feliratkozás az oldalon, a hírlevél piszkozata a szolgáltatónál, egy cím törlése a szerkesztő igene után; kiküldeni a szerkesztő küldi ki (`hirlevel`) |
 | „hogy mentek a hirdetéseink?”, „hova tegyük a keretet?” | elemzés és javaslat a letöltött Meta-jelentésből, a keretet te állítod át (`hirdetes-elemzes`) |
 | „legyen más a szín, a betű, az elrendezés” | a Claude Design-kör: `get_design`, rajzolás, `create_design_upload`, `analyze_design` (`design-valtoztatas`) |
 | „nem kell az új kinézet, dobd el” | a terv a `get_design_job` válaszából, az elvetés a szerkesztő gombja a Kinézet részben (`design-valtoztatas`, 9. lépés) |
@@ -135,6 +136,7 @@ kérdezz vissza a sorrendre.
 | egy Studio-eszköz, amiről egy skill ír, nincs a listádban | legtöbbször az eszköz engedélye „Blocked” a Claude beállításaiban; ritkábban régi a plugin | előbb ezt kérd: a szerkesztő a Customize → Connectors alatt, az oldal connectoránál állítsa az eszközt „Needs approval”-ra; ha ott sincs, `plugin-frissites` |
 | az MCP-connector nem kapcsolódik | a beszélgetésben ki van kapcsolva, kijelentkezett, vagy a Studio most nem érhető el | mondd ki, hogy az oldal connectora nem válaszolt, és nevezd meg a két kapcsolót: a beszélgetés „+” menüjében a „Connectors” alatti kapcsolót, amely az új beszélgetésekre is megmarad, és a Customize → Connectors alatti beállítást. Az oldal Studio-munkáját ne vidd át egy másik oldal Studio-connectorára, és ne kezdj kerülőutat |
 | auto-connectes szervezetben az oldal csatlakozója mégis a Connect kártyát hozza | a szerkesztő maga bontotta a kapcsolatot (Disconnect), vagy a csatlakozót az auto-connect bekapcsolása után adták hozzá | mondd meg, hogy a Customize → Connectors alatt, az oldal csatlakozójánál egyszer nyomja meg a Connect gombot: bejelentkezési lap nélkül csatlakozik, és utána az auto-connect magától működik. A chatből ezt te nem tudod megtenni |
+| a szerkesztő épp most adta hozzá a Studio-csatlakozót, de az első válaszodban nem látod | a Claude Desktop egy frissen hozzáadott csatlakozót nem mindig mutat meg rögtön, néha csak a következő kérdésnél | mondd meg, hogy kérdezzen még egyszer, vagy kezdjen új beszélgetést. Ha a csatlakozó akkor sem jelenik meg, a beszélgetés „+” menüjében, a „Connectors” alatt kapcsolja be. Közben ne vidd át az oldal munkáját egy másik oldal csatlakozójára |
 | a tool eltűnt a listádból | az MCP-szerver átmenetileg lekapcsolt, vagy az engedélye „Blocked” lett | várj, hívd újra; ha nem jön vissza, nézd meg az engedélyét, mint fent |
 
 ## Amit ez a skill NEM tud
