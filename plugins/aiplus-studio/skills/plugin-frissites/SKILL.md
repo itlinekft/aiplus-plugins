@@ -34,13 +34,14 @@ mi a teendő. Ez a skill pótolja mindkettőt.
 1. Hívd a Studio `plugin_verzio` toolját (paraméter nélkül, csak olvas). A Studio-connectoron jön. Ha
    nincs ilyen eszközöd, a connector nincs bekötve: ezt mondd meg (`studio-navigacio`), és itt megállsz.
 2. Olvasd ki a saját verziódat a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezőjéből.
-3. Vesd össze X.Y.Z szerint. Ha **egyezik vagy a tiéd nagyobb**: egy mondat, hogy a plugin friss, és
-   csak akkor, ha a szerkesztő kérdezte.
+3. Vesd össze X.Y.Z szerint, a három részt balról, számként: a 10 nagyobb a 9-nél. Ha **egyezik vagy a tiéd
+   nagyobb**: egy mondat, hogy a plugin friss, és csak akkor, ha a szerkesztő kérdezte.
 4. Ha **a tiéd kisebb**: mondd meg, hogy van újabb (a két verziószámmal), és add meg a szerkesztő
-   kliensének megfelelő utat **szó szerint** a válasz `frissites` mezőjéből:
-   - Claude Code: `frissites.claudeCode`;
-   - Claude Desktop / Cowork: `frissites.desktop`.
-   Ha nem tudod, melyik kliensben vagy, add meg mindkettőt.
+   kliensének megfelelő utat:
+   - Claude Desktop / Cowork: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update;
+   - Claude Code: `claude plugin update aiplus-studio`.
+   Ha nem tudod, melyik kliensben vagy, add meg mindkettőt. A válasz `frissites.claudeCode` és `frissites.desktop`
+   szövegét itt nem idézed: azok a régi, oldalankénti pluginról áttérőknek szólnak, a közös plugin pedig már megvan.
 5. Ha a szerkesztő a marketplace frissítésének **hibáját** hozza: add meg a `frissites.hibaEseten`
    mondatot szó szerint. Jelszót **soha** ne kérj, és ne javasold, hogy a szerkesztő maga írjon be
    bármilyen tokent.
@@ -59,6 +60,6 @@ Update), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`s
 
 ## Amit nem tudsz
 
-- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update. Claude Code-ban egy parancs. A pontos szöveget a válasz `frissites` mezője adja.
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
 
 - A gép credential-tárához nem nyúlsz.
