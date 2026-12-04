@@ -134,6 +134,7 @@ kérdezz vissza a sorrendre.
 | belépő lap a sávban | a sáv saját cookie-tára | „lépj be ott is", ez normális, nem hiba |
 | egy Studio-eszköz, amiről egy skill ír, nincs a listádban | legtöbbször az eszköz engedélye „Blocked” a Claude beállításaiban; ritkábban régi a plugin | előbb ezt kérd: a szerkesztő a Customize → Connectors alatt, az oldal connectoránál állítsa az eszközt „Needs approval”-ra; ha ott sincs, `plugin-frissites` |
 | az MCP-connector nem kapcsolódik | a beszélgetésben ki van kapcsolva, kijelentkezett, vagy a Studio most nem érhető el | mondd ki, hogy az oldal connectora nem válaszolt, és nevezd meg a két kapcsolót: a beszélgetés „+” menüjében a „Connectors” alatti kapcsolót, amely az új beszélgetésekre is megmarad, és a Customize → Connectors alatti beállítást. Az oldal Studio-munkáját ne vidd át egy másik oldal Studio-connectorára, és ne kezdj kerülőutat |
+| auto-connectes szervezetben az oldal csatlakozója mégis a Connect kártyát hozza | a szerkesztő maga bontotta a kapcsolatot (Disconnect), vagy a csatlakozót az auto-connect bekapcsolása után adták hozzá | mondd meg, hogy a Customize → Connectors alatt, az oldal csatlakozójánál egyszer nyomja meg a Connect gombot: bejelentkezési lap nélkül csatlakozik, és utána az auto-connect magától működik. A chatből ezt te nem tudod megtenni |
 | a tool eltűnt a listádból | az MCP-szerver átmenetileg lekapcsolt, vagy az engedélye „Blocked” lett | várj, hívd újra; ha nem jön vissza, nézd meg az engedélyét, mint fent |
 
 ## Amit ez a skill NEM tud
