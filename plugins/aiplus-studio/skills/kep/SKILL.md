@@ -63,9 +63,12 @@ Claude Code-ban a `GEMINI_API_KEY` env is jó. Ha `configured: false` jön vissz
 ajánld fel az ablakot. Ha a válasz régi kulcsfájlt jelez, a `migrate` művelet átteszi.
 
 **Feltölteni csak jóváhagyott oldalra lehet.** Az első feltöltés előtt hívd a
-`studio_setup_image_access` eszközt `site` művelettel, az oldal azonosítójával (a `studio_allapot`
-válaszának `site.id` mezője), és a szerkesztő az ablakban jóváhagyja az oldalt. Ezt csak egyszer kell
-megtenni oldalanként és gépenként.
+`studio_setup_image_access` eszközt `site` művelettel, és add át a `studio_allapot` válaszának `site`
+mezőjéből az `id`-t (`siteId`) és a `host`-ot (`siteHost`): a segéd ezekből dönti el, melyik címet kéri
+jóváhagyásra. Saját üzemeltetésű oldalon ez a Studio saját címe, pontosan az, amit a `site.host` mutat. Az
+ablak előtt mondd meg a szerkesztőnek, melyik címet fogja látni: saját üzemeltetésnél a `site.host` címét,
+egyébként a Studio két címét. Ha az ablak más címet mutat, ne fogadja el. Ezt csak egyszer kell megtenni
+oldalanként és gépenként.
 
 ⚠ **Az oldal képstílusa a promptba kerül:** a `studio_generate_image` `style` mezőjébe a `szabalyok`
 válaszának `hang.kepStilus` mezőjét add. Csak akkor kapcsold ki (`useStyle: false`), ha a szerkesztő
@@ -139,8 +142,12 @@ szerkesztő külön képet kér.
 Ha a lapon nincs képet vivő felvehető típus, mondd ki: ez a téma ide nem ad képes blokkot. A
 kódkérés vagy egy új dizájn hozhat ilyet. Képet szöveg-mezőbe ne írj.
 
-⚠ **Cikkbe ma nincs gépi kép-út.** A `cikk_blokk_ir` bekezdésből nem csinál képet (`image_text`).
-Mondd ki, és kérdezd meg a szerkesztőt.
+**Kép egy cikkbe:** az `add_article_image` teszi a feltöltött képet (`imageUrl`: a feltöltés `asset.url`-je) a cikk
+piszkozatába, önálló blokkként. `after` nélkül a cikk elejére kerül, `after`-rel egy blokk mögé, `replace`-szel egy
+meglévő cikk-kép helyére; a blokkok azonosítóit a `cikk_blokk_ir` válasza adja. Ha a kért blokk azonosítója
+nincs meg, ne találd ki: mondd meg a szerkesztőnek, és ajánld fel a cikk elejét. Az alt itt is a kép tartalmát mondja
+el, vagy elhagyva a kép saját alt szövege kerül be. A `cikk_blokk_ir` szövegből nem csinál képet (`image_text`). Ha a
+Studio még nem ismeri az `add_article_image`-et, mondd ki, és kérdezd meg a szerkesztőt.
 
 ## A feltöltés
 

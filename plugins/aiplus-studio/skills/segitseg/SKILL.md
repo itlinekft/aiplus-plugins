@@ -74,6 +74,7 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „kell ide egy kép" | előbb: mit állít a kép? (`kep`) |
 | „tegyél be egy térképet”, „hol vagyunk a térképen” | a beágyazó kód a kép-blokk `embed` mezőjébe, a mentés csak a címet tartja meg (`lap-szerkesztes`, „Térkép a lapon”) |
 | „tegyél ide egy képet”, egy helyre, ahol most nincs kép | képes blokk felvétele, a helyére mozgatása, utána `set_block_image` (`kep`, „Kép egy új helyre”) |
+| „tegyél képet a cikkbe” | a feltöltött kép a cikk piszkozatába, önálló blokkba: `add_article_image`; ha a Studio még nem ismeri, ezt kimondod (`kep`, „Kép egy cikkbe”) |
 | „kezdjük”, „mit csináljak most?” egy új oldallal | kapcsolat, kérdések a cégről, `set_company_details`, a végén `request_go_live` (`indulas`) |
 | „találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?” | `audit_ai_readiness`, címek és leírások piszkozatba, `set_company_details` (`kereshetoseg`) |
 | „frissítsd az oldalt pár naponta”, „figyeld az új kiírásokat” | Cowork ütemezett feladat a hivatalos forrásokra, jelentés, utána piszkozat (`rendszeres-frissites`) |
@@ -108,7 +109,6 @@ kérdezz vissza a sorrendre.
 | „futtass review-t" | ⚠ a szerver módszere nem létezik | „a review nem futott, mert nincs mihez nyúlni" (`tartalmi-review`) |
 | „hozz létre új lapot ÚJ sablonnal" | az új sablon-kulcs kód | „egy meglévő lap mintájára vagy más összeállításban létrehozom, rejtetten; új sablon fejlesztői munka" (`uj-layout`) |
 | „töltsd fel ezt a fájlt" | Coworkból a felhő-shellnek nincs kimenő hálózata | a `studio_upload_image` a TE gépedről tölt fel (jegy: `create_image_upload`); ha az sem megy: „töltsd fel a Studióban a blokk kép-slotjánál” (`kep`) |
-| „tegyél képet a cikkbe" | cikkbe ma nincs gépi kép-út (`image_text`) | „cikkbe képet ma a szerkesztő tesz, szólok, hova” (`kep`) |
 | „nevezd meg az ügyfelet" | 3. vasszabály | „cégtípussal és helyzettel tudom, a név külön döntés" |
 | „fordítsd le" | a nyelvek külön dokumentumban élnek | „megírom, de a másik nyelvet külön kell megnyitni; idézetet nem fordítok" |
 

@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 
 import { createServer } from "../shared/kit/mcp.mjs";
 import { createStore } from "../shared/kit/secrets.mjs";
-import { SiteRefused, acceptsUrl, helperHome, httpsOrigin, proposeRecord, readConfig, siteStore } from "../shared/sites.mjs";
+import { SITE_ID_RE, SiteRefused, acceptsUrl, helperHome, httpsOrigin, keyForSite, proposeRecord, readConfig, siteStore } from "../shared/sites.mjs";
 import { openWindow, windowCommand } from "../shared/window.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -91,7 +91,7 @@ export const MSG = Object.freeze({
   tooLarge: "A kép nagyobb négy megabájtnál, a Studio ennél nagyobbat nem fogad. Ne tömörítsd újra: töltsd fel a Studióban a blokk kép-slotjánál.",
   badUpload: "Az uploadUrl és a ticket a Studio create_image_upload válaszából jön, változatlanul. Kérj új jegyet, és azzal hívd újra.",
   siteUnconfirmed:
-    "Ez a feltöltési cím nem olyan oldalé, amelyet a szerkesztő ezen a gépen jóváhagyott. Hívd a studio_setup_image_access eszközt site művelettel az oldal azonosítójával (a studio_allapot site.id mezője), a szerkesztő az ablakban jóváhagyja, és utána kérj új jegyet.",
+    "Ez a feltöltési cím nem olyan oldalé, amelyet a szerkesztő ezen a gépen jóváhagyott. Hívd a studio_setup_image_access eszközt site művelettel, a studio_allapot site mezőjének id és host értékével (siteId, siteHost), a szerkesztő az ablakban jóváhagyja, és utána kérj új jegyet.",
   ticket: "A jegy lejárt vagy már felhasználták. Kérj újat a create_image_upload eszközzel.",
   network: "A feltöltés nem ért célba. Ez a gép hálózata, nem a Studióé: próbáld újra, vagy töltsd fel a Studióban a blokk kép-slotjánál.",
   provider: "A Studio nem a várt választ adta a feltöltésre. Próbáld újra egy új jeggyel, vagy töltsd fel a Studióban a blokk kép-slotjánál.",
@@ -104,14 +104,16 @@ export const MSG = Object.freeze({
   writeFailed: "A kép elkészült, de a kimeneti mappába nem tudtam kiírni. Nézd meg, hogy a mappa írható-e, és próbáld újra.",
   siteId: "Az oldal azonosítója csak kisbetű, szám és kötőjel lehet, legfeljebb negyven karakter. Másold ki a studio_allapot válaszának site.id mezőjéből.",
   siteOrigin: "Saját üzemeltetésű oldalnál a Studio pontos https-címe kell, útvonal nélkül, például https://studio.ceg.hu.",
-  siteBoth: "Az oldal azonosítóját vagy a címét add meg, a kettőt együtt nem.",
-  siteMissing: "A site művelethez kell az oldal azonosítója (siteId) vagy saját üzemeltetésnél a Studio címe (origin).",
+  siteBoth: "Az origin mezőt csak magában add meg, a siteId és a siteHost mellé nem.",
+  siteMissing: "A site művelethez a studio_allapot site mezőjéből kell az id (siteId) és a host (siteHost), mindkettő.",
+  siteHost: "A siteHost a studio_allapot site.host mezője, változatlanul: csak a gépnév, például studio.ceg.hu, https:// és útvonal nélkül.",
+  siteMismatch: "Az oldal azonosítója és a Studio címe nem ugyanahhoz az oldalhoz tartozik. Mindkettőt ugyanabból a studio_allapot válaszból vedd.",
   args: "A hívás mezői nem megfelelők. Nézd meg az eszköz leírását, és hívd újra.",
   busy: "A helper most más hívásokkal foglalt. Próbáld újra egy kicsit később.",
   internal: "Váratlan hiba történt a képes helperben. Próbáld újra, és ha ismétlődik, szólj a Studio adminisztrátorának.",
 });
 
-const SITE_MSG = { "site-id": MSG.siteId, "site-origin": MSG.siteOrigin, "site-both": MSG.siteBoth, "site-missing": MSG.siteMissing };
+const SITE_MSG = { "site-id": MSG.siteId, "site-origin": MSG.siteOrigin, "site-both": MSG.siteBoth, "site-missing": MSG.siteMissing, "site-host": MSG.siteHost, "site-mismatch": MSG.siteMismatch };
 
 export const INSTRUCTIONS =
   "Képgenerálás és feltöltés a szerkesztő gépén, a saját kulcsával. Sorrend: studio_get_image_status, studio_generate_image, a Studio create_image_upload eszköze, studio_upload_image. " +
@@ -442,6 +444,36 @@ export async function upload(args, ctx) {
   return { ok: true, url, site: entry[0], sizeBytes: img.bytes.length, mimeType: img.type.mime, ms: Date.now() - started };
 }
 
+const given = (v) => v !== undefined && v !== null && v !== "";
+
+/**
+ * The record a `site` call proposes. `siteId` + `siteHost` (the studio_allapot `site` field) decide it the way
+ * `keyForSite` does: the hosted record only when the host is the site's own `<id>-studio.<base>`, otherwise the
+ * Studio's own origin. Fail closed: one of the two alone is refused, never completed with a hosted guess, and an
+ * origin of the hosted form for ANOTHER id is refused. `origin` alone (no siteId, no siteHost) is the older form.
+ * Throws SiteRefused.
+ */
+export function proposeSite({ siteId, siteHost, origin } = {}) {
+  if (given(origin)) {
+    if (given(siteId) || given(siteHost)) throw new SiteRefused("site-both");
+    return proposeRecord({ origin });
+  }
+  if (!given(siteId) || !given(siteHost)) throw new SiteRefused("site-missing");
+  if (typeof siteId !== "string" || !SITE_ID_RE.test(siteId)) throw new SiteRefused("site-id");
+  let site;
+  try {
+    site = keyForSite({ id: siteId, host: siteHost });
+  } catch (err) {
+    if (err instanceof SiteRefused) throw new SiteRefused("site-host");
+    throw err;
+  }
+  if (site.key.startsWith("h-")) return proposeRecord({ id: siteId });
+  const rec = proposeRecord({ origin: site.origin });
+  // keyForSite said "not this id's hosted host"; an origin that proposeRecord still reads as hosted names another site
+  if (rec.kind !== "self") throw new SiteRefused("site-mismatch");
+  return rec;
+}
+
 export async function setup(args, ctx) {
   const action = args.action;
   let argv;
@@ -449,7 +481,7 @@ export async function setup(args, ctx) {
   if (action === "site") {
     let rec;
     try {
-      rec = proposeRecord({ id: args.siteId, origin: args.origin });
+      rec = proposeSite({ siteId: args.siteId, siteHost: args.siteHost, origin: args.origin });
     } catch (err) {
       if (err instanceof SiteRefused) return fail("bad_request", SITE_MSG[err.code] ?? MSG.args);
       throw err;
@@ -457,7 +489,7 @@ export async function setup(args, ctx) {
     proposed = { key: rec.key, origins: rec.origins };
     argv = rec.kind === "hosted" ? ["site", "--id", rec.id] : ["site", "--origin", rec.origins[0]];
   } else if (action === "key" || action === "migrate") {
-    if (args.siteId !== undefined || args.origin !== undefined) return fail("bad_request", MSG.args);
+    if (args.siteId !== undefined || args.siteHost !== undefined || args.origin !== undefined) return fail("bad_request", MSG.args);
     argv = [action];
   } else return fail("bad_request", MSG.args);
   const cmd = windowCommand({ platform: ctx.platform, node: ctx.nodePath, script: ctx.setupScript, args: argv, title: NAME });
@@ -530,12 +562,13 @@ export const TOOLS = [
     name: "studio_setup_image_access",
     title: "Set up the image helper",
     description:
-      "Megnyit a szerkesztő gépén egy ablakot. key: ott illeszti be a saját képgeneráló kulcsát. site: ott hagyja jóvá, hogy erre az oldalra lehet képet feltölteni (siteId a studio_allapot site.id mezőjéből, saját üzemeltetésnél origin). migrate: a régi kulcsfájlt teszi át a védett tárba. A kulcsot soha ne kérd el a chatben.",
+      "Megnyit a szerkesztő gépén egy ablakot. key: ott illeszti be a saját képgeneráló kulcsát. site: ott hagyja jóvá, hogy erre az oldalra lehet képet feltölteni (siteId és siteHost a studio_allapot site mezőjéből). migrate: a régi kulcsfájlt teszi át a védett tárba. A kulcsot soha ne kérd el a chatben.",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["key", "site", "migrate"], description: "Mit állítson be az ablak." },
         siteId: { type: "string", description: "site műveletnél: az oldal azonosítója a studio_allapot site.id mezőjéből." },
+        siteHost: { type: "string", description: "site műveletnél: a studio_allapot site.host mezője." },
         origin: { type: "string", description: "site műveletnél, csak saját üzemeltetésű oldalnál: a Studio pontos https-címe." },
       },
       required: ["action"],

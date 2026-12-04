@@ -465,7 +465,7 @@ rejtett, van-e draft); a `fej`, a `blokkok` üres.
 | új **sablon-kulcs** vagy új blokktípus | a sablon és a blokk kód | `uj-layout` skill, fejlesztői munka; a meglévő sablonon belüli más összeállítás a `sablonLetrehoz` |
 | lap törlése EGY lépésben | a `lapArchival` csak TERVET ad | mutasd a tervet; a szerkesztő a Studióban az „Archiválás…" gombbal archivál |
 | archivált DRAFT visszahozása | a `lapVisszaallit` szándékosan nem hozza vissza | az archívumban marad; fejlesztő tudja elővenni |
-| kép a CIKKBE | cikkbe ma nincs gépi kép-út (`image_text`) | `kep` skill, kérdezd a szerkesztőt |
+| kép a CIKKBE | az ajtó nem teszi | az `add_article_image` MCP-tool teszi, a DRAFTBA, `kep` skill |
 | a MÁSIK nyelv SZÖVEGÉNEK írása | az ajtó EGY megnyitott lapot lát | a másik nyelvet külön nyisd meg (`/en/studio/?lap=…`); egy HIÁNYZÓ nyelvi változatot a `nyelviValtozat` hoz létre |
 
 ⚠ **Ne találj ki hiányzó műveletet.** Ha valami nincs a `sugo()`-ban, az ezen a felületen ma

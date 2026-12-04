@@ -54,6 +54,10 @@ eszközöket és gombokat nevezi meg, amik ezen az oldalon megvannak.
   a lépések között is `AskUserQuestion`. Az igen után a válaszod az eredménnyel és a záró sorral ér véget. A következő
   lépést csak a szerkesztő „mehet” válasza után írod, új körben.
 - A „mehet” itt csak annyit jelent, hogy a lépés megvan. Élesre ható műveletre nem igen.
+- Az utolsó lépés után nem írod a záró sort, mert nincs több lépés. Megmondod, hogy a végére értetek, és a `live`
+  alapján azt, hogy mi lett élő és mi maradt piszkozat.
+- Ha a végigvezetés elején elmondod, mi jön, a `steps` minden lépését felsorolod, abban a sorrendben, ahogy utána
+  végigmentek. Kevesebbet nem ígérsz, mint amennyi lépés következik.
 
 ## 3. Mi élő, és mi piszkozat
 
@@ -73,6 +77,9 @@ skill áll a listán, amit nem látsz, mondd meg a szerkesztőnek, és ne pótol
 - **A `studio_get_guide` nincs az eszközeid között:** legtöbbször az eszköz engedélye „Blocked” a Claude
   beállításaiban. Kérd meg a szerkesztőt, hogy a Customize → Connectors alatt, az oldal connectoránál állítsa
   „Needs approval”-ra. Ha ott sincs, régi lehet az oldal kiadása vagy a plugin (`plugin-frissites`, `segitseg`).
+- **Az oldal connectora kijelentkezett** (a hívás bejelentkezést kér): a szerkesztő a Customize → Connectors alatt, az
+  oldal connectoránál a Connect gombbal jelentkezik be újra. Claude Desktopban és a Coworkben ezt a helyet nevezed
+  meg, nem a claude.ai webes beállításait.
 - **Az oldal connectora nem válaszol:** már az első válaszodban kimondod, és megnevezed a két kapcsolót, amelyet vissza
   kell kapcsolni. Az egyik a beszélgetés „+” menüjében, a „Connectors” alatt van: ott az oldal connectora ki lehet
   kapcsolva, és ez a kapcsoló az új beszélgetésekre is megmarad, ezért előbb ezt nézesd meg. A másik a Customize →
