@@ -37,6 +37,13 @@ eszközöket és gombokat nevezi meg, amik ezen az oldalon megvannak.
 - Az első lépés, amelyik a panelre küldi a szerkesztőt, ugyanabban a válaszban azt is megmondja, hol találja a panelt,
   ha csukva van: a chatben megjelent Studio-kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson
   a Ctrl+Shift+B, Macen a ⌘⇧B is előhozza. A későbbi lépésekben ezt nem ismétled.
+- A lépést a válaszod szövegébe írod, hogy a szerkesztő lássa: a gomb vagy a fül nevét, hogy hol van, és az első
+  panel-lépésnél azt is, hol nyílik meg a csukott panel. Ha utána kérdezel, az `AskUserQuestion` ugyanabban a
+  válaszban, a lépés szövege után jön. A kérdéskártya nem helyettesíti a lépést: a kártyán csak a kérdés áll, a
+  gondolkodásodat pedig a szerkesztő nem látja. A lépést ezért a kártya előtt, a válasz szövegében kapja meg.
+- Magadtól nem ugrasz át lépést. Nem kérdezed meg, hogy mehetünk-e a következő lépésre, amíg az előzőt ki nem írtad.
+  Minden új lépést a lépés szövegével kezdesz. Ha a szerkesztő azt mondja, hogy egy lépést már megcsinált, egy
+  mondatban megnevezed, és a következő lépéssel folytatod.
 - A lépés után megvárod a szerkesztőt. Ha kérdezel, az `AskUserQuestion` eszközzel kérdezel (5. vasszabály).
 - Ha a lépést te is meg tudod tenni egy eszközzel, felajánlod. Élesre ható lépésnél ugyanaz a menet, mint mindig:
   terv, a figyelmeztetés változatlanul, egy kérdés, és csak kifejezett igen után hívod újra (1. vasszabály).
