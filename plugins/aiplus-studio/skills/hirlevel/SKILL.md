@@ -36,10 +36,12 @@ hírlevelet: mondd meg neki, hogy ezt az üzemeltetőtől kérheti, és ne kezdj
 - `provider`: csak `ready` állapotban van benne valami. Ilyenkor a Studio a kulccsal lekérdezi a Brevótól a listát és
   a kapcsolati mezőket. Ha a lista neve, a feliratkozók száma és a hiányzó kapcsolati mezők állnak benne, a Brevo
   elfogadta a kulcsot, és a lista megvan. Ha hibakód áll benne, a feliratkozás most nem működik. Az `auth` kezdetű
-  kód azt jelenti, hogy a Brevo nem fogadta el a kulcsot, a `no_list` azt, hogy a lista száma rossz. Minden más kódnál
-  (például `unreachable`) a Brevo nem válaszolt: pár perc múlva kérdezd le újra, és a kulcsot ilyenkor ne cseréltesd
-  le. A megerősítő levél sablonját a Studio nem kérdezi le, azt a Brevóban
-  kell megnézni.
+  kód azt jelenti, hogy a Brevo nem fogadta el a kulcsot, a `no_list` azt, hogy a lista száma rossz. Az `unreachable`
+  azt, hogy a Brevo nem válaszolt, a `http` kezdetű kód azt, hogy válaszolt, de más hibával. Ezeknél pár perc múlva
+  kérdezd le újra, és a kulcsot ilyenkor ne cseréltesd le. Ha a kód néhány újabb lekérdezés után is megmarad, mondd
+  meg a szerkesztőnek a kódot, és kérd meg, hogy szóljon az üzemeltetőnek. Ha az oldal a 3. pont szerint a saját
+  Vercel-fiókján fut, nincs kinek szólnia: ilyenkor a kóddal a Brevo ügyfélszolgálatát keresse. A megerősítő levél
+  sablonját a Studio nem kérdezi le, azt a Brevóban kell megnézni.
 - `signups`: mely lapokon, melyik nyelven és melyik blokkban van feliratkozás, publikálva vagy piszkozatban.
 - `privacyNoticePublished`: van-e közzétett adatkezelési tájékoztató.
 - `providerTexts`: a megerősítő levél és a leiratkozási lap szövege magyarul és angolul.
@@ -124,7 +126,8 @@ meg újra, hogy a megerősítés utáni lap minden nyelven betölt (2.3). Amíg 
 lapot nem engedi közzétenni, és ezt senki nem bírálhatja felül. Az eszköz válaszában a „kész hírlevél” is ennyit
 jelent: a beállítások és a kulcs megvannak (1. pont). Azt, hogy a Brevo elfogadja-e a kulcsot, a Studio a közzétételnél
 nem nézi, ezért előtte kérdezd le az állapotot, és ha a `provider` mezőben hibakód áll, mondd meg a szerkesztőnek, hogy
-a feliratkozás így nem fog működni, és előbb azt javítsátok. Ha a feliratkozás mellől hiányzik az adatkezelési link, a Studio
+a feliratkozás így nem fog működni, és előbb azt javítsátok. Az `unreachable` és a `http` kezdetű kódnál előbb az 1.
+pont szerint kérdezd le újra. Ha a feliratkozás mellől hiányzik az adatkezelési link, a Studio
 Publikálás gombja megállítja a szerkesztőt. Felülbírálni csak a Studio teljes nézetében tudja, a saját böngészőjében:
 ha ugyanez a megállás másodszor jön, egy jelölőnégyzet és a „Mégis közzéteszem” gomb után a lap link nélkül kerül ki.
 A Claude melletti panelen, a te kérésedre és a Publikálás + élesítés gombbal a lap ilyenkor nem kerül ki. Ezért a
@@ -146,13 +149,26 @@ meg, látszik-e az űrlap: a régebbi témák a feliratkozást nem rajzolják ki
    `OPEN_TRACKING_CONSENT` igaz. A Brevo connectorával a kampány megnyitás-mérése eddig nem volt kikapcsolható, ezért
    a piszkozat a Brevo alapbeállításával jön létre. A jóváhagyó kérdésben ezt így mondod, és nem ígéred, hogy mérés
    nélkül készül. Mérés nélküli piszkozatot csak akkor említesz, ha a létrehozás után visszaolvasva a mérés tényleg ki
-   van kapcsolva. Küldés előtt azt javasold, hogy a levél csak a hozzájárulóknak menjen. Hogy a Brevo egy kampánynál
-   kínál-e kapcsolót a megnyitás-mérés kikapcsolására, és hol, azt még nem láttuk, ezért ilyen kapcsolóhoz nem küldöd
-   a szerkesztőt, és a mindenkinek szóló küldést nem kötöd hozzá. Ha mindenkinek küldené, mondd meg egyenesen, hogy
-   akkor a szolgáltató minden címzettnél mérheti a megnyitást, azoknál is, akik ehhez nem járultak hozzá. Olyan
-   védelmet, amit a szolgáltató vagy a connector nem tart be, nem ígérsz.
+   van kapcsolva. Hogy a Brevo egy kampánynál kínál-e kapcsolót a megnyitás-mérés kikapcsolására, és hol,
+   azt még nem láttuk, ezért ilyen kapcsolóhoz nem küldöd a szerkesztőt, és a mindenkinek szóló küldést nem kötöd
+   hozzá.
+
+   Küldés előtt mondd el a szerkesztőnek, mi következik abból, kiknek küldi a levelet, és a választást hagyd rá:
+   - Ha csak azoknak küldi, akiknél az `OPEN_TRACKING_CONSENT` igaz, a többi feliratkozó ezt a hírlevelet nem kapja
+     meg. Ők többnyire feliratkoztak a hírlevélre, csak a megnyitás méréséhez nem járultak hozzá.
+   - Ha a `studio_get_newsletter_status` válaszában a `settings` mezőben a `trackingConsent` értéke `off`, az űrlap a
+     mérésről nem kérdez, ezért az így feliratkozóknál nem igaz az `OPEN_TRACKING_CONSENT`. Ha a beállítás mindig
+     `off` volt, a csak hozzájárulóknak küldött levél egyetlen feliratkozóhoz sem jut el. Ha korábban `ask` volt, a
+     Brevóban nézzétek meg, hány címnél igaz. Az új feliratkozók a `trackingConsent: "ask"` beállítással dönthetnek
+     a mérésről.
+   - Ha mindenkinek küldi, a szolgáltató minden címzettnél mérheti a megnyitást, azoknál is, akik ehhez nem járultak
+     hozzá. Ez ütközik a fenti szabállyal, mert a méréshez hozzájárulás kell. Akkor nem ütközik vele, ha a
+     piszkozatban visszaolvasva a mérés ki van kapcsolva, ezt viszont a connectorral eddig nem értük el.
+
+   Olyan védelmet, amit a szolgáltató vagy a connector nem tart be, nem ígérsz.
 4. Ha nincs Brevo connector, a piszkozatot nyelvenként a chatbe írod: tárgy, szöveg és a linkek. Megmondod, hol hoz
-   létre kampányt a Brevóban, és hogy a 3. pont szerinti címzetteket válassza. A szöveget a szerkesztő maga illeszti be.
+   létre kampányt a Brevóban, és elmondod a 3. pontban leírt választást a címzettekről. A szöveget a szerkesztő maga
+   illeszti be.
 5. Connectorral a végén megmondod, hol találja a piszkozatot a Brevóban. Kiküldeni, időzíteni és tesztlevelet küldeni a
    szerkesztő teszi.
 6. **Eredmények.** Ha a szerkesztő megkérdezi, hogyan teljesített egy kiküldött hírlevél („hányan nyitották meg?”), a
