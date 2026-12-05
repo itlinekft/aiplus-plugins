@@ -65,7 +65,9 @@ weboldalra, posztba vagy más fájlba nem írod ki, és a beszélgetésen kívü
 2. Írd le a szerkesztőnek az új mezőlistát, és kérdezd meg, így jó-e. A fajták: név, cég, telefon, e-mail, üzenet,
    rövid szöveg (`szoveg`), választólista (`valasztas`), választógombok (`radio`), jelölőnégyzet (`jelolo`) és dátum
    (`datum`). Választólistánál és választógomboknál opciók kellenek, egy jelölőnégyzet kötelezőként azt jelenti, hogy
-   be kell jelölni. Helyőrző csak a szöveges mezőkön lehet.
+   be kell jelölni. Helyőrző csak a szöveges mezőkön lehet. Egy jelölőnégyzet senkit nem iratkoztat fel
+   hírlevélre, csak az érdeklődő levelébe kerül: ha a szerkesztő hírlevél-feliratkozást szeretne, az a `hirlevel`
+   skill dolga.
 3. Az igen után a `studio_set_form_fields` eszközzel küldd el a teljes listát, a meglévő mezőket a `key`-jükkel. Az
    alapnyelven a mezők szerkezete változik. Ha a válaszban `otherLocales` áll, hívd meg újra azon a nyelven is, a
    lefordított címkékkel és opciókkal; ott a mezők fajtája és sorrendje már nem változhat.

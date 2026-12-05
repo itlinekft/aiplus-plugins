@@ -65,7 +65,8 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „rossz helyre visz a gomb”, „javítsd a kártya linkjét” | a `lap-szerkesztes` „Link célja” része: `audit_links` vagy `get_page_layout` megmutatja a linket, az új cél az `href` mezőbe megy, a mentés ellenőrzi, hogy a cél létezik |
 | `redirect_from_unservable` | egy átirányítás sosem lépne működésbe: a régi címen élő lap van, az oldal saját címe, vagy nyelvkóddal kezdődik; semmi nem íródott | a válasz megnevezi a sort: élő lapnál kérdezd meg, elrejtse vagy archiválja-e előbb, különben javítsd a sort, és küldd el újra a teljes listát (`lap-szerkesztes`) |
 | `link_ervenytelen` | a link célja nem létezik vagy nem engedett alakú; semmi nem íródott | a válasz mondatát add tovább, és kérdezd meg, melyik lapra mutasson |
-| „tegyél az űrlapra egy dátum mezőt”, „legyen jelölőnégyzet a hírlevélhez” | az `erdeklodesek` 5. része: `studio_list_forms`, utána `studio_set_form_fields` a teljes mezőlistával, a draftba |
+| „tegyél az űrlapra egy dátum mezőt”, „legyen az űrlapon egy jelölőnégyzet” | az `erdeklodesek` 5. része: `studio_list_forms`, utána `studio_set_form_fields` a teljes mezőlistával, a draftba |
+| „legyen jelölőnégyzet a hírlevélhez”, „iratkozhassanak fel a kapcsolati űrlapon” | a kapcsolati űrlap jelölőnégyzete senkit nem iratkoztat fel, csak az érdeklődő levelébe kerül. A hírlevél-feliratkozás külön áll a kapcsolati blokkon, a szolgáltató megerősítő levelével (`hirlevel`) |
 | „milyen űrlapok vannak az oldalon?” | `studio_list_forms`: lapok, nyelvek, mezők és az adatkezelési link (`erdeklodesek`) |
 | „csinálj egy lapot a gyártószoftver mintájára" | `lapLetrehoz`, rejtetten, üres szöveggel (`uj-layout`) |
 | „mentsd el" | `ment()`, **ez az éles lépés** |

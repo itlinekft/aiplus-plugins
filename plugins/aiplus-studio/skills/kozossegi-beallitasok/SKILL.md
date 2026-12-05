@@ -104,7 +104,7 @@ A többit az alapértékekkel töltöd ki, és megmondod, hogy bármikor átírh
 - Meta-hirdetés: 5 elsődleges szöveg, 5 címsor
 
 ## Hírlevél
-- eszköz: <például Systeme vagy Mailchimp, a szöveget a szerkesztő másolja be>
+- eszköz: <például Systeme vagy Mailchimp, a szöveget a szerkesztő másolja be; ha Brevo, a piszkozatot Claude teszi oda a `hirlevel` skill szerint>
 
 ## Újrahasznosítás
 - Shorts darabszám: 5–10

@@ -78,7 +78,8 @@ végére odaírod a forrást, vagyis az átirat fájlnevét.
 1. Mutasd meg a darabokat, és az `AskUserQuestion` eszközzel kérdezd meg, melyik mehet és min változtass.
 2. A videót a szerkesztő vagy a vágója vágja meg az időkódok szerint, és ő tölti fel a YouTube-ra. A címet, a
    leírást és a címkéket a Studio Közösségi fülén hagyja jóvá, és onnan másolja át a YouTube Studióba. A posztokat a
-   `kozossegi-poszt` skill 4. lépése szerint teszi ki, a hírlevelet a saját eszközébe másolja be.
+   `kozossegi-poszt` skill 4. lépése szerint teszi ki. Ha az oldal hírlevele a Brevóban van, és a Brevo
+   connector be van kötve, a hírlevelet a `hirlevel` skill 5. része szerint te teszed oda piszkozatnak; különben a szerkesztő a saját eszközébe másolja be.
 3. Az állapotot a fájlokban és a naptárban csak az ő szavára írod át.
 
 ## 5. Amit nem csinálsz

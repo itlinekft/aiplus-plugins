@@ -100,8 +100,9 @@ szerkesztőnek, melyik fájl maradt ki.
 1. Mutasd meg a csomagot darabonként, és az `AskUserQuestion` eszközzel kérdezd meg, melyik mehet és min
    változtass.
 2. A Studióba mentett posztokat ember hagyja jóvá a Studio „Közösségi” fülén, és kitenni is a szerkesztő teszi
-   ki, a `kozossegi-poszt` skill 4. lépése szerint. A hírleveleket a saját
-   hírlevél-eszközébe másolja be, a hirdetést a Meta Hirdetéskezelőben ő állítja össze és ő indítja el.
+   ki, a `kozossegi-poszt` skill 4. lépése szerint. Ha az oldal hírlevele a Brevóban van, és a Brevo
+   connector be van kötve, a hírleveleket a `hirlevel` skill 5. része szerint te teszed oda piszkozatnak, a megnyitás-mérés szabályával együtt; különben a szerkesztő a
+   saját hírlevél-eszközébe másolja be őket. A hirdetést a Meta Hirdetéskezelőben ő állítja össze és ő indítja el.
 3. A naptárban és a fájlokban az állapotot csak az ő szavára írod át.
 
 ## 5. Amit nem csinálsz
