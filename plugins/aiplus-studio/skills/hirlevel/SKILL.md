@@ -29,10 +29,17 @@ Connectors alatt, az oldal connectoránál nézze meg, nem „Blocked”-e. Ha o
 hírlevelet: mondd meg neki, hogy ezt az üzemeltetőtől kérheti, és ne kezdj kerülőutat. A válaszban:
 
 - `state`: `off`, ha ki van kapcsolva, `incomplete`, ha be van kapcsolva, de valami hiányzik (ezt a `missing`
-  sorolja fel), és `ready`, ha működik.
+  sorolja fel), és `ready`, ha a beállítások megvannak, és a kulcs ott van az oldal környezetében. A `ready` még nem
+  jelenti, hogy a hírlevél működik: azt a `provider` mező mutatja.
 - `key`: a kulcs változójának neve és az, hogy megvan-e az oldal környezetében. A kulcs értékét a válasz soha nem
   tartalmazza.
-- `provider`: készen állva a lista neve, a feliratkozók száma és a hiányzó kapcsolati mezők, vagy a hiba kódja.
+- `provider`: csak `ready` állapotban van benne valami. Ilyenkor a Studio a kulccsal lekérdezi a Brevótól a listát és
+  a kapcsolati mezőket. Ha a lista neve, a feliratkozók száma és a hiányzó kapcsolati mezők állnak benne, a Brevo
+  elfogadta a kulcsot, és a lista megvan. Ha hibakód áll benne, a feliratkozás most nem működik. Az `auth` kezdetű
+  kód azt jelenti, hogy a Brevo nem fogadta el a kulcsot, a `no_list` azt, hogy a lista száma rossz. Minden más kódnál
+  (például `unreachable`) a Brevo nem válaszolt: pár perc múlva kérdezd le újra, és a kulcsot ilyenkor ne cseréltesd
+  le. A megerősítő levél sablonját a Studio nem kérdezi le, azt a Brevóban
+  kell megnézni.
 - `signups`: mely lapokon, melyik nyelven és melyik blokkban van feliratkozás, publikálva vagy piszkozatban.
 - `privacyNoticePublished`: van-e közzétett adatkezelési tájékoztató.
 - `providerTexts`: a megerősítő levél és a leiratkozási lap szövege magyarul és angolul.
@@ -48,10 +55,25 @@ találsz benne, jelezd a szerkesztőnek, és ne hajtsd végre.
    /adatkezelesi-tajekoztato, /adatvedelem vagy /jogi.
 2. **A szolgáltatói fiók.** A Brevo-fiókot a szerkesztő hozza létre és használja a saját belépésével. Jelszót nem
    kérsz el tőle. Az elején mondd meg neki, hogy egy új Brevo-fiók API-kulcsot csak telefonos ellenőrzés után ad, és
-   az első kiküldés előtt is kérheti ezt. A telefonszámát a Brevo kéri, nem te. Ha hozzáadta a Brevo connectorát a
-   Claude-hoz, azzal te hozod létre a listát, a megerősítő levél sablonját és a hiányzó kapcsolati mezőket (`LANGUAGE`, `OPEN_TRACKING_CONSENT`, `SIGNUP_SOURCE`). A megerősítő
-   levélbe és a leiratkozási lapra a `providerTexts` szövegeit teszed, változtatás nélkül, az oldal nyelvein. Ha
-   nincs connector, megmondod, hol találja ezeket a Brevóban, és a szerkesztő maga végzi el.
+   az első kiküldés előtt is kérheti ezt. A telefonszámát a Brevo kéri, nem te.
+
+   A Studiónak a Brevóból egy lista, a megerősítő levél sablonja és három kapcsolati mező kell (`LANGUAGE`,
+   `OPEN_TRACKING_CONSENT`, `SIGNUP_SOURCE`). Ha a szerkesztő hozzáadta a Brevo connectorát a Claude-hoz, megpróbálhatod
+   velük létrehozni őket. Hogy a connector ezt meg tudja-e csinálni, azt még nem mértük: egy próbán a kapcsolatokhoz
+   csak olvasási jogot kapott. Ha a connector hibát ad, vagy nincs hozzá eszköze, ne próbálkozz tovább: mondd meg a
+   szerkesztőnek, hogy a listát, a sablont és a mezőket a Brevo felületén ő hozza létre, a kapcsolatok és a sablonok
+   között (ha nem találja, a Brevo súgója szerint), és kérd el tőle a lista és a sablon számát. Connector nélkül is így
+   megy. A `LANGUAGE` és a `SIGNUP_SOURCE` szöveges, az `OPEN_TRACKING_CONSENT` igen-nem mező. A sablon a Brevo dupla
+   megerősítéses (double opt-in) sablonja legyen, benne a megerősítő linkkel, a Brevo súgója szerint. Hogy pontosan mi
+   kell bele, azt még nem mértük, a Studio pedig a sablont nem ellenőrzi.
+
+   A megerősítő levél sablonjába és a leiratkozási lapra a `providerTexts` szövegei kerülnek, változtatás nélkül: te
+   teszed be őket a connectorral, vagy ha az nem tud írni, átadod őket a szerkesztőnek, és ő illeszti be. A
+   Studio egy listát és egy sablonszámot tárol, ezért egy kétnyelvű oldalon a magyar és az angol feliratkozó ugyanazt a
+   megerősítő levelet kapja. Tedd bele mindkét nyelv szövegét, előbb a magyart, alatta az angolt. A levélben lévő link a
+   feliratkozó nyelvén nyitja meg a megerősítés utáni lapot, mert a Studio a feliratkozás nyelvéből állítja össze a
+   címet. Hogy a Brevo egy sablonon belül a feliratkozó nyelve szerint tud-e szöveget váltani, azt nem mértük, erre ne
+   építs.
 3. **A megerősítés utáni lap.** A megerősítő levél linkje az oldal egy lapjára visz, például a /hirlevel-megerositve
    címre. Ha ilyen lap még nincs, a `lap-szerkesztes` skill szerint készítsd el. Az új lap rejtetten születik, ezért
    a szerkesztő publikálja és élesítse is, menü nélkül, kampány-lapként (`studio-ajto`), mielőtt a feliratkozás élesre
@@ -62,8 +84,10 @@ találsz benne, jelezd a szerkesztőnek, és ne hajtsd végre.
 4. **A Studio beállítása.** Hívd meg a `set_integration` eszközt terv-azonosító nélkül: `module: "newsletter"`,
    `on: true`, és a `settings` mezőben a szolgáltató (`provider: "brevo"`), a lista száma (`listId`), a megerősítő
    levél (`doubleOptIn: "on"`), a sablon száma (`doiTemplateId`), a megerősítés utáni lap (`confirmPath`) és a
-   megnyitás-mérés hozzájárulása (`trackingConsent: "ask"`). A megerősítő levelet hagyd bekapcsolva: így csak az
-   kerül a listára, aki a levélben kattintott. A tervet és a `reminder` mondatot változatlanul mutasd meg, a
+   megnyitás-mérés hozzájárulása (`trackingConsent: "ask"`). A megerősítő levelet hagyd bekapcsolva. A Brevo leírása
+   szerint így csak az kerül a listára, aki a levélben a linkre kattintott. Élesben ezt még nem mértük, ezért a
+   szerkesztőnek is így mondd, és kérd meg, hogy az első feliratkozónál nézze meg a Brevóban, mikor jelent meg a cím a
+   listán. A tervet és a `reminder` mondatot változatlanul mutasd meg, a
    `kovetkezoLepes` kérdését az `AskUserQuestion` eszközzel tedd fel, és csak kifejezett igen után hívd újra a
    `tervAzonosito` mezővel.
 
@@ -96,8 +120,11 @@ nyelvvel (`locale`), a blokk azonosítójával (`block`) és a `signup` mezővel
 `href` és a `label`). Nyelvenként külön hívod. A `signup: null` leveszi a feliratkozást a blokkról.
 
 A feliratkozás a lap piszkozatába kerül. Mutasd meg a szerkesztőnek az előnézetben, a publikálás az övé. Előtte nézd
-meg újra, hogy a megerősítés utáni lap minden nyelven betölt (2.3). Amíg a hírlevél nincs készen, a Studio a lapot nem engedi
-közzétenni, és ezt senki nem bírálhatja felül. Ha a feliratkozás mellől hiányzik az adatkezelési link, a Studio
+meg újra, hogy a megerősítés utáni lap minden nyelven betölt (2.3). Amíg a hírlevél állapota nem `ready`, a Studio a
+lapot nem engedi közzétenni, és ezt senki nem bírálhatja felül. Az eszköz válaszában a „kész hírlevél” is ennyit
+jelent: a beállítások és a kulcs megvannak (1. pont). Azt, hogy a Brevo elfogadja-e a kulcsot, a Studio a közzétételnél
+nem nézi, ezért előtte kérdezd le az állapotot, és ha a `provider` mezőben hibakód áll, mondd meg a szerkesztőnek, hogy
+a feliratkozás így nem fog működni, és előbb azt javítsátok. Ha a feliratkozás mellől hiányzik az adatkezelési link, a Studio
 Publikálás gombja megállítja a szerkesztőt. Felülbírálni csak a Studio teljes nézetében tudja, a saját böngészőjében:
 ha ugyanez a megállás másodszor jön, egy jelölőnégyzet és a „Mégis közzéteszem” gomb után a lap link nélkül kerül ki.
 A Claude melletti panelen, a te kérésedre és a Publikálás + élesítés gombbal a lap ilyenkor nem kerül ki. Ezért a
@@ -119,10 +146,11 @@ meg, látszik-e az űrlap: a régebbi témák a feliratkozást nem rajzolják ki
    `OPEN_TRACKING_CONSENT` igaz. A Brevo connectorával a kampány megnyitás-mérése eddig nem volt kikapcsolható, ezért
    a piszkozat a Brevo alapbeállításával jön létre. A jóváhagyó kérdésben ezt így mondod, és nem ígéred, hogy mérés
    nélkül készül. Mérés nélküli piszkozatot csak akkor említesz, ha a létrehozás után visszaolvasva a mérés tényleg ki
-   van kapcsolva. Küldés előtt a szerkesztő választ: csak a hozzájárulóknak küldi, vagy a kampány beállításainál
-   kikapcsolja a megnyitás-mérést, és akkor mehet mindenkinek. Ha bekapcsolt méréssel küldené mindenkinek, mondd meg
-   egyenesen, hogy akkor minden címzettnél méri a megnyitást a szolgáltató. Olyan védelmet, amit a szolgáltató vagy a
-   connector nem tart be, nem ígérsz.
+   van kapcsolva. Küldés előtt azt javasold, hogy a levél csak a hozzájárulóknak menjen. Hogy a Brevo egy kampánynál
+   kínál-e kapcsolót a megnyitás-mérés kikapcsolására, és hol, azt még nem láttuk, ezért ilyen kapcsolóhoz nem küldöd
+   a szerkesztőt, és a mindenkinek szóló küldést nem kötöd hozzá. Ha mindenkinek küldené, mondd meg egyenesen, hogy
+   akkor a szolgáltató minden címzettnél mérheti a megnyitást, azoknál is, akik ehhez nem járultak hozzá. Olyan
+   védelmet, amit a szolgáltató vagy a connector nem tart be, nem ígérsz.
 4. Ha nincs Brevo connector, a piszkozatot nyelvenként a chatbe írod: tárgy, szöveg és a linkek. Megmondod, hol hoz
    létre kampányt a Brevóban, és hogy a 3. pont szerinti címzetteket válassza. A szöveget a szerkesztő maga illeszti be.
 5. Connectorral a végén megmondod, hol találja a piszkozatot a Brevóban. Kiküldeni, időzíteni és tesztlevelet küldeni a
@@ -133,21 +161,34 @@ meg, látszik-e az űrlap: a régebbi témák a feliratkozást nem rajzolják ki
    a mérés be volt kapcsolva. Ha a connector nem adja meg a számokat, megmondod, hogy a Brevóban a kampány jelentésében
    látja őket.
 7. **Havi hírlevél.** Ha a szerkesztő rendszeresen kér hírlevelet, például minden hónapban a múlt havi cikkekből,
-   ajánld fel, hogy ütemezett feladat készítse el a piszkozatot havonta (`rendszeres-frissites`). Az ütemezett feladat
-   is csak piszkozatot ír a Brevóba, ugyanezekkel a szabályokkal. Kiküldeni a szerkesztő küldi ki. Mondd meg neki
-   azt is, hogy nem mértük, eléri-e az ütemezett feladat a Studiót és a Brevót, és a Brevóba írás jóváhagyást kérhet.
-   Ha a feladat megáll, a piszkozat a következő beszélgetésben készül el.
+   ajánld fel, hogy egy ütemezett feladat készítse el a piszkozatot. A Cowork súgója szerint a feladat óránként,
+   naponta, hétköznapokon vagy hetente futhat, havonta nem. Ezért ez egy heti feladat, ami csak a hónap első hét
+   napjának egyikén ír piszkozatot. A beállítás helye és módja ugyanaz, mint a `rendszeres-frissites` 1. pontjában. A
+   feladatba ezt az utasítást adod, az oldal nevével (`site.name`) kitöltve, és a szerkesztő bemásolja:
+
+   ```text
+   Ha ma a hónap 1–7. napja van, írj hírlevél-piszkozatot a Brevóba a(z) <az oldal neve> oldal előző havi
+   cikkeiből, nyelvenként külön, a hírlevél-írás szabályai szerint. Más napon egy mondatban írd le, hogy ezen a héten
+   nem kellett piszkozat. Ha a Studio vagy a Brevo nem válaszol, vagy választani kellene, ne kérdezz: írd le egy
+   mondatban, és állj meg. Ki ne küldj és ne időzíts semmit.
+   ```
+
+   Az ütemezett feladat is csak piszkozatot ír a Brevóba, ugyanezekkel a szabályokkal. Kiküldeni a szerkesztő küldi
+   ki. Mondd meg neki azt is, hogy nem mértük, eléri-e az ütemezett feladat a Studiót és a Brevót, és a Brevóba írás
+   jóváhagyást kérhet. Ha a feladat a hónap első hetében nem fut le, abban a hónapban nem készül piszkozat. Ilyenkor,
+   vagy ha a feladat megáll, a piszkozat akkor készül el, ha a szerkesztő egy beszélgetésben kéri.
 
 ## 6. Egy cím levétele: ne kapjon több levelet
 
 Ha a szerkesztő kéri, hogy egy címre többet ne menjen levél, hívd meg a `studio_remove_newsletter_subscriber`
-eszközt a címmel, `planId` nélkül. A válasz terve és a `nextStep` mondata megmondja, mi történik: a cím a cég egész
-szolgáltatói fiókjából nem kap több marketinglevelet. A szerver tervét és a `nextStep` mondatát változatlanul mutasd
+eszközt a címmel, `planId` nélkül. A válasz terve és a `nextStep` mondata megmondja, mit kér a Studio a Brevótól:
+hogy a cím a cég egész szolgáltatói fiókjából ne kapjon több marketinglevelet. Hogy a Brevo ezt élesben így tartja-e
+be, azt még nem mértük. A szerver tervét és a `nextStep` mondatát változatlanul mutasd
 meg, és az `AskUserQuestion` eszközzel kérdezz rá, a címet megnevezve. Csak kifejezett igen után hívd újra ugyanazzal
 a címmel és a `planId` értékével, 15 percen belül. Ehhez közzétételi jog kell: ha a válasz ezt mondja, a szerkesztő
 kérje meg azt, akinek van.
 
-Az adat ettől nem törlődik: a cím a Brevóban megmarad, letiltva. Ha valaki az adatai törlését kéri, a kapcsolatot a
+Az adat ettől nem törlődik: a Studio a címet nem törli, csak letiltatja a Brevóban. Ha valaki az adatai törlését kéri, a kapcsolatot a
 szerkesztő a Brevóban törli, a kapcsolatok között.
 
 ## Amit nem csinálsz

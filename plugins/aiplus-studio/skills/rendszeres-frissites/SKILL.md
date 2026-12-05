@@ -36,7 +36,8 @@ változását ezután a meglévő skillek írják piszkozatba, a közzététel a
 Kérdezd meg az `AskUserQuestion` eszközzel, milyen gyakran fusson. Ajánlj fel néhány lehetőséget: minden
 hétköznap reggel, kétnaponta, hetente egyszer. A Cowork a feladatot óránként, naponta, hétköznapokon vagy
 hetente tudja futtatni, a kétnaponkénti futás ezért a napi feladat, ami csak minden második napon ír
-jelentést.
+jelentést. Havi futást a Cowork nem kínál: a havi munka (például a havi hírlevél-piszkozat, `hirlevel` 5.7) heti
+feladat, ami csak a hónap első hét napjának egyikén dolgozik.
 
 A beállítás a szerkesztő lépése. Két helyen teheti meg: a Cowork bal sávjában a **Scheduled** lapon, vagy
 a beszélgetésben a `/schedule` paranccsal. Mondd el neki, hogy a feladat a felhőben fut, és a gépen lévő

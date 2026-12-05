@@ -79,4 +79,5 @@ a véletlen is lehet.
 ## 5. Ismétlés
 
 Ajánld fel, hogy négy hét múlva ugyanezekkel a kérdésekkel újra mérsz. Coworkben ezt egy ütemezett feladat is
-elvégezheti, a `rendszeres-frissites` skill mintájára: havonta egyszer fut, és csak jelentést ír.
+elvégezheti, a `rendszeres-frissites` skill mintájára. Havi futást a Cowork nem kínál, ezért ez heti feladat, ami csak a hónap
+első hét napjának egyikén mér, és csak jelentést ír.
