@@ -100,6 +100,37 @@ export function keyForSite(site) {
   return { key: selfKey(origin), origin };
 }
 
+const given = (v) => v !== undefined && v !== null && v !== "";
+
+/**
+ * The record a helper's setup call proposes, the one decision both helpers use. `siteId` + `siteHost` (the
+ * studio_allapot `site` field) decide it the way `keyForSite` does: the hosted record only when the host is the site's
+ * own `<id>-studio.<base>`, otherwise the Studio's own origin. Fail closed: one of the two alone is refused, never
+ * completed with a hosted guess, and an origin of the hosted form for ANOTHER id is refused. `origin` alone (no siteId,
+ * no siteHost) is the older form. Throws SiteRefused: site-both, site-missing, site-id, site-host, site-mismatch, or
+ * proposeRecord's site-origin.
+ */
+export function proposeSite({ siteId, siteHost, origin } = {}) {
+  if (given(origin)) {
+    if (given(siteId) || given(siteHost)) throw new SiteRefused("site-both");
+    return proposeRecord({ origin });
+  }
+  if (!given(siteId) || !given(siteHost)) throw new SiteRefused("site-missing");
+  if (typeof siteId !== "string" || !SITE_ID_RE.test(siteId)) throw new SiteRefused("site-id");
+  let site;
+  try {
+    site = keyForSite({ id: siteId, host: siteHost });
+  } catch (err) {
+    if (err instanceof SiteRefused) throw new SiteRefused("site-host");
+    throw err;
+  }
+  if (site.key.startsWith("h-")) return proposeRecord({ id: siteId });
+  const rec = proposeRecord({ origin: site.origin });
+  // keyForSite said "not this id's hosted host"; an origin that proposeRecord still reads as hosted names another site
+  if (rec.kind !== "self") throw new SiteRefused("site-mismatch");
+  return rec;
+}
+
 /** Whether a URL's origin is one of the record's accepted origins. */
 export function acceptsUrl(record, url) {
   const o = httpsOrigin(url);

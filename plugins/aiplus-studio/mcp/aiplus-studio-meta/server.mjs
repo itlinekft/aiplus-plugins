@@ -33,7 +33,7 @@ import { kepBetolto } from "../meta-kapu/src/kep-betolto.mjs";
 import { readToken, sendLedger, storeDir } from "../meta-kapu/src/token-store.mjs";
 import { createServer } from "../shared/kit/mcp.mjs";
 import { createStore } from "../shared/kit/secrets.mjs";
-import { SITE_KEY_RE, SiteRefused, acceptsUrl, helperHome, httpsOrigin, keyForSite, proposeRecord, readConfig, siteStore } from "../shared/sites.mjs";
+import { SITE_KEY_RE, SiteRefused, acceptsUrl, helperHome, httpsOrigin, keyForSite, proposeSite, readConfig, siteStore } from "../shared/sites.mjs";
 import { openWindow, windowCommand } from "../shared/window.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -47,28 +47,30 @@ export const tokenName = (key) => `meta-token-${key}`;
 
 export const MSG = Object.freeze({
   noSites:
-    "Ezen a gépen még egy oldal sincs bekötve a Meta-kapuhoz. Hívd a studio_setup_meta_site eszközt add művelettel az oldal azonosítójával (a studio_allapot site.id mezője): megnyílik egy ablak, ahol a szerkesztő jóváhagyja az oldalt, és beilleszti a tokent.",
+    "Ezen a gépen még egy oldal sincs bekötve a Meta-kapuhoz. Hívd a studio_setup_meta_site eszközt add művelettel, a studio_allapot site mezőjének id és host értékével (siteId, siteHost): megnyílik egy ablak, ahol a szerkesztő jóváhagyja az oldalt, és beilleszti a tokent.",
   noToken:
     "Ehhez az oldalhoz ezen a gépen nincs Meta-token. Hívd a studio_setup_meta_site eszközt add művelettel: az ablakban a szerkesztő maga illeszti be. A tokent soha ne kérd el a chatben.",
   pickSite: "Több oldal is be van kötve. Add meg a siteKey mezőben, melyikről kérdezel (a sites lista key mezője).",
   oldStudio: "Ez a poszt egy olyan Studióból jött, amelyik még nem mondja meg, melyik oldalé. A Studiót frissíteni kell, addig a posztot kézzel tedd ki.",
   badSite: "A poszt oldal-adata hibás alakú. Kérd le újra a posztot a Studióból (get_social_post), és változatlanul add át.",
   siteUnconfirmed:
-    "Ez a poszt egy olyan oldalé, amelyet ezen a gépen még nem kötöttél be a Meta-kapuhoz. Hívd a studio_setup_meta_site eszközt add művelettel az oldal azonosítójával (a studio_allapot site.id mezője), és a szerkesztő az ablakban jóváhagyja.",
+    "Ez a poszt egy olyan oldalé, amelyet ezen a gépen még nem kötöttél be a Meta-kapuhoz. Hívd a studio_setup_meta_site eszközt add művelettel, a studio_allapot site mezőjének id és host értékével (siteId, siteHost), és a szerkesztő az ablakban jóváhagyja.",
   siteMismatch: "A poszt Studio-címe nem egyezik a bekötött oldaléval, ezért nem küldöm ki. Kérd le újra a posztot a Studióból, és változatlanul add át.",
   imageOrigin: "A poszt egyik képe nem a bekötött oldal Studiójáról jönne, ezért nem töltöm le. Kérd le újra a posztot a Studióból, és kérj új tervet.",
   badKey: "A siteKey csak a sites lista key mezője lehet.",
   badPage: "Az oldal azonosítója csak számjegyekből állhat. Másold ki pontosan a studio_get_meta_status válaszából.",
   siteId: "Az oldal azonosítója csak kisbetű, szám és kötőjel lehet, legfeljebb negyven karakter. Másold ki a studio_allapot válaszának site.id mezőjéből.",
   siteOrigin: "Saját üzemeltetésű oldalnál a Studio pontos https-címe kell, útvonal nélkül, például https://studio.ceg.hu.",
-  siteBoth: "Az oldal azonosítóját vagy a címét add meg, a kettőt együtt nem.",
-  siteMissing: "Ehhez a művelethez kell az oldal azonosítója (siteId) vagy saját üzemeltetésnél a Studio címe (origin).",
+  siteBoth: "Az origin mezőt csak magában add meg, a siteId és a siteHost mellé nem.",
+  siteMissing: "Ehhez a művelethez a studio_allapot site mezőjéből kell az id (siteId) és a host (siteHost), mindkettő.",
+  siteHost: "A siteHost a studio_allapot site.host mezője, változatlanul: csak a gépnév, például studio.ceg.hu, https:// és útvonal nélkül.",
+  siteHostMismatch: "Az oldal azonosítója és a Studio címe nem ugyanahhoz az oldalhoz tartozik. Mindkettőt ugyanabból a studio_allapot válaszból vedd.",
   args: "A hívás mezői nem megfelelők. Nézd meg az eszköz leírását, és hívd újra.",
   busy: "A kapu most más hívásokkal foglalt. Próbáld újra egy kicsit később.",
   internal: "Váratlan hiba történt a kapuban. Próbáld újra, és ha ismétlődik, szólj a Studio adminisztrátorának.",
 });
 
-const SITE_MSG = { "site-id": MSG.siteId, "site-origin": MSG.siteOrigin, "site-both": MSG.siteBoth, "site-missing": MSG.siteMissing, "post-site": MSG.badSite };
+const SITE_MSG = { "site-id": MSG.siteId, "site-origin": MSG.siteOrigin, "site-both": MSG.siteBoth, "site-missing": MSG.siteMissing, "site-host": MSG.siteHost, "site-mismatch": MSG.siteHostMismatch, "post-site": MSG.badSite };
 
 export const INSTRUCTIONS =
   "A szerkesztő saját Facebook- és Instagram-kapuja, az ő gépén, oldalanként a cég saját tokenjével. A Studio nem küld ki semmit, ez a kapu igen, " +
@@ -224,7 +226,7 @@ export async function setup(args, ctx) {
   if (action === "add" || action === "migrate") {
     let rec;
     try {
-      rec = proposeRecord({ id: args.siteId, origin: args.origin });
+      rec = proposeSite({ siteId: args.siteId, siteHost: args.siteHost, origin: args.origin });
     } catch (err) {
       if (err instanceof SiteRefused) return fail(SITE_MSG[err.code] ?? MSG.args);
       throw err;
@@ -329,12 +331,13 @@ export const TOOLS = [
     name: "studio_setup_meta_site",
     title: "Set up a site for the Meta door",
     description:
-      "Megnyit a szerkesztő gépén egy ablakot. add: ott hagyja jóvá az oldalt (siteId a studio_allapot site.id mezőjéből, saját üzemeltetésnél origin), és ott illeszti be a token. migrate: a régi Meta-tokent köti ehhez az oldalhoz. Törölni a studio_remove_meta_site eszközzel lehet. A tokent soha ne kérd el a chatben.",
+      "Megnyit a szerkesztő gépén egy ablakot. add: ott hagyja jóvá az oldalt (siteId és siteHost a studio_allapot site mezőjéből), és ott illeszti be a token. migrate: a régi Meta-tokent köti ehhez az oldalhoz. Törölni a studio_remove_meta_site eszközzel lehet. A tokent soha ne kérd el a chatben.",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["add", "migrate"], description: "Mit csináljon az ablak." },
         siteId: { type: "string", description: "add és migrate: az oldal azonosítója a studio_allapot site.id mezőjéből." },
+        siteHost: { type: "string", description: "add és migrate: a studio_allapot site.host mezője." },
         origin: { type: "string", description: "add és migrate, csak saját üzemeltetésű oldalnál: a Studio pontos https-címe." },
         page: { type: "string", description: "add: a Facebook-oldal azonosítója (csak számjegy), ha a token több oldalt is elér." },
       },

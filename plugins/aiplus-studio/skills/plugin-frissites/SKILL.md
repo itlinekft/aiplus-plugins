@@ -38,9 +38,12 @@ mi a teendő. Ez a skill pótolja mindkettőt.
    nagyobb**: egy mondat, hogy a plugin friss, és csak akkor, ha a szerkesztő kérdezte.
 4. Ha **a tiéd kisebb**: mondd meg, hogy van újabb (a két verziószámmal), és add meg a szerkesztő
    kliensének megfelelő utat:
-   - Claude Desktop / Cowork: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update;
+   - Claude Desktop / Cowork: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update.
+     Végül lépj ki a Claude Desktopból teljesen (Windowson File › Exit, az ablak bezárása és a Ctrl+Q nem elég;
+     macOS-en Claude › Quit, Cmd+Q), és indítsd újra: a képes segéd és a Meta-kapu csak ezután tölti be az új verziót;
    - Claude Code: `claude plugin update aiplus-studio`.
-   Ha nem tudod, melyik kliensben vagy, add meg mindkettőt. A válasz `frissites.claudeCode` és `frissites.desktop`
+   Ha nem tudod, melyik kliensben vagy, add meg mindkettőt. A Desktop útját az újraindítással együtt mondod el, mert
+   enélkül a két helyi segéd a régi verzióval fut tovább. A válasz `frissites.claudeCode` és `frissites.desktop`
    szövegét itt nem idézed: azok a régi, oldalankénti pluginról áttérőknek szólnak, a közös plugin pedig már megvan.
 5. Ha a szerkesztő a marketplace frissítésének **hibáját** hozza: add meg a `frissites.hibaEseten`
    mondatot szó szerint. Jelszót **soha** ne kérj, és ne javasold, hogy a szerkesztő maga írjon be
@@ -60,6 +63,6 @@ Update), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`s
 
 ## Amit nem tudsz
 
-- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit) és újraindítása. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
 
 - A gép credential-tárához nem nyúlsz.

@@ -56,7 +56,7 @@ Team vagy Enterprise csomagnál a cég rendszergazdája a Claude Code-ot közpon
 
 Mérve eddig: 2026-11-19-én a telepítés módja és a több csatlakozó közti választás, egy ideiglenes teszt-pluginnal. 2026-12-03-án maga ez a plugin, Windows 11-en: Claude Desktopban, Coworkben a marketplace-ből telepítés, a belépés, az oldalválasztás, egy lap mentése a piszkozatba, a cikk-kapu és egy referencia jóváhagyása; Claude Code-ban a fiók csatlakozói és az oldalválasztás. Nem mértük: macOS, Linux, a kép, a Meta-kapu, a böngészős Claude és a felhős Cowork.
 
-Frissítés: Claude Desktopban a marketplace menüjében „Check for updates", Claude Code-ban `claude plugin update aiplus-studio`.
+Frissítés: Claude Desktopban a marketplace menüjében „Check for updates", aztán a plugin oldalán Update. Utána lépj ki a Claude Desktopból teljesen (Windowson File › Exit, az ablak bezárása és a Ctrl+Q nem elég; macOS-en Claude › Quit), és indítsd újra: a két helyi segéd csak ezután tölti be az új verziót. Claude Code-ban `claude plugin update aiplus-studio`.
 
 ### Az első kép és az első Meta-beállítás
 
@@ -165,7 +165,7 @@ On a Team or Enterprise plan the company admin can set up Claude Code centrally,
 
 Measured so far: on 2026-11-19 the install mechanism and choosing between several connectors, with a temporary test plugin. On 2026-12-03 this plugin itself, on Windows 11: in Claude Desktop, in Cowork, the marketplace install, the sign-in, choosing the site, saving a page to the draft, the article gate and approving a reference; in Claude Code the account's connectors and choosing the site. Not measured: macOS, Linux, images, the Meta door, Claude in the browser and Cowork in the cloud.
 
-Update: in Claude Desktop use "Check for updates" in the marketplace menu; in Claude Code, `claude plugin update aiplus-studio`.
+Update: in Claude Desktop use "Check for updates" in the marketplace menu, then Update on the plugin's page. Then quit Claude Desktop completely (on Windows File › Exit; closing the window or Ctrl+Q does not quit it; on macOS Claude › Quit) and start it again: the two local helpers load the new version only then. In Claude Code, `claude plugin update aiplus-studio`.
 
 ### The first image and the first Meta setup
 

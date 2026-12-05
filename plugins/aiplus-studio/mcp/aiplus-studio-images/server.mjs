@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 
 import { createServer } from "../shared/kit/mcp.mjs";
 import { createStore } from "../shared/kit/secrets.mjs";
-import { SITE_ID_RE, SiteRefused, acceptsUrl, helperHome, httpsOrigin, keyForSite, proposeRecord, readConfig, siteStore } from "../shared/sites.mjs";
+import { SiteRefused, acceptsUrl, helperHome, httpsOrigin, proposeSite, readConfig, siteStore } from "../shared/sites.mjs";
 import { openWindow, windowCommand } from "../shared/window.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -442,36 +442,6 @@ export async function upload(args, ctx) {
   if (typeof url !== "string" || !ASSET_RE.test(url)) return fail("provider_error", MSG.provider);
   console.error(`${TAG} INFO uploaded ${img.bytes.length} bytes to site ${entry[0]}`);
   return { ok: true, url, site: entry[0], sizeBytes: img.bytes.length, mimeType: img.type.mime, ms: Date.now() - started };
-}
-
-const given = (v) => v !== undefined && v !== null && v !== "";
-
-/**
- * The record a `site` call proposes. `siteId` + `siteHost` (the studio_allapot `site` field) decide it the way
- * `keyForSite` does: the hosted record only when the host is the site's own `<id>-studio.<base>`, otherwise the
- * Studio's own origin. Fail closed: one of the two alone is refused, never completed with a hosted guess, and an
- * origin of the hosted form for ANOTHER id is refused. `origin` alone (no siteId, no siteHost) is the older form.
- * Throws SiteRefused.
- */
-export function proposeSite({ siteId, siteHost, origin } = {}) {
-  if (given(origin)) {
-    if (given(siteId) || given(siteHost)) throw new SiteRefused("site-both");
-    return proposeRecord({ origin });
-  }
-  if (!given(siteId) || !given(siteHost)) throw new SiteRefused("site-missing");
-  if (typeof siteId !== "string" || !SITE_ID_RE.test(siteId)) throw new SiteRefused("site-id");
-  let site;
-  try {
-    site = keyForSite({ id: siteId, host: siteHost });
-  } catch (err) {
-    if (err instanceof SiteRefused) throw new SiteRefused("site-host");
-    throw err;
-  }
-  if (site.key.startsWith("h-")) return proposeRecord({ id: siteId });
-  const rec = proposeRecord({ origin: site.origin });
-  // keyForSite said "not this id's hosted host"; an origin that proposeRecord still reads as hosted names another site
-  if (rec.kind !== "self") throw new SiteRefused("site-mismatch");
-  return rec;
 }
 
 export async function setup(args, ctx) {

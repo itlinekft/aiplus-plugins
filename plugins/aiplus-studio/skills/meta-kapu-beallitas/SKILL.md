@@ -40,12 +40,13 @@ Hívd meg a `studio_get_meta_status` eszközt.
 - Ha van token, de a `hianyzoEngedelyek` lista nem üres, a 4. lépéshez mész vissza: a tokent ezekkel az
   engedélyekkel újra kell készíteni.
 - Ha a token több oldalt is elér, és a `valasztottOldal` üres, kérdezd meg az `AskUserQuestion` eszközzel, melyik
-  oldalra menjenek a posztok, aztán hívd a `studio_setup_meta_site` eszközt `add` művelettel, a `page` mezőben az
-  oldal azonosítójával.
+  oldalra menjenek a posztok, aztán hívd a `studio_setup_meta_site` eszközt `add` művelettel: a `siteId` és a
+  `siteHost` mellett (a `studio_allapot` válaszának `site` mezőjéből) a `page` mezőben az oldal azonosítójával.
 - Ha a válasz `legacyToken: true`, ezen a gépen van egy régi Meta-token. Kérdezd meg a szerkesztőt, melyik oldalé, és
-  hívd a `studio_setup_meta_site` eszközt `migrate` művelettel, a `siteId` mezőben az oldal azonosítójával (a
-  `studio_allapot` válaszának `site.id` mezője). Az ablakban ő hagyja jóvá, és a régi fájl csak a sikeres áttétel után
-  törlődik.
+  hívd a `studio_setup_meta_site` eszközt `migrate` művelettel, és add át a `studio_allapot` válaszának `site`
+  mezőjéből az `id`-t (`siteId`) és a `host`-ot (`siteHost`). Az ablakban ő hagyja jóvá, és a régi fájl csak a sikeres áttétel után
+  törlődik. A hívás válaszának `javasolt.origins` mezője pontosan az ablak címeit sorolja: olvasd fel neki, mielőtt
+  az ablakban válaszol.
 - Ha minden rendben, a 7. lépésnél folytatod.
 
 ## 1. Üzleti portfólió
@@ -82,10 +83,12 @@ A Meta egyszer mutatja meg a tokent. A szerkesztő kimásolja, és a következő
 
 ## 5. A token beillesztése ezen a gépen
 
-Hívd meg a `studio_setup_meta_site` eszközt `add` művelettel, a `siteId` mezőben az oldal azonosítójával (a
-`studio_allapot` válaszának `site.id` mezője; saját üzemeltetésű oldalnál az `origin` mezőben a Studio címével). A
-szerkesztő gépén megnyílik egy ablak. Előbb megmutatja, melyik oldalhoz köti a kaput, és erre a szerkesztő igent ír.
-Utána a tokent kéri: mondd meg neki, hogy oda illessze be, és nyomjon Entert. Gépelés közben a token nem látszik, ez
+Hívd meg a `studio_setup_meta_site` eszközt `add` művelettel, és add át a `studio_allapot` válaszának `site`
+mezőjéből az `id`-t (`siteId`) és a `host`-ot (`siteHost`): a kapu ezekből dönti el, melyik címet kéri jóváhagyásra.
+Saját üzemeltetésű oldalon ez a Studio saját címe, pontosan az, amit a `site.host` mutat. A szerkesztő gépén
+megnyílik egy ablak. Előbb megmutatja, melyik oldalhoz köti a kaput, és erre a szerkesztő igent ír. A hívás
+válaszának `javasolt.origins` mezője pontosan az ablak címeit sorolja: olvasd fel a szerkesztőnek, mielőtt
+válaszol, és ha az ablak más címet mutat, ne fogadja el. Utána a tokent kéri: mondd meg neki, hogy oda illessze be, és nyomjon Entert. Gépelés közben a token nem látszik, ez
 így van rendjén. Az ablak a végén kiírja, melyik Facebook-oldalt éri el a token. Utána az ablak bezárható.
 
 Minden oldalnak saját tokenje van ezen a gépen. A kapu csak olyan oldal posztját küldi ki, amelyet a szerkesztő így

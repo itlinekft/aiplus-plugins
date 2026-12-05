@@ -76,7 +76,9 @@ skill áll a listán, amit nem látsz, mondd meg a szerkesztőnek, és ne pótol
 
 - **A `studio_get_guide` nincs az eszközeid között:** legtöbbször az eszköz engedélye „Blocked” a Claude
   beállításaiban. Kérd meg a szerkesztőt, hogy a Customize → Connectors alatt, az oldal connectoránál állítsa
-  „Needs approval”-ra. Ha ott sincs, régi lehet az oldal kiadása vagy a plugin (`plugin-frissites`, `segitseg`).
+  „Needs approval”-ra. Ha ott sincs, régi lehet az oldal kiadása vagy a plugin (`plugin-frissites`, `segitseg`). A
+  plugin frissítése után a szerkesztő lépjen ki a Claude Desktopból teljesen (Windowson File › Exit, az ablak
+  bezárása és a Ctrl+Q nem elég; macOS-en Claude › Quit), és indítsa újra: a képes segéd és a Meta-kapu csak ezután tölti be az új verziót.
 - **Az oldal connectora kijelentkezett** (a hívás bejelentkezést kér): a szerkesztő a Customize → Connectors alatt, az
   oldal connectoránál a Connect gombbal jelentkezik be újra. Claude Desktopban és a Coworkben ezt a helyet nevezed
   meg, nem a claude.ai webes beállításait.

@@ -65,9 +65,9 @@ ajánld fel az ablakot. Ha a válasz régi kulcsfájlt jelez, a `migrate` művel
 **Feltölteni csak jóváhagyott oldalra lehet.** Az első feltöltés előtt hívd a
 `studio_setup_image_access` eszközt `site` művelettel, és add át a `studio_allapot` válaszának `site`
 mezőjéből az `id`-t (`siteId`) és a `host`-ot (`siteHost`): a segéd ezekből dönti el, melyik címet kéri
-jóváhagyásra. Saját üzemeltetésű oldalon ez a Studio saját címe, pontosan az, amit a `site.host` mutat. Az
-ablak előtt mondd meg a szerkesztőnek, melyik címet fogja látni: saját üzemeltetésnél a `site.host` címét,
-egyébként a Studio két címét. Ha az ablak más címet mutat, ne fogadja el. Ezt csak egyszer kell megtenni
+jóváhagyásra. Saját üzemeltetésű oldalon ez a Studio saját címe, pontosan az, amit a `site.host` mutat. A
+hívás válaszának `proposed.origins` mezője pontosan az ablak címeit sorolja: olvasd fel a szerkesztőnek, mielőtt
+az ablakban válaszol, és ha az ablak más címet mutat, ne fogadja el. Ezt csak egyszer kell megtenni
 oldalanként és gépenként.
 
 ⚠ **Az oldal képstílusa a promptba kerül:** a `studio_generate_image` `style` mezőjébe a `szabalyok`
