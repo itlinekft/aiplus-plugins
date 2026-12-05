@@ -148,6 +148,17 @@ Studiót. A szerkesztő így a chat mellől kiesett. Ez a szakasz ezért van.
 ⚠⚠ **A beépített böngészővel kezdesz, a böngésző választásáról nem kérdezel.** Ha a szerkesztő Chrome-ot
 kért és több böngésző van kapcsolva, vedd az elsőt, és **egy fél mondatban** mondd ki, melyiket.
 
+⚠ **Claude Desktop projektjének beszélgetésében** a beépített böngésző a gépen át nyílik meg. Ehhez a beszélgetésben
+egy kártya kéri, hogy a Claude kapcsolódhasson a géphez (Allow once). Mondd meg a szerkesztőnek, hogy hagyja jóvá, és
+a jóváhagyás után nyisd meg a lapot a beépített böngészőben. Linkre ilyenkor sem térsz át. A Coworkben és egy
+projekten kívüli beszélgetésben ez a kártya nem jön. Ha a kártya nem megy át, vagy a szerkesztő nem hagyja jóvá, kérd,
+hogy a munkát a Coworkben vagy egy projekten kívüli beszélgetésben folytassa. Egy TPM-es Linux gépen mértük, hogy a
+jóváhagyás csak akkor sikerül, ha a felhasználó benne van a `tss` csoportban: ez a csoport a felhasználó programjainak
+hozzáférést ad a gép TPM-jéhez, ahol a Claude a gép kulcsát őrzi. Ha nincs benne, a kártya azt írja, hogy az alkalmazás
+nincs beállítva a gép csatlakoztatására („isn't set up to connect this computer”). A csoportba a szerkesztő vagy a
+rendszergazdája veszi fel (`sudo usermod -aG tss <felhasználónév>`, utána ki- és bejelentkezés), és ugyanígy veszi ki
+(`sudo gpasswd -d <felhasználónév> tss`). Ezeket a parancsokat te nem futtatod.
+
 ## Belépés: amit a szerkesztőnek ELŐRE meg kell mondanod
 
 **Két dolog kell, és mindkettőt előre mondd ki, ne utólag kérdezz rá.** Ezt 2026-10-25-én egy
