@@ -65,9 +65,13 @@ design-kör, és vezesd végig rajta.
    futhat. Ha a tool elutasítja, mondd el a szerkesztőnek a válasz kiútját, és ne indítsd újra ugyanazt.
    Az indítás előtt ajánld fel a mentést az egész oldalról (`lap-szerkesztes`, „Mentés az egész oldalról”): a munka a
    lapok piszkozataiba ír, és a mentés a mostani tartalmat őrzi meg. A kinézetet nem menti.
-   Az indítás után rögtön nyisd meg a Studiót a beépített böngésző-panelen az Indulás fülön a válasz
-   `studioUrl` linkjével, a `studio-navigacio` skill szerint, és hagyd ott. A szerkesztő így a chat mellett
-   látja a munkát, és nem kell kérnie.
+   Az indítás után a munkát a chatben követed, a `get_design_job` hívással (6. lépés), ehhez a Studiót nem kell
+   megnyitni. A Studio Indulás fülét a beépített böngészőben akkor nyisd meg, ha a szerkesztő látni akarja, vagy ott
+   kell gombot nyomnia (8. és 9. lépés). ⚠ Megnyitás előtt mondd el neki, hogy a beépített böngészőnek saját
+   Studio-belépése van, a connector belépése oda nem jön át. Ezért először a Studio belépő lapját látja
+   (`/studio/belepes/`), és ott egyszer be kell lépnie, a belépési linkkel vagy a levélben kapott kóddal. Ha ebben a
+   beszélgetésben a panelen már belépett, ezt nem kell újra elmondanod. Utána nyisd meg a válasz `studioUrl`
+   linkjével, a `studio-navigacio` skill szerint.
 6. **Várakozás:** a munka állapotát a `get_design_job` adja. Minden hívásához a szerkesztőnek engedélyt kell
    adnia, ezért az indítás után egy perccel kérdezd le először, mert a rád váró lépés általában az első két percben
    jön, utána pedig hárompercenként. A két lekérdezés között percenként írj egy rövid sort, a homokozóban egy
@@ -93,7 +97,8 @@ design-kör, és vezesd végig rajta.
    szerint, és ott áll, ki írja meg. Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
    szerkesztő nem élesít. Az összevetéshez nyisd meg a beépített böngészőben két fülön az élő oldalt és az előnézetet.
 8. **Élesítés:** ha a szerkesztőnek tetszik, ő élesíti a Studióban, az Indulás fülön, az „Élesítem az új
-   kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével. MCP-n
+   kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével; ha a panelen
+   még nem lépett be, előtte mondd el, amit az 5. lépés ír a belépésről. MCP-n
    át az élesítés nem indítható, ne is próbáld. Ha azt mondja, hogy megnyomta, kövesd a munkát a
    `get_design_job` hívással úgy, mint a 6. lépésben, amíg `elesitve` nem lesz, és minden kör után írj
    egy sort. Utána a szerkesztő a Studióban közzéteszi a piszkozatokat, élő oldalon a menüt is.

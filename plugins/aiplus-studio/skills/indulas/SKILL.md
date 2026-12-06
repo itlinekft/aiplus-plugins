@@ -71,6 +71,7 @@ Ha a szerkesztő azt mondja, hogy kész az oldal, vagy azt kérdezi, mi hiányzi
 - A `blokkolo` pontokat mondd el változatlanul, a helyükkel együtt. Ezek miatt még nem indulhat az oldal.
 - A `tanacs` pontok javaslatok, ezekkel is elindulhat.
 - Ha a `mehet` igaz, nyisd meg a szerkesztőnek a `studioUrl`-t a beépített böngésző új fülén. Az élesítés az ő gombja a Studio
-  Indulás fülén, te nem élesítesz.
+  Indulás fülén, te nem élesítesz. Megnyitás előtt mondd el, hogy a beépített böngészőben a Studióba külön be kell lépnie,
+  mert a connector belépése oda nem jön át (`studio-navigacio`, „Belépés”).
 - Ha a `minta_cegadatban` pont blokkol, a `hol` mezői a hiányzó cégadatokat nevezik meg. Ezeket kérdezd
   meg, és mentsd a `set_company_details` eszközzel, aztán hívd újra a `request_go_live` eszközt.

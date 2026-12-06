@@ -23,7 +23,8 @@ mi a teendő. Ez a skill pótolja mindkettőt.
 
 ## Mikor
 
-- A szerkesztő megkérdezi, friss-e a pluginja, vagy van-e új verzió.
+- A szerkesztő megkérdezi, friss-e a pluginja, vagy van-e új verzió. Ha azt is, melyik Studióhoz kapcsolódsz, a
+  választ a lenti „Melyik Studió, és friss-e a plugin” rész szerint adod.
 - A munkamenet elején egyszer, csendben. Ha le vagy maradva, egy mondatban szólsz, különben nem. A gépen
   semmi nem figyeli a frissítést, ezért ez az egyetlen hely, ahol a szerkesztő megtudja, hogy van újabb.
 - Ha a szerkesztő a marketplace frissítésének hibáját hozza.
@@ -38,9 +39,10 @@ mi a teendő. Ez a skill pótolja mindkettőt.
    nagyobb**: egy mondat, hogy a plugin friss, és csak akkor, ha a szerkesztő kérdezte.
 4. Ha **a tiéd kisebb**: mondd meg, hogy van újabb (a két verziószámmal), és add meg a szerkesztő
    kliensének megfelelő utat:
-   - Claude Desktop / Cowork: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update.
-     Végül lépj ki a Claude Desktopból teljesen (Windowson File › Exit, az ablak bezárása és a Ctrl+Q nem elég;
-     macOS-en Claude › Quit, Cmd+Q), és indítsd újra: a képes segéd és a Meta-kapu csak ezután tölti be az új verziót;
+   - Claude Desktop / Cowork: a Claude Desktop bal oldali sávjában a Plugins oldalon (a sáv végén, nem a Settings
+     felől) a marketplace „Check for updates” gombja, aztán az aiplus-studio pluginnál Update. Végül lépj ki a
+     Claude Desktopból teljesen (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása és a Ctrl+Q nem
+     elég), és indítsd újra: a képes segéd és a Meta-kapu csak ezután tölti be az új verziót;
    - Claude Code: `claude plugin update aiplus-studio`.
    Ha nem tudod, melyik kliensben vagy, add meg mindkettőt. A Desktop útját az újraindítással együtt mondod el, mert
    enélkül a két helyi segéd a régi verzióval fut tovább. A válasz `frissites.claudeCode` és `frissites.desktop`
@@ -48,6 +50,18 @@ mi a teendő. Ez a skill pótolja mindkettőt.
 5. Ha a szerkesztő a marketplace frissítésének **hibáját** hozza: add meg a `frissites.hibaEseten`
    mondatot szó szerint. Jelszót **soha** ne kérj, és ne javasold, hogy a szerkesztő maga írjon be
    bármilyen tokent.
+
+## Melyik Studió, és friss-e a plugin
+
+A telepítés végén a szerkesztő ezt kérdezi: „Melyik Studióhoz kapcsolódsz, és friss-e a pluginom?” Később is bármikor
+jöhet. A válaszban négy dolog áll, röviden, ebben a sorrendben:
+
+1. az oldal címe (`studio_allapot`: `site.host`) és a cég neve (`site.name`); ha több oldal válaszol, mindegyik;
+2. írhatsz-e az oldalon: ezt a Studio író eszközei mutatják, például a `cikk_letrehoz` és az `edit_menu`; ha nincsenek
+   a listádban, mondd meg, hogy most csak olvasni tudsz;
+3. a pluginod verziója és az, amit a Studio a legújabbnak ismer (`plugin_verzio`, a fenti lépések szerint); ha van
+   újabb, a frissítés útja is;
+4. egy mondat arról, hogy a Claude Desktop nem szól, ha új verzió van, ezért ezt időnként érdemes megkérdezni.
 
 ## Ha egy eszköz hiányzik
 
@@ -58,11 +72,11 @@ add meg a frissítés útját, ha nincs, a kérés fejlesztői munka, és az `uj
 Ilyen a lépésenkénti útmutató is. A „hogyan csináljam?” kérdésekre a `studio-utmutato` skill felel a Studio
 `studio_get_guide` eszközéből, és ezt a skillt csak a frissebb pluginok hordozzák. Ha a szerkesztő ilyet kérdez, és
 nincs meg neked ez a skill vagy az eszköz, ne emlékezetből vezesd végig: mondd meg, hogy a lépésenkénti útmutatóhoz
-frissíteni kell a plugint (Customize › Plugins › AI+ Studio › More options › Check for updates, aztán
-Update), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`studio-navigacio`).
+frissíteni kell a plugint (a bal oldali sáv Plugins oldalán a marketplace „Check for updates”
+gombja, aztán Update), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`studio-navigacio`).
 
 ## Amit nem tudsz
 
-- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: Customize › Plugins › AI+ Studio › More options › Check for updates, aztán Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit) és újraindítása. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: a bal oldali sáv Plugins oldalán a marketplace „Check for updates” gombja, aztán Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása nem elég) és újraindítása. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
 
 - A gép credential-tárához nem nyúlsz.
