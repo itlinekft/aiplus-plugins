@@ -39,10 +39,21 @@ mi a teendő. Ez a skill pótolja mindkettőt.
    nagyobb**: egy mondat, hogy a plugin friss, és csak akkor, ha a szerkesztő kérdezte.
 4. Ha **a tiéd kisebb**: mondd meg, hogy van újabb (a két verziószámmal), és add meg a szerkesztő
    kliensének megfelelő utat:
-   - Claude Desktop / Cowork: a Claude Desktop bal oldali sávjában a Plugins oldalon (a sáv végén, nem a Settings
-     felől) a marketplace „Check for updates” gombja, aztán az aiplus-studio pluginnál Update. Végül lépj ki a
-     Claude Desktopból teljesen (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása és a Ctrl+Q nem
-     elég), és indítsd újra: a képes segéd és a Meta-kapu csak ezután tölti be az új verziót;
+   - Claude Desktop / Cowork: a `plugin_verzio` válaszának `updateSteps` mezője, szó szerint. Ha nincs ilyen mező
+     (régebbi Studio), ezt mondd el, lépésenként:
+     1. A Claude Desktopban nyisd meg a Settings › Plugins oldalt, a Your plugins listában kattints az AI+ Studio
+        pluginra, és nyomd meg az Update gombot. A plugin oldalán a „…” menü Check for updates pontja ugyanezt nézi
+        meg. Ha nincs újabb verzió, ezt írja: „No changes since the last release.”
+     2. A frissítés után a plugin oldalán a leírás még a régi verziót mutathatja, mert a Desktop egy ideig a régit
+        tárolja. A telepített verziót a Files fülön a .claude-plugin/plugin.json fájlban látod.
+     3. **Lépj ki teljesen a Claude Desktopból, és indítsd újra.** Windowson File › Exit, Macen Claude › Quit.
+        ⚠ Az ablak bezárása ehhez nem elég.
+     4. Nyiss egy új beszélgetést, és kérdezd meg: „Melyik Studióhoz kapcsolódsz, és friss-e a pluginom?” A Claude a
+        plugin_verzio válaszából mondja meg, melyik verzió fut. Ezt nézd, ne a plugin leírását.
+
+     A bal oldali sáv alján megjelenő „Update available” a Claude Desktop saját frissítése, a pluginhoz nincs köze.
+     Coworkben az új beszélgetés egy új feladat a Cowork fülön. A képes segéd és a Meta-kapu is csak a teljes kilépés
+     után tölti be az új verziót;
    - Claude Code: `claude plugin update aiplus-studio`.
    Ha nem tudod, melyik kliensben vagy, add meg mindkettőt. A Desktop útját az újraindítással együtt mondod el, mert
    enélkül a két helyi segéd a régi verzióval fut tovább. A válasz `frissites.claudeCode` és `frissites.desktop`
@@ -72,11 +83,11 @@ add meg a frissítés útját, ha nincs, a kérés fejlesztői munka, és az `uj
 Ilyen a lépésenkénti útmutató is. A „hogyan csináljam?” kérdésekre a `studio-utmutato` skill felel a Studio
 `studio_get_guide` eszközéből, és ezt a skillt csak a frissebb pluginok hordozzák. Ha a szerkesztő ilyet kérdez, és
 nincs meg neked ez a skill vagy az eszköz, ne emlékezetből vezesd végig: mondd meg, hogy a lépésenkénti útmutatóhoz
-frissíteni kell a plugint (a bal oldali sáv Plugins oldalán a marketplace „Check for updates”
-gombja, aztán Update), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`studio-navigacio`).
+frissíteni kell a plugint (Settings › Plugins › Your plugins › AI+ Studio › Update, utána
+teljes kilépés és új beszélgetés), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`studio-navigacio`).
 
 ## Amit nem tudsz
 
-- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja: a bal oldali sáv Plugins oldalán a marketplace „Check for updates” gombja, aztán Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása nem elég) és újraindítása. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja a 4. lépésé: Settings › Plugins › Your plugins › AI+ Studio › Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása nem elég), újraindítása és egy új beszélgetés. A plugin oldalán a leírás a frissítés után még a régi verziót mutathatja, a futó verziót a `plugin_verzio` válasza adja. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
 
 - A gép credential-tárához nem nyúlsz.

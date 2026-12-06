@@ -72,19 +72,26 @@ design-kör, és vezesd végig rajta.
    (`/studio/belepes/`), és ott egyszer be kell lépnie, a belépési linkkel vagy a levélben kapott kóddal. Ha ebben a
    beszélgetésben a panelen már belépett, ezt nem kell újra elmondanod. Utána nyisd meg a válasz `studioUrl`
    linkjével, a `studio-navigacio` skill szerint.
-6. **Várakozás:** a munka állapotát a `get_design_job` adja. Minden hívásához a szerkesztőnek engedélyt kell
-   adnia, ezért az indítás után egy perccel kérdezd le először, mert a rád váró lépés általában az első két percben
-   jön, utána pedig hárompercenként. A két lekérdezés között percenként írj egy rövid sort, a homokozóban egy
-   `sleep 60` paranccsal várva: az utolsó válasz `allapot`, `nextStep` és `eta` mezője alapján írd meg, hol tart a
-   munka és nagyjából mennyi van hátra. Hosszabb csendes várakozás után a szerkesztő nem tudja, dolgozol-e.
-   Hibánál a válaszban ott a kód és a teendő.
+6. **Várakozás:** a munka állapotát a `get_design_job` adja. A válasz `pollAfterSeconds` mezője megmondja, hány
+   másodperc múlva kérdezd le újra. Ha 0, a rád váró lépés már ott van, ne várj. Ha `null`, magától már nem változik
+   semmi: az előnézet kész, vagy a munka véget ért. Ha a mező hiányzik (régebbi Studio), az indítás után egy perccel
+   kérdezd le először, egy lépés lezárása után 30 másodperccel, és háromperces körre csak akkor válts, ha nincs rád
+   váró lépés, és az utolsó beküldésed óta két percnél több telt el. Minden `get_design_job` híváshoz a szerkesztő
+   engedélye kell, hacsak az olvasó eszközöknél nem választotta az Always allow gombot.
+   A két lekérdezés között percenként írj egy rövid sort, a homokozóban egy `sleep 60` paranccsal várva, rövidebb
+   várakozásnál csak annyit, amennyit a mező mond. Az utolsó válasz `allapot`, `nextStep` és `eta` mezője alapján
+   írd meg, hol tart a munka és nagyjából mennyi van hátra. Hosszabb csendes várakozás után a szerkesztő nem tudja,
+   dolgozol-e. Hibánál a válaszban ott a kód és a teendő.
    Ha a válaszban `pack` mező van, a kinézet megírása rád vár, ne várj tovább. Hívd a `get_design_pack`-ot
    paraméter nélkül: a válasza a bemeneti fájlokat is hozza a `files` mezőben. Ha a `batches` értéke 1-nél
    nagyobb, a többi köteget a `batch` paraméterrel kérd le. Végezd el, amit az `instruction` kér, és az összes
    kimeneti fájlt egyetlen `submit_design_pack` hívással küldd be: a `files` listában fájlonként a `file` és a
    teljes `content`, ugyanabban a hívásban `done: true` értékkel. Így a szerkesztőnek csak kétszer kell
    engedélyt adnia. Közben írd meg neki egy sorban, hogy most te írod a kinézetet, és ez néhány percig tart.
-   A lezárás után folytasd a lekérdezést ugyanígy, háromperces körökben.
+   Egy futás több lépést küld egymás után, és a munkás a következőt a válaszod után néhány másodpercen belül kiadja.
+   Ezért a lezárás után a `submit_design_pack` válaszának `pollAfterSeconds` mezője szerint kérdezd le újra a munkát
+   (ha nincs ilyen mező, 30 másodperc múlva), és ha új `pack` vár, azonnal vedd fel. Háromperces körre csak akkor
+   válts, ha nincs rád váró lépés, és a munkás a kinézet kódján, az ellenőrzéseken vagy az előnézeten dolgozik.
 7. **Előnézet:** ha a munka `elonezeten`, a panelen töltsd be az `elonezet` linkjét, hogy a szerkesztő
    azonnal lássa; a chatben csak ott add oda linkként, ahol a felületen nincs beépített böngésző. A mostani oldal szövegei és SEO-adatai átkerülnek az új
    kinézet piszkozataiba. Amit nem sikerült átvinni, azt a `nemAtvitt` lista sorolja fel: mutasd meg neki,
