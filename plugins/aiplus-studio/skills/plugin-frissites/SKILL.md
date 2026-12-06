@@ -10,7 +10,7 @@ description: „Friss a pluginom?", „van új verzió?", vagy ha a marketplace 
 > 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
-> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: Settings › Plugins › Your plugins › AI+ Studio › Update, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
@@ -41,19 +41,22 @@ mi a teendő. Ez a skill pótolja mindkettőt.
    kliensének megfelelő utat:
    - Claude Desktop / Cowork: a `plugin_verzio` válaszának `updateSteps` mezője, szó szerint. Ha nincs ilyen mező
      (régebbi Studio), ezt mondd el, lépésenként:
-     1. A Claude Desktopban nyisd meg a Settings › Plugins oldalt, a Your plugins listában kattints az AI+ Studio
-        pluginra, és nyomd meg az Update gombot. A plugin oldalán a „…” menü Check for updates pontja ugyanezt nézi
-        meg. Ha nincs újabb verzió, ezt írja: „No changes since the last release.”
-     2. A frissítés után a plugin oldalán a leírás még a régi verziót mutathatja, mert a Desktop egy ideig a régit
-        tárolja. A telepített verziót a Files fülön a .claude-plugin/plugin.json fájlban látod.
-     3. **Lépj ki teljesen a Claude Desktopból, és indítsd újra.** Windowson File › Exit, Macen Claude › Quit.
-        ⚠ Az ablak bezárása ehhez nem elég.
+     1. Nyisd meg a plugin oldalát. A Microsoft Store-ból telepített Windows alkalmazásban ez a bal oldali sávban
+        Customize › Plugins › Yours, mert az oldal a Discover fülön nyílik. A többi buildben Settings › Plugins › Your
+        plugins. Kattints az AI+ Studio pluginra, és nyomd meg az Update gombot. Ha az Update szürke, nyisd meg
+        mellette a „…” menüt, nyomd meg a Check for updates pontot, és várj nagyjából tíz másodpercet: a gomb magától
+        aktív lesz. Ez a menü ugyanezt nézi meg akkor is, ha az Update aktív. Ha nincs újabb verzió, ezt írja:
+        „No changes since the last release.” A válasz is tíz másodperc körül késik, és csak néhány másodpercig látszik.
+     2. **Lépj ki teljesen a Claude Desktopból, és indítsd újra.** Windowson a bal felső sarokban a ≡ gombbal nyitott
+        menüben File › Exit (ha az ablak tetején ott a menüsor, ott File › Exit), Macen Claude › Quit. ⚠ Az ablak
+        bezárása ehhez nem elég.
+     3. Az újraindítás után a telepített verziót a plugin oldalán a Contents fülön, a többi buildben a Files fülön, a
+        .claude-plugin/plugin.json fájlban látod. A kilépés előtt ez még a régi verziót mutatja, és a plugin leírása
+        is a régit mutathatja egy ideig, mert a Desktop a régit tárolja.
      4. Nyiss egy új beszélgetést, és kérdezd meg: „Melyik Studióhoz kapcsolódsz, és friss-e a pluginom?” A Claude a
         plugin_verzio válaszából mondja meg, melyik verzió fut. Ezt nézd, ne a plugin leírását.
 
      A bal oldali sáv alján megjelenő „Update available” a Claude Desktop saját frissítése, a pluginhoz nincs köze.
-     A frissítés a Settings felől nyílik: az Add gomb a telepítésnél használt bal oldali Plugins oldalon van, az
-     Update gombot a Settings Your plugins listájában mértük.
      Coworkben az új beszélgetés egy új feladat a Cowork fülön. A képes segéd és a Meta-kapu is csak a teljes kilépés
      után tölti be az új verziót;
    - Claude Code: `claude plugin update aiplus-studio`.
@@ -85,11 +88,11 @@ add meg a frissítés útját, ha nincs, a kérés fejlesztői munka, és az `uj
 Ilyen a lépésenkénti útmutató is. A „hogyan csináljam?” kérdésekre a `studio-utmutato` skill felel a Studio
 `studio_get_guide` eszközéből, és ezt a skillt csak a frissebb pluginok hordozzák. Ha a szerkesztő ilyet kérdez, és
 nincs meg neked ez a skill vagy az eszköz, ne emlékezetből vezesd végig: mondd meg, hogy a lépésenkénti útmutatóhoz
-frissíteni kell a plugint (Settings › Plugins › Your plugins › AI+ Studio › Update, utána
+frissíteni kell a plugint (az AI+ Studio plugin oldalán Update, utána
 teljes kilépés és új beszélgetés), és ha a Studio eszköze hiányzik, hogy a connector nincs bekötve (`studio-navigacio`).
 
 ## Amit nem tudsz
 
-- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja a 4. lépésé: Settings › Plugins › Your plugins › AI+ Studio › Update, végül a Claude Desktop teljes kilépése (Windowson File › Exit, macOS-en Claude › Quit; az ablak bezárása nem elég), újraindítása és egy új beszélgetés. A plugin oldalán a leírás a frissítés után még a régi verziót mutathatja, a futó verziót a `plugin_verzio` válasza adja. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
+- Frissíteni nem tudsz. Coworkben és Claude Desktopban a szerkesztő útja a 4. lépésé: az AI+ Studio plugin oldalán Update (ha szürke, a „…” menüben Check for updates, és várni kell nagyjából tíz másodpercet), végül a Claude Desktop teljes kilépése (Windowson File › Exit a bal felső ≡ gomb menüjében, macOS-en Claude › Quit; az ablak bezárása nem elég), újraindítása és egy új beszélgetés. A plugin oldalán a leírás a frissítés után még a régi verziót mutathatja, a futó verziót a `plugin_verzio` válasza adja. Claude Code-ban a `claude plugin update aiplus-studio` parancs.
 
 - A gép credential-tárához nem nyúlsz.

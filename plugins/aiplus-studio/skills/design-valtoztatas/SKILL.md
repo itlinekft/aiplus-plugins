@@ -10,7 +10,7 @@ description: „Legyen más a szín, a betű, az elrendezés.” Mi szerkeszthet
 > 3. **Megbízót nem nevezel meg.** Cégtípus és helyzet mehet ki („egy 40 fős gyártónál"), név nem. Ez tulajdonosi döntés, nem óvatosság; a kivételt ember hagyja jóvá, és az oldal jóváhagyott listája rögzíti (a `szabalyok` válasza). Kitalált (bemutató) cég nyilvános lapon CSAK látható „bemutató" jelöléssel szerepelhet, hogy kitalált, azt a szerkesztő mondja meg, nem te döntöd el.
 > 4. **Konkrétum a jelző helyett.** Ha egy mondatról levehető a szám és semmit nem veszít, a mondat dísz volt, húzd ki. Jelző nem pótol mérést.
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
-> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: Settings › Plugins › Your plugins › AI+ Studio › Update, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
+> **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
 <!-- vasszabalyok:vege -->
@@ -74,38 +74,35 @@ design-kör, és vezesd végig rajta.
    (`/studio/belepes/`), és ott egyszer be kell lépnie, a belépési linkkel vagy a levélben kapott kóddal. Ha ebben a
    beszélgetésben a panelen már belépett, ezt nem kell újra elmondanod. Utána nyisd meg a válasz `studioUrl`
    linkjével, a `studio-navigacio` skill szerint.
-6. **Várakozás:** a munka állapotát a `get_design_job` adja. A válasz `pollAfterSeconds` mezője megmondja, hány
-   másodperc múlva kérdezd le újra. Ha 0, a rád váró lépés már ott van, ne várj. Ha `null`, magától már nem változik
-   semmi: az előnézet kész, vagy a munka véget ért. Az indítástól kezdve mindig az utolsó válasz mezője szerint
-   vársz (`start_design_job`, `get_design_job`, lezáró `submit_design_pack`): a várakozás hosszát nem te választod.
-   Ha a mező hiányzik (régebbi Studio), az indítás után egy perccel
-   kérdezd le először, egy lépés lezárása után 30 másodperccel, és háromperces körre csak akkor válts, ha nincs rád
-   váró lépés, és az utolsó beküldésed óta két percnél több telt el. Minden `get_design_job` híváshoz a szerkesztő
-   engedélye kell, hacsak az olvasó eszközöknél nem választotta az Always allow gombot.
-   Ha egy hívás percekig nem válaszol, az nem belépési hiba: a Studio csatlakozója használat közben magától megújul.
-   Ilyenkor ne küldd a szerkesztőt újra belépni, hanem hívd újra a `get_design_job`-ot. Újra belépni csak akkor
-   kell, ha a csatlakozó maga kéri a Connect gombbal.
-   A két lekérdezés között a homokozóban várj egy `sleep` paranccsal, pontosan annyit, amennyit a mező mond. Egy
-   percnél hosszabb várakozást percekre bonts (`sleep 60`), és percenként írj egy rövid sort. Az utolsó válasz
-   `allapot`, `nextStep` és `eta` mezője alapján
-   írd meg, hol tart a munka és nagyjából mennyi van hátra. Hosszabb csendes várakozás után a szerkesztő nem tudja,
-   dolgozol-e. Ha az `allapot` `hiba`, a lenti „Ha a munka hibával áll meg” rész szerint jársz el.
-   Ha a válaszban `pack` mező van, a kinézet megírása rád vár, ne várj tovább. Hívd a `get_design_pack`-ot
-   paraméter nélkül: a válasza a bemeneti fájlokat is hozza a `files` mezőben. Ha a `batches` értéke 1-nél
-   nagyobb, a többi köteget a `batch` paraméterrel kérd le. Végezd el, amit az `instruction` kér, és az összes
-   kimeneti fájlt egyetlen `submit_design_pack` hívással küldd be: a `files` listában fájlonként a `file` és a
-   teljes `content`, ugyanabban a hívásban `done: true` értékkel. Így a szerkesztőnek csak kétszer kell
-   engedélyt adnia. Közben írd meg neki egy sorban, hogy most te írod a kinézetet, és ez néhány percig tart.
+6. **A munka követése, várakozás nélkül:** a munka állapotát a `get_design_job` adja, és mindig a válasz `nextStep`
+   mezőjét kövesd. Amíg a munkás dolgozik, a hívás a szerveren megvárja a következő lépést vagy az előnézetet, ezért két
+   hívás között ne várj, és ne futtass `sleep` parancsot. Ha a válaszban `next` mező van, az a rád váró lépés: benne az
+   utasítás (`next.instruction`), a kért kimenetek (`next.outputs`) és a bemeneti fájlok első kötege (`next.files`).
+   Ehhez a lépéshez ne hívd a `get_design_pack`-ot és a `get_design_job`-ot. A `get_design_pack` csak akkor kell, ha a
+   `next.batches` 1-nél nagyobb (a többi köteget a `batch` paraméter adja), vagy ha a válaszban `pack` van, de `next`
+   nincs (régebbi Studio). Végezd el, amit az utasítás kér, és az összes kimeneti fájlt egyetlen `submit_design_pack`
+   hívással küldd be: a `pack` értéke a `next.pack`, a `files` listában fájlonként a `file` és a teljes `content`,
+   ugyanabban a hívásban `done: true`. A `submit_design_pack` válasza a következő lépést hozza (`next`), vagy a munka
+   állapotát (`job`): azzal folytasd, amit kaptál. Ha a `pollAfterSeconds` 0, hívd a `get_design_job`-ot azonnal. Ha
+   pozitív szám (a kinézet telepítése, az ellenőrzések és az előnézet építése alatt, vagy régebbi Studiónál), annyi
+   másodperc múlva nézz vissza, és közben percenként írj egy rövid sort arról, hol tart a munka. Ha `null`, magától már
+   nem változik semmi: az előnézet kész, vagy a munka véget ért. Ha a mező hiányzik (régebbi Studio), az indítás után
+   egy perc, egy lépés beküldése után 30 másodperc múlva kérdezz vissza. Amikor a kinézetet írod, írd meg a
+   szerkesztőnek egy sorban, hogy most te dolgozol rajta. Az `allapot`, a `nextStep` és az `eta` alapján mondd el, hol
+   tart a munka és nagyjából mennyi van hátra. Ha az `allapot` `hiba`, a lenti „Ha a munka hibával áll meg” rész szerint
+   jársz el, és a válaszban ott a kód és a teendő is.
+   Minden `get_design_job` híváshoz a szerkesztő engedélye kell, hacsak az olvasó eszközöknél nem választotta az
+   Always allow gombot. Ha egy hívás percekig nem válaszol, az nem belépési hiba: a Studio csatlakozója használat közben
+   magától megújul. Ilyenkor ne küldd a szerkesztőt újra belépni, hanem hívd újra a `get_design_job`-ot. Újra belépni
+   csak akkor kell, ha a csatlakozó maga kéri a Connect gombbal.
    Ha a lépés kártyás szakaszt kér (a `kit/types.md` szerint kártyarács), a kártya minden címke–érték párja (dátum,
    helyszín, díj, feltétel) az elem `rows` listájába kerül, soronként egy pár (`key`, `label`, `value`). Több párt
    ne írj egybe a `value`, a `price` vagy a `text` mezőbe. A szakasz `perRow` mezőjébe azt a számot írd, egytől
    négyig, ahány kártyát a design széles képernyőn egymás mellé rajzol. A két mező leírása a lépés
    `kit/KitSection.ts` és `kit/types.md` fájljában van. Ha ott nem szerepelnek, a lépés régebbi készlettel készült:
    akkor azt kövesd, ami a fájlban áll.
-   Egy futás több lépést küld egymás után, és a munkás a következőt a válaszod után fél percen belül kiadja.
-   Ezért a lezárás után a `submit_design_pack` válaszának `pollAfterSeconds` mezője szerint kérdezd le újra a munkát
-   (ha nincs ilyen mező, 30 másodperc múlva), és ha új `pack` vár, azonnal vedd fel. Háromperces körre csak akkor
-   válts, ha nincs rád váró lépés, és a munkás a kinézet kódján, az ellenőrzéseken vagy az előnézeten dolgozik.
+   Egy új interaktív szekcióhoz `labels.json` is tartozik: minden általad kitalált `props`-kulcshoz egy magyar és egy
+   angol szerkesztői címke, legfeljebb 60 sima karakter.
 7. **Előnézet:** ha a munka `elonezeten`, a panelen töltsd be az `elonezet` linkjét, hogy a szerkesztő
    azonnal lássa; a chatben csak ott add oda linkként, ahol a felületen nincs beépített böngésző. A mostani oldal szövegei és SEO-adatai átkerülnek az új
    kinézet piszkozataiba. Amit nem sikerült átvinni, azt a `nemAtvitt` lista sorolja fel: mutasd meg neki,
