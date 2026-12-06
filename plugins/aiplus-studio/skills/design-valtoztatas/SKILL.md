@@ -52,9 +52,15 @@ design-kör, és vezesd végig rajta.
    készül” rész 4. lépése szerint megy, ugyanazzal a rögzített lépéssel. A 4 MB fölötti zipből előbb a lapok
    által nem használt képek mennek ki.
 4. **Elemzés:** az `analyze_design` megmondja, melyik szakasz megy meglévő blokkra, és melyikhez kell
-   új. Ezt mondd el a szerkesztőnek a saját szavaiddal, a szakaszok nevével.
+   új. Olvasd ki a válasz `kept` és `ujBlokkok` listáját. A `kept` szakaszai az oldal saját blokktípusán
+   maradnak, a mezőikkel együtt, és csak a kinézetük változik az 5. lépés design-munkájában: ezekhez fejlesztői
+   munka nem kell, és az `uj-layout` fejlesztési kérése sem. Az `ujBlokkok` szakaszaihoz új blokk kell, ezt is a
+   design-munka készíti el. Előbb nézd meg a `tenantTypes` `status` mezőjét: ha `unavailable`, az oldal saját
+   blokktípusait most nem sikerült beolvasni, ezért az oldal saját szakaszai is újnak látszhatnak. Ilyenkor
+   fejlesztői munkát ne javasolj, hanem néhány perc múlva futtasd újra az `analyze_design`-t. Az `unverified`
+   jelölésű `kept` szakasz is megtartott szakasz. Ezt mondd el a szerkesztőnek a saját szavaiddal, a szakaszok nevével.
 5. **Átalakítás:** ha az elemzés szerint a design építhető, és a szerkesztő kéri az új kinézetet, indítsd
-   el a `start_design_job` hívással. A kódos részt a Studio csapatának gépe végzi, a kinézet megírását te,
+   el a `start_design_job` hívással. A kódos részt a Studio design-szolgáltatása végzi, a kinézet megírását te,
    a 6. lépés szerint. A válasz `eta` mezője mondja meg a várható időt. Az élő oldal és a publikált tartalom közben nem változik. Egyszerre egy munka
    futhat. Ha a tool elutasítja, mondd el a szerkesztőnek a válasz kiútját, és ne indítsd újra ugyanazt.
    Az indítás előtt ajánld fel a mentést az egész oldalról (`lap-szerkesztes`, „Mentés az egész oldalról”): a munka a
@@ -83,8 +89,8 @@ design-kör, és vezesd végig rajta.
    „MINTA:” lapokat pedig a Studio elrejtette. Élő oldalon a menü javaslat marad, azt a szerkesztő menti.
    Ha a munka `hiba` állapotban áll meg, vagy a válasz megállapításokat sorol, ne a nyers listát add tovább.
    Mondd el egyenként, magyarul, mi a baj, és kinek a dolga: amit a következő kör magától javít, amit a
-   szerkesztő ír vissza a Studióban, és amit nekünk kell megnéznünk. Ez utóbbiból fejlesztési kérés lesz
-   (`uj-layout`). Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
+   szerkesztő ír vissza a Studióban, és amihez kód kell. Ez utóbbiból fejlesztési kérés lesz, az `uj-layout`
+   szerint, és ott áll, ki írja meg. Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
    szerkesztő nem élesít. Az összevetéshez nyisd meg a beépített böngészőben két fülön az élő oldalt és az előnézetet.
 8. **Élesítés:** ha a szerkesztőnek tetszik, ő élesíti a Studióban, az Indulás fülön, az „Élesítem az új
    kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével. MCP-n

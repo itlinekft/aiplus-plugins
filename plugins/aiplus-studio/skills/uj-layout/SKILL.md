@@ -96,6 +96,12 @@ meglévő lapon dolgozva, az felülír egy élő lapot, és úgy néz ki, mintha
 
 ## A döntés: ezt te meg tudod hozni, és ez az értéke
 
+⛔ **Design feltöltése nem ez a skill.** Ha a szerkesztő egy designt akar feltölteni, vagy egy design szerint akarja
+átalakítani az oldalt, azt a `design-valtoztatas` skill viszi: `create_design_upload`, `analyze_design`,
+`start_design_job`. Ott az `analyze_design` `kept` listájában szereplő szakasz az oldal saját blokktípusán marad, és
+csak a kinézete változik, ezért fejlesztői munka belőle nem lesz. Ide csak akkor jössz vissza, ha a design-munka
+egy szakaszt nem tud megépíteni (`design-valtoztatas`, 7. lépés).
+
 | a szerkesztő ezt kéri | az út |
 |---|---|
 | „olyan lap, **mint** X", ugyanaz a szerkezet, más szöveg | **`lapLetrehoz`** |
@@ -109,17 +115,28 @@ válasz a legrosszabb, mert kész munkának látszik. A `sablonLetrehoz` a nem e
 
 ## A fejlesztői munka átadása
 
-A kódot a Studio csapata írja meg az oldal saját kódjában. Te azt adod át, amiből egy fejlesztő kérdezés
-nélkül neki tud állni. Írd meg a kérést a chatben, „Fejlesztési kérés” címmel:
+Az új blokktípus az oldal saját kódjába kerül. Hogy ki írja meg, az attól függ, hol fut az oldal:
+
+- **Saját telepítés** (az oldal a szerkesztő saját Vercel-fiókján vagy saját szerverén fut, a kód az ő saját
+  repójában van): a kódot a szerkesztő a saját Claude Code-jával írja meg ugyanabban a repóban. A kérés, amit itt
+  megírsz, ennek a munkának a leírása: azt adja oda a Claude Code-nak.
+- **Az oldalt a Studio szolgáltatója üzemelteti:** a kódot a szolgáltató írja meg, külön megrendelhető, fizetős
+  munkaként. A kérés a megrendelés leírása.
+
+Ha nem tudod, melyik az oldal, kérdezd meg az `AskUserQuestion` eszközzel. Azt soha ne mondd, hogy nincs kinek
+szólni, vagy nincs út a kéréshez: a két út közül az egyik mindig megvan.
+
+Te azt adod át, amiből a munka kérdezés nélkül elindulhat. Írd meg a kérést a chatben, „Fejlesztési kérés” címmel:
 
 1. az oldal címe (domain) és a lap útja;
 2. a blokk a látható nevén, mellette az azonosítója (`lapSzerkezet` vagy `get_page_layout`);
 3. mi van most, és mi legyen helyette, a szerkesztő szavaival; kinézetnél egy hasonló lap vagy kép is;
 4. kell-e a többi nyelven is, és van-e határidő.
 
-Mutasd meg a szerkesztőnek, és kérdezd meg, így jó-e. Utána mondd el, mi következik: a szerkesztő elküldi
-vagy átadja a kérést a Studio csapatának, a változás előbb az előnézeten látszik, és élesre csak az ő jóváhagyása
-után kerül. Addig az élő oldal nem változik. Határidőt ne ígérj.
+Mutasd meg a szerkesztőnek, és kérdezd meg, így jó-e. Utána mondd el, mi következik: saját telepítésnél a
+szerkesztő a kérést a saját Claude Code-jának adja oda, üzemeltetett oldalnál a Studio szolgáltatójától rendeli
+meg. A változás előbb az előnézeten látszik, és élesre csak a szerkesztő jóváhagyása után kerül, addig az élő
+oldal nem változik. Határidőt és árat ne ígérj.
 
 ## Mire figyelj, amikor a tervet elmondod
 

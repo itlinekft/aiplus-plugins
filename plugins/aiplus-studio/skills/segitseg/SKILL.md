@@ -91,7 +91,7 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „mér az oldal?”, „kössük be a Google Analyticset” | a Google Analytics 4 mérés be- és kikapcsolása, a szerkesztő igene után (`meres`) |
 | „legyen hírlevél-feliratkozás”, „írj hírlevelet a cikkekből”, „töröld a listáról” | feliratkozás az oldalon, a hírlevél piszkozata a szolgáltatónál, egy cím törlése a szerkesztő igene után; kiküldeni a szerkesztő küldi ki (`hirlevel`) |
 | „hogy mentek a hirdetéseink?”, „hova tegyük a keretet?” | elemzés és javaslat a letöltött Meta-jelentésből, a keretet te állítod át (`hirdetes-elemzes`) |
-| „legyen más a szín, a betű, az elrendezés” | a Claude Design-kör: `get_design`, rajzolás, `create_design_upload`, `analyze_design` (`design-valtoztatas`) |
+| „legyen más a szín, a betű, az elrendezés”, „töltsd fel a designt”, „alakítsd át az oldalt a design szerint” | a Claude Design-kör: `get_design`, rajzolás, `create_design_upload`, `analyze_design`, `start_design_job` (`design-valtoztatas`), nem fejlesztési kérés (`uj-layout`) |
 | „nem kell az új kinézet, dobd el” | a terv a `get_design_job` válaszából, az elvetés a szerkesztő gombja a Kinézet részben (`design-valtoztatas`, 9. lépés) |
 | „hogyan csináljam?”, „mutasd meg lépésről lépésre”, „hova nyomjak?” | `studio_get_guide`: a funkció lépései az oldal saját kiadásából, egyszerre egy lépés (`studio-utmutato`) |
 | „melyik verzión vagy?" | a `plugin.json` `version` mezője (`alapszabalyok`) |
