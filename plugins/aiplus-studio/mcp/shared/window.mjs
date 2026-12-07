@@ -13,14 +13,19 @@ import { readSecretInput } from "./kit/secrets.mjs";
 /** The only characters an argv item may carry: an action word, a site id, a key, an https origin, a Page id. */
 export const SAFE_ARG = /^[A-Za-z0-9:/._-]{1,300}$/;
 
-/** The command that opens a terminal window running `node <script> <args…>`; `line` is the form the person types. */
-export function windowCommand({ platform = process.platform, node = process.execPath, script, args = [], title = "aiplus-studio" }) {
+/**
+ * The command that opens a terminal window running `node <script> <args…>`; `line` is the form the person types.
+ * `closes` (Windows): the window ends with the script instead of staying at a prompt, and the script gets `--window`,
+ * so it holds its last lines on screen itself. macOS Terminal and Linux keep their window as before.
+ */
+export function windowCommand({ platform = process.platform, node = process.execPath, script, args = [], title = "aiplus-studio", closes = false }) {
   for (const a of args) if (typeof a !== "string" || !SAFE_ARG.test(a)) throw new Error("argv item of an unknown form");
   const line = [`"${node}"`, `"${script}"`, ...args].join(" ");
   if (platform === "win32") {
     // the outer cmd.exe sees the paths outside quotes, so a metacharacter in a path would start a second command
     if (/[&|<>^%!"]/.test(`${node}${script}`)) return { file: null, args: [], verbatim: true, line };
-    return { file: "cmd.exe", args: ["/d", "/s", "/c", `"start "${title}" cmd.exe /d /s /k "${line}""`], verbatim: true, line };
+    const inner = closes ? `/c "${line} --window"` : `/k "${line}"`;
+    return { file: "cmd.exe", args: ["/d", "/s", "/c", `"start "${title}" cmd.exe /d /s ${inner}"`], verbatim: true, line };
   }
   if (/['"$`\\]/.test(`${node}${script}`)) return { file: null, args: [], verbatim: false, line };
   if (platform === "darwin") {
@@ -63,7 +68,11 @@ export function openWindow(cmd, { spawnFn = spawn, log = console.error, tag = "[
 export async function askVisible(question, { input = process.stdin, output = process.stdout } = {}) {
   if (!input.isTTY) return "";
   const rl = createInterface({ input, output, terminal: true });
-  const v = await new Promise((r) => rl.question(question, r));
+  // a window closed or Ctrl+C at the prompt is an empty answer, never a promise that stays open
+  const v = await new Promise((r) => {
+    rl.once("close", () => r(""));
+    rl.question(question, (a) => r(a));
+  });
   rl.close();
   return String(v).trim();
 }

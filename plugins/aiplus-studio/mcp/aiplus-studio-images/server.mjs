@@ -336,7 +336,7 @@ export async function generate(args, ctx) {
     return fail("write_error", MSG.writeFailed);
   }
   console.error(`${TAG} INFO image written (${bytes.length} bytes, ${type.mime})`);
-  return { ok: true, imageId, file, sizeBytes: bytes.length, mimeType: type.mime, model, ms: Date.now() - started, prompt: fullPrompt, base64: data };
+  return { ok: true, imageId, file, sizeBytes: bytes.length, mimeType: type.mime, model, ms: Date.now() - started, prompt: fullPrompt };
 }
 
 /** The upload ticket's endpoint, as the Studio issues it (`upload-ticket.ts`): `<origin>/api/studio/assets/`. */
@@ -462,7 +462,7 @@ export async function setup(args, ctx) {
     if (args.siteId !== undefined || args.siteHost !== undefined || args.origin !== undefined) return fail("bad_request", MSG.args);
     argv = [action];
   } else return fail("bad_request", MSG.args);
-  const cmd = windowCommand({ platform: ctx.platform, node: ctx.nodePath, script: ctx.setupScript, args: argv, title: NAME });
+  const cmd = windowCommand({ platform: ctx.platform, node: ctx.nodePath, script: ctx.setupScript, args: argv, title: NAME, closes: true });
   const opened = await openWindow(cmd, { ...(ctx.spawnFn ? { spawnFn: ctx.spawnFn } : {}), tag: TAG });
   console.error(`${TAG} INFO confirmation window (${action}) ${opened ? "opened" : "not opened"}`);
   return {
@@ -491,7 +491,7 @@ export const TOOLS = [
     name: "studio_generate_image",
     title: "Generate an image",
     description:
-      "Kép generálása a szerkesztő saját kulcsával, a szerkesztő gépén. A kép a kimeneti mappába kerül, a válasz imageId mezője kell a feltöltéshez. A prompt végére mindig odakerül a szöveg- és logótilalom. A stílust az oldal márkaleírásából add át (szabalyok), ha van.",
+      "Kép generálása a szerkesztő saját kulcsával, a szerkesztő gépén. A kép a kimeneti mappába kerül, a válasz imageId mezője kell a feltöltéshez, a file mezője pedig a kép helye a gépen. A prompt végére mindig odakerül a szöveg- és logótilalom. A stílust az oldal márkaleírásából add át (szabalyok), ha van.",
     inputSchema: {
       type: "object",
       properties: {
@@ -501,7 +501,6 @@ export const TOOLS = [
         articleLead: { type: "string", description: "A cikk összefoglalója, legfeljebb 400 karakter kerül be." },
         style: { type: "string", description: "Az oldal képstílusa a szabalyok válaszából (a márka képstílusa, vagy az irány kepStilus mezője), legfeljebb 600 karakter." },
         useStyle: { type: "boolean", description: "Alapból true. false csak akkor, ha a szerkesztő kifejezetten mást kér." },
-        returnImage: { type: "boolean", description: "true: a válasz a képet is tartalmazza, hogy megnézhesd. Alapból false, mert a kép tokenbe kerül." },
       },
       required: ["prompt"],
       additionalProperties: false,
@@ -552,7 +551,10 @@ export const TOOLS = [
 
 const IMPL = { studio_get_image_status: status, studio_generate_image: generate, studio_upload_image: upload, studio_setup_image_access: setup };
 
-/** One tool call: the answer as the MCP result. The generated image is returned as image content only when asked. */
+/**
+ * One tool call: the answer as the MCP result. Text only: the family kit's runner refuses any other content type with
+ * the internal sentence, so an image sent back would turn a written picture into an error.
+ */
 export async function callTool(name, args = {}, ctx) {
   const impl = IMPL[name];
   if (!impl) return { content: [{ type: "text", text: JSON.stringify(fail("unknown_tool", MSG.args)) }], isError: true };
@@ -563,9 +565,7 @@ export async function callTool(name, args = {}, ctx) {
     console.error(`${TAG} WARNING ${name} failed (${err?.code ?? err?.name ?? "error"})`);
     r = fail("internal", MSG.internal);
   }
-  const { base64, ...rest } = r;
-  const content = [{ type: "text", text: JSON.stringify(rest, null, 2) }];
-  if (r.ok && base64 && args.returnImage === true) content.push({ type: "image", data: base64, mimeType: r.mimeType });
+  const content = [{ type: "text", text: JSON.stringify(r, null, 2) }];
   return r.ok ? { content } : { content, isError: true };
 }
 

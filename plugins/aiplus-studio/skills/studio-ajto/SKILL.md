@@ -460,7 +460,7 @@ rejtett, van-e draft); a `fej`, a `blokkok` üres.
 
 | amit kérnek | miért nem | mit mondj |
 |---|---|---|
-| draft ELVETÉSE | a szerkesztő MENTETT munkáját viszi, visszaút nincs | a Studio „Elvetés…" gombja, ember |
+| draft ELVETÉSE | a szerkesztő MENTETT munkáját viszi, visszaút nincs | a Studio „Elvetés…" gombja, ember (a Claude oldalpaneljében a „Továbbiak ▾” alatt) |
 | cikk SZÖVEGÉNEK írása | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `cikk_blokk_ir` MCP-tool írja, a DRAFTBA, `cikk-iras` skill |
 | új **sablon-kulcs** vagy új blokktípus | a sablon és a blokk kód | `uj-layout` skill, fejlesztői munka; a meglévő sablonon belüli más összeállítás a `sablonLetrehoz` |
 | lap törlése EGY lépésben | a `lapArchival` csak TERVET ad | mutasd a tervet; a szerkesztő a Studióban az „Archiválás…" gombbal archivál |

@@ -35,6 +35,12 @@ mit mond a cégről egy AI-asszisztens. A munka végig a meglévő szövegből d
   kapcsolat-blokkban, a lapok szövegében és a cégadatokban. A cégadatokat a `get_company_details` adja meg.
   Mindegyik legyen látható szövegként is az oldalon. Ha valahol eltér, mutasd meg a szerkesztőnek, és kérdezd
   meg, melyik a jó.
+- Bemutató oldalon (látható „bemutató” jelölés) vagy még nem élesített oldalon a `noindex`, akár a válasz
+  `x-robots-tag` fejlécében, akár a lap forrásában látod, ilyenkor rendben van, és nem hiba. Egy mondatban
+  mondd meg, hogy ezt az oldalt a kereső most szándékosan nem veszi fel, aztán nézd tovább a címet, a leírást és az
+  AI-eszközöknek szóló részt. Ilyenkor a jelentést ne ezzel kezdd, éles oldalon viszont a `noindex`
+  gyakran hiba, és azt előre veszed. Egy-egy lapon lehet szándékos is, mert a szerkesztő a SEO fülön beállíthatja, ezért
+  mielőtt hibának mondod, kérdezd meg. Akkor is kérdezz, ha nem tudod, éles-e az oldal.
 - Ha a `robots.txt` tiltást tartalmaz, válaszd szét, mire vonatkozik. A keresőrobotok (Googlebot, Bingbot,
   OAI-SearchBot, Claude-SearchBot, PerplexityBot) a találatokért olvasnak. A tanító robotok (GPTBot,
   ClaudeBot, Google-Extended, CCBot) modelltanításhoz gyűjtenek. Az egyik tiltásából a másikra nem

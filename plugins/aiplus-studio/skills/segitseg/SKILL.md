@@ -82,6 +82,7 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?” | `audit_ai_readiness`, címek és leírások piszkozatba, `set_company_details` (`kereshetoseg`) |
 | „frissítsd az oldalt pár naponta”, „figyeld az új kiírásokat” | Cowork ütemezett feladat a hivatalos forrásokra, jelentés, utána piszkozat (`rendszeres-frissites`) |
 | „írj belőle posztot”, „mit tegyünk ki a Facebookra?” | poszt-piszkozat csatornánként a cikkből vagy a lapból, kitenni a szerkesztő teszi ki (`kozossegi-poszt`) |
+| „dobd el a posztot”, „ez a poszt nem kell” | előbb megnevezed a posztot és kérsz egy igent, mert az elvetett posztot nem lehet visszaállítani (`kozossegi-poszt`, Elvetés) |
 | „mit posztoljunk a héten?”, „legyen tartalom-naptárunk” | négyhetes poszt-terv, heti piszkozatok ütemezett Cowork-feladatból (`tartalom-naptar`) |
 | „állítsuk be a közösségi posztokat”, „más hangon írj” | a cég közösségi beállításai egy fájlban (`kozossegi-beallitasok`) |
 | „állítsuk be a Facebook-kiküldést”, „küldd ki a posztot” | a jóváhagyott Facebook- és Instagram-poszt kiküldése a cég saját tokenjével, a szerkesztő igene után (`meta-kapu-beallitas`) |

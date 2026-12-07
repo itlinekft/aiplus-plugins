@@ -323,6 +323,7 @@ egy kódkérés hozhat ilyet. Térkép-kódot szöveg-mezőbe ne írj.
 
 - **Új lapot létrehozni**: `uj-layout`, és ott áll, hogy ez ma milyen úton megy.
 - **Menüt írni**: a `studio-ajto` `menuSzerkeszt`-je (MCP-n `edit_menu`) TERVET ad; a terv `kovetkezoLepes`-ében kapott linket a böngésző-paneleden nyitod meg (agent módban), a szerkesztő ott menti.
-- **A draftot elvetni**: a Studio „Elvetés…" gombja, ember nyomja; az ajtón nincs rá metódus.
+- **A draftot elvetni**: a Studio „Elvetés…" gombja, ember nyomja; az ajtón nincs rá metódus. A Claude
+  oldalpaneljében ez a gomb a sáv „Továbbiak ▾” menüje alatt van, a teljes Studióban magán a sávon. Így nevezd meg.
   A **publikálás** nem itt van: `studio-ajto` (kétfázisú `kozzetetel()`, a szerkesztő igenjével).
 - **Cikket szerkeszteni**: `cikk-iras`.

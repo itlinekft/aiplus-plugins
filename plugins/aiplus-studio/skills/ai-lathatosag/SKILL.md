@@ -31,6 +31,10 @@ mérés hiányt talál, azt a `kereshetoseg`, a `cegprofil` vagy a `cikk-iras` s
 - Ha nincs webkeresőd, mondd ki. A szerkesztő ilyenkor a saját ChatGPT-jében, Geminijében vagy Perplexityjében
   teszi fel ugyanazokat a kérdéseket, bemásolja a válaszokat, és te azokból dolgozol.
 - A cég nevét, szolgáltatásait és területét a `get_site_structure` és az `audit_ai_readiness` eszköz adja.
+- Bemutató oldalon (látható „bemutató” jelölés) vagy még nem élesített oldalon a `noindex` ilyenkor
+  rendben van. Egy mondatban megmondod, hogy a kereső most szándékosan nem veszi fel az oldalt, és a mérést meg a
+  javaslatokat ugyanúgy elvégzed. Éles oldalon a `noindex` gyakran hiba, ezért előre veszed, de egy-egy
+  lapon lehet szándékos, ezért mielőtt hibának mondod, kérdezd meg. Akkor is kérdezz, ha nem tudod, éles-e az oldal.
 
 ## 1. A kérdések
 
