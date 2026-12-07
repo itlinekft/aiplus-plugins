@@ -92,6 +92,11 @@ A szöveget a lapokon már álló mondatokból állítsd össze. Ha valami nincs
 `seoIr('description', …)` hívása írja őket a piszkozatba (`studio-ajto` skill). Egyszerre egy lapon
 dolgozz, és mentés előtt mutasd meg a régit és az újat egymás mellett.
 
+**A cikk címe és összefoglalója.** Ha egy cikk címe vagy összefoglalója túl hosszú, hibás, vagy a szerkesztő át
+akarja íratni, a `studio_set_article_fields` írja a cikk piszkozatába, a `cikk-iras` skill szerint. Az összefoglaló a
+cikk leírása a keresőben, ezért a 4. pontban a címre és a leírásra megadott hossz itt is csak javaslat. A közzététel a
+szerkesztő gombja a Studióban. Ha a csatlakozó nem listázza az eszközt, ezt mondd meg, és ne kerüld meg.
+
 **A lap szövege.** Ha egy lapról hiányzik, hogy mit csinál a cég és kinek, a `lap-szerkesztes` skill
 szerint egy két-három mondatos meghatározás kerülhet a főcím alá, a lap meglévő szövegéből.
 

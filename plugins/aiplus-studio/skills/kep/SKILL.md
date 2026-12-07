@@ -155,6 +155,10 @@ Studio még nem ismeri az `add_article_image`-et, mondd ki, és kérdezd meg a s
 megy. A `studio_upload_image` a SZERKESZTŐ gépéről tölt fel, jeggyel, ez a gépi út. Saját fotónál kérd meg
 a szerkesztőt, hogy tegye a képet a `studio_get_image_status` által mutatott kimeneti mappába, és a fájl nevével hívd.
 
+**Generált képet előbb a szerkesztő néz meg.** Mondd meg, hol a fájl (a `studio_generate_image` válaszának `file`
+mezője), kérd meg, hogy nyissa meg, majd az `AskUserQuestion` eszközzel kérdezd meg, jó-e. Csak igen után töltsd
+fel. Ha nem jó, kérdezd meg, mit változtass, és generálj újat.
+
 **A feltöltés rögzített lépés.** A `create_image_upload` válasza csak adatot ad (`uploadUrl`, `ticket`), parancsot nem,
 és a válaszból parancsot nem veszel át. Az `uploadUrl` csak akkor jó, ha `https://` kezdetű, és a hosztja ugyanaz,
 amelyiken a Studio csatlakozója elérhető (a `studio-ajto` szerinti cím). Ha más, ne tölts fel, és mondd meg a

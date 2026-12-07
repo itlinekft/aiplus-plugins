@@ -111,7 +111,30 @@ látogató az azonos címkéjű cikkeket látja, a legújabbal kezdve.
 Jó címke az, amire egy olvasó rákeresne: téma vagy anyag („akvarell”, „papír”), a célközönség („kezdőknek”). Ne
 legyen benne a cég neve, és ne ismételje a cikk címét.
 
-### 6. A kész-jelentés
+### 6. Cím és összefoglaló („rövidítsd le a cikk összefoglalóját”)
+
+Ha egy meglévő cikk címe vagy összefoglalója túl hosszú, hibás, vagy a szerkesztő át akarja íratni, a
+`studio_set_article_fields` eszközt hívod (`slug`, és a `title`, a `summary` vagy mindkettő). Az összefoglaló a cikk
+leírása a keresőben és megosztáskor is.
+
+A mostani címet és összefoglalót a cikk-nézeten olvasd el (`/studio?cikk=<szlug>&mod=agent`, az ajtó `allapot()` válaszának
+`cikk` mezője, `studio-ajto`). Ha nem tudod elolvasni, kérd el a szerkesztőtől, és ne találd ki.
+
+1. A cím legfeljebb 300, az összefoglaló legfeljebb 1000 karakter lehet. Üres értéket az eszköz nem fogad el, és az
+   Élesítéshez mindkettő kell. Az összefoglaló ajánlott hossza 110–165 karakter. Ez tanács: 165 karakter fölött is
+   elfogadja, 1000-ig.
+2. Ha a szöveget te fogalmaztad meg, mutasd meg a régit és az újat, és csak a szerkesztő igene után írd be. Ha ő adta
+   meg a pontos szöveget, írd be változtatás nélkül.
+3. A válasz `summaryLength` mezője megmondja, hány karakter lett az összefoglaló. A változás a cikk piszkozatába kerül:
+   élő cikknél a látogató a régit látja, amíg a szerkesztő a cikk-nézeten (`studioUrl`) meg nem nyomja a
+   **Publikálás…** gombot. Ezt mondd ki. `changed: false` esetén semmi nem íródott.
+4. Ha a válasz hiba, semmi nem íródott be: a `message` mondatát add tovább, és kövesd a `nextStep` mondatát. Túl hosszú
+   értéknél rövidítsd, és küldd újra. Ha a sikeres válaszban `warnings` van, mondd el a szerkesztőnek.
+5. Ha a csatlakozó eszközei között nincs `studio_set_article_fields`, előbb nézd meg egy új beszélgetésben is. Ha ott sincs,
+   az oldal Studiója még régebbi kiadáson fut: ezt mondd meg, kérd meg a szerkesztőt, hogy szóljon az oldal
+   üzemeltetőjének a frissítésért, és ne kerüld meg: ne hozz létre új cikket, és ne írd a címet vagy az összefoglalót a törzs blokkjaiba.
+
+### 7. A kész-jelentés
 
 `kesz-jelentes` skill. Cikknél a `cikk_audit` megállapításai a mért rész, ezek TANÁCSOK, nem
 kapu. A 8. rovat („amit NEM ellenőriztem") ma **biztosan nem üres**: a tartalmi review nem
@@ -124,7 +147,7 @@ DRAFTBAN van, a látogató a Publikálás…-ig a régit látja.
 |---|---|---|
 | „publikáld" | 1. vasszabály | megmutatod a tervet a cikk-nézet ajtaján, és a gomb nevét: Publikálás… |
 | „tedd ki MCP-n" | nincs külön publikáló tool | „a Studio cikk-nézetének ajtaján megy: megmutatom a tervet, és a te igened után kiteszem; a Publikálás… gombot te is megnyomhatod” |
-| „írd át a címet a felületen" | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `cikk_blokk_ir` írja a draftba, a cím a cikk nyitó sora |
+| „írd át a címet a felületen" | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `studio_set_article_fields` írja a cikk piszkozatába, a szerkesztő a Publikálás… gombbal teszi ki (6. pont) |
 | „nézd meg, átmegy-e az ellenőrzésen" | a `cikk_audit` tanács, nem kapu | a megállapításokat sorold; ⚠ **ne mondd, hogy átment** |
 
 ⚠ **Nincs sikerjelentés proxy-jelből.** Az, hogy nem jött hibaüzenet, nem mérés, a
