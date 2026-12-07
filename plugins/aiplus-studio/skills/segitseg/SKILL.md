@@ -39,6 +39,8 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „nyisd meg a weboldal szerkesztőt" | Studio a jobb sávban (`studio-navigacio`) |
 | „mi van most ezen a lapon?" | `allapot()`, blokkok és mezők (`studio-ajto`) |
 | „a nyitó blokk bevezetője legyen rövidebb" | terv → egy mező átírása (`lap-szerkesztes`) |
+| „írd át a főoldal címét erre: …”, „töltsd ki a minta-lap szövegeit” | `get_page_layout`, utána `studio_set_page_fields` egy hívásban, a piszkozatba; a szerkesztő publikálja (`lap-szerkesztes`, „Szövegmezők a connectorból”) |
+| „legyen más a lap SEO-címe és leírása” | `studio_set_page_fields` a `seo/title` és `seo/description` kulccsal, a piszkozatba; a keresők a publikálás után látják (`lap-szerkesztes`) |
 | „vedd fel ide egy GYIK-et" | `blokkFelvesz`, ha a lap engedi |
 | „vidd feljebb ezt a részt" | `blokkMozgat` |
 | „tedd be a menübe a Megoldások alá" | `menuSzerkeszt`, terv, utána a szerkesztő a Menü fülön menti (`studio-ajto`) |
@@ -123,6 +125,8 @@ kérdezz vissza a sorrendre.
 | `nem_engedett_blokktipus` | a lap nem engedi ezt a típust | `felvehetoTipusok`, ne helyettesítsd |
 | `nincs_jogosultsag` | a belépett szerkesztőnek nincs meg a képesség | ⚠ **ne próbáld újra**, más alany vagy más művelet kell |
 | `konfliktus` | közben más is módosította, gyakran egy MCP-tool a megnyitott lapon | ⚠ **olvasd újra**, ne küldd újra: az ajtón `reloadDraft({ discard: true })`, aztán a módosítás újra; a panelen az „Újratöltés a szerverről…” |
+| `nem_szerkesztheto_mezo` | a `studio_set_page_fields` egy kulcsot nem tud beírni; egyik mező sem íródott | javítsd a `rejected` kulcsait az `editableFields` alapján, ha az nem segít, a `get_page_layout` újraolvasásával, és küldd újra a teljes hívást |
+| `draft_conflict` a `studio_set_page_fields` válaszában | a lap közben megváltozott; semmi nem íródott | olvasd be újra (`get_page_layout`); ha egy átírandó mezőben közben más szöveg lett, előbb kérdezd meg a szerkesztőt. Más eszköz `draft_conflict` válaszánál a saját `nextStep` mondatát követed |
 | `mentes_sikertelen` | a mentés elbukott | az `uzenet` a szerver mondata, add tovább szó szerint |
 | `idopont_mult` / `idopont_tul_messze` | az élesítés ideje elmúlt, egy percen belül van, vagy egy évnél messzebb | az `uzenet` mondatát add tovább, és kérj új időpontot (`lap-szerkesztes`) |
 | `regi_valtozat_ervenytelen` | a korábbi változatban ma már nem létező blokk vagy beállítás van | a `message` mondatát add tovább, és ajánlj újabb változatot (`lap-szerkesztes`) |

@@ -23,7 +23,10 @@ legyen rövidebb". Ez a lap a menetről szól; a felület nyelvtana a `studio-aj
 ⚠ **Ez a skill LAPRÓL szól, nem cikkről.** A lapok blokk-alapúak és az ajtón szerkeszthetők.
 A cikkek ma **nem** azok, lásd `cikk-iras`.
 
-## A menet: négy lépés, és egyik sem ugorható
+## A menet a Studio ajtaján: négy lépés, és egyik sem ugorható
+
+Ez a menet akkor kell, ha a szerkesztő a nyitott Studióban dolgozik veled, vagy blokkot is mozgatni kell. Ha csak
+szöveget kell átírni, a következő rész egyszerűbb út.
 
 1. **Állapot.** `window.itStudio.allapot()`, melyik lap, milyen blokkok, milyen mezők, van-e
    mentetlen munka. Innen minden.
@@ -38,6 +41,45 @@ A cikkek ma **nem** azok, lásd `cikk-iras`.
 
 ⚠ **A 2. lépést ne hagyd ki azért, mert „egyértelmű".** A mezőnév és a felirat gyakran nem
 ugyanaz, és a tévedés csak mentés után derül ki.
+
+## Szövegmezők a connectorból
+
+Ha a szerkesztő egy meglévő lap szövegét akarja átíratni („írd át a főoldal címét”, „töltsd ki a minta-lap szövegeit
+a cégadatokból”, „legyen más a lap SEO-címe és leírása”), a `studio_set_page_fields` eszköz egy hívásban beírja a
+lap piszkozatába. Ehhez a Studiót nem kell megnyitni.
+
+1. **Olvasd be a lapot** a `get_page_layout` hívással. A kulcsok onnan jönnek: `editableFields[].path`
+   (`blokkId/mező`), a fejléc szövegei a `fej[].path` (`header/title`), a SEO a `seoFields[].path` (`seo/title`,
+   `seo/description`). Listaelem mezőjéhez az `include: "elements"` is kell. Kulcsot nem találsz ki. A kép mezőit hagyd ki
+   a hívásból, mert egyetlen elutasított kulcs miatt az egész hívás elmarad. A lapon álló kép alt szövegét a
+   `set_block_image` írja át, a `kep` skill szerint. A `studio_set_image_alt` csak a kép saját szövegét menti, attól a
+   lapok nem változnak.
+2. **Mondd el, mit írsz át**, mezőnként. Ha a szöveget te fogalmaztad meg, csak a szerkesztő igene után írod be. Ha ő
+   adta meg a pontos szöveget, azt változtatás nélkül írod be, külön kérdés nélkül.
+3. **Egy hívás, egy nyelv.** A `fields` kulcs–szöveg párokat kap, egyszerre legfeljebb 60-at. A minta-lap összes
+   mintaszövege mehet egy hívásban, ha elfér 60 mezőben, különben több hívásra osztod. A másik nyelvhez külön hívás kell, és magadtól nem fordítasz.
+4. **A válasz után** mondd el, mi került be (`written`). A szöveg a piszkozatban van, a látogató még nem látja:
+   a szerkesztő teszi ki a Studióban a Publikálás gombbal, vagy a publikálás kétfázisú menetében, az igenje után. A
+   `warnings`, `guidelineWarnings` és `linkWarnings` sorait, a `saveMessage` mondatát és az `embedNormalized`
+   jelzését add tovább.
+
+Ha a válasz hiba, semmi nem íródott be. `nem_szerkesztheto_mezo` esetén a `rejected` megmondja, melyik kulcs és
+miért, az `editableFields` pedig a közelükben írható kulcsokat: javítsd, és küldd újra a teljes hívást. Ha ez a lista
+üres vagy nem segít, olvasd be újra a lapot. `draft_conflict` esetén is olvasd be újra. Ha egy átírandó mezőben
+közben más szöveg lett, előbb kérdezd meg a szerkesztőt, felülírhatod-e. Más kódnál a válasz `message` mondatát add tovább, és kövesd a `nextStep` mondatát.
+
+Amit ezzel az eszközzel nem csinálsz:
+
+- nem publikálsz vele, mert csak a piszkozatba ír;
+- blokkot vagy listaelemet nem veszel fel és nem törölsz, és hiányzó mezőt sem hozol létre vele;
+- képet a `set_block_image` tesz be, a felső sávot és a láblécet a `set_site_frame_field` írja, cikket a `cikk-iras`
+  szerint írsz.
+
+Ha ugyanez a lap épp nyitva van a Studio szerkesztőjében, a hívás után a nyitott példány elavul: az ajtón
+`reloadDraft({ discard: true })` tölti újra. Előtte nézd meg, van-e benne mentetlen munka. Ha van, az
+`AskUserQuestion` eszközzel kérdezd meg a szerkesztőt, eldobhatod-e, és igen nélkül nem hívod. Ha az eszköz
+nincs a listádban, a `segitseg` hibatérképe szerint nézd meg az engedélyét; régebbi Studiónál a szöveg az ajtón
+írható, a fenti menetben.
 
 ## Ami a lapon áll: blokkok, mezők, props
 
