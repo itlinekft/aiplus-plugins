@@ -102,7 +102,7 @@ meglévő lapon dolgozva, az felülír egy élő lapot, és úgy néz ki, mintha
 átalakítani az oldalt, azt a `design-valtoztatas` skill viszi: `create_design_upload`, `analyze_design`,
 `start_design_job`. Ott az `analyze_design` `kept` listájában szereplő szakasz az oldal saját blokktípusán marad, és
 csak a kinézete változik, ezért fejlesztői munka belőle nem lesz. Ha a design-munka hibával áll meg, az sem
-fejlesztői munka: a `get_design_job` leleteiből te javítasz, és újraindítod a munkát (`design-valtoztatas`,
+fejlesztői munka: a `get_design_job` leleteiből te javítasz, és a szerkesztő igenje után újraindítod a munkát (`design-valtoztatas`,
 „Ha a munka hibával áll meg”).
 
 | a szerkesztő ezt kéri | az út |
