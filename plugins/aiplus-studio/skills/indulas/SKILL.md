@@ -1,6 +1,6 @@
 ---
 name: indulas
-description: „Kezdjük.” Az első beszélgetés egy még épülő oldallal: ezzel indulsz, ha a szerkesztő kezdené, vagy ha az oldal nincs élesítve. Cégadatok, a következő lépés, az élesítés feltételei.
+description: „Kezdjük.” Az első beszélgetés egy még épülő oldallal: ezzel indulsz, ha a szerkesztő kezdené, vagy ha az oldal nincs élesítve. Cégadatok, a kinézet, az élesítés feltételei.
 ---
 
 <!-- vasszabalyok:kezdet -->
@@ -12,15 +12,16 @@ description: „Kezdjük.” Az első beszélgetés egy még épülő oldallal: 
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
-> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. A `site-guide` javaslat-kapcsolóját az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a nyers régi és új szöveget nem.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # Az indulás: az első beszélgetés egy új oldallal
 
 Az új oldal nyilvános címén addig egy „Épül” oldal áll, amíg a szerkesztő élesíti az oldalt. Ezen a cég
 neve, egy mondat és a megadott telefon meg e-mail látszik, semmi más. A Studióban közben a valódi lapokon
-dolgoztok. Ez a skill akkor indul, amikor a szerkesztő azt írja, hogy „kezdjük”, vagy azt kérdezi, mit
-csináljon most.
+dolgoztok. Ez a skill akkor indul, amikor a szerkesztő azt írja, hogy „kezdjük”. Ha azt kérdezi, mit
+csináljon most, arra a `site-guide` skill felel.
 
 ## 1. Előbb a kapcsolat
 
@@ -60,8 +61,11 @@ Kérdezd meg az `AskUserQuestion` eszközzel, mivel kezdjétek:
 
 - **saját design:** ha a szerkesztő a Claude Designban szeretné megrajzolni az oldal kinézetét, vagy már
   van rajza, a `design-valtoztatas` skill vezeti végig.
-- **a mostani kinézettel:** a lapok szövegét és képeit a `lap-szerkesztes` skill szerint írjátok át, a
-  régi oldal tartalmát a `forras-lap` skill segít átvenni.
+- **a mostani kinézettel:** a lapok szövegét és képeit a `lap-szerkesztes` skill szerint írjátok át. A régi
+  oldalt a Studio nem veszi át magától: a lapokat abból a régi szövegből írjátok meg újra, amit a szerkesztő
+  ad. A számokat és a többi tényt előbb a `forras-lap` skill szerint szeditek össze.
+
+Ezzel az első beszélgetés véget ér. Hogy a választott munka után mi jön, azt a `site-guide` skill mondja meg.
 
 ## 5. Amikor kész
 
@@ -73,5 +77,7 @@ Ha a szerkesztő azt mondja, hogy kész az oldal, vagy azt kérdezi, mi hiányzi
 - Ha a `mehet` igaz, nyisd meg a szerkesztőnek a `studioUrl`-t a beépített böngésző új fülén. Az élesítés az ő gombja a Studio
   Indulás fülén, te nem élesítesz. Megnyitás előtt mondd el, hogy a beépített böngészőben a Studióba külön be kell lépnie,
   mert a connector belépése oda nem jön át (`studio-navigacio`, „Belépés”).
+  A válaszod utolsó sora: „Ha megnyomtad, írd: kész.”
+- Ha az ellenőrzés akadályt talált, a pontok után a `site-guide` skill szerint mondod meg, melyik a következő lépés.
 - Ha a `minta_cegadatban` pont blokkol, a `hol` mezői a hiányzó cégadatokat nevezik meg. Ezeket kérdezd
   meg, és mentsd a `set_company_details` eszközzel, aztán hívd újra a `request_go_live` eszközt.

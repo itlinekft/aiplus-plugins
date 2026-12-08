@@ -1,8 +1,8 @@
 {
   "name": "aiplus-studio",
   "displayName": "AI+ Studio",
-  "version": "1.0.26",
-  "description": "v1.0.26 · 2026-12-08 01:54 · Hungarian website editing for Claude: oldalak, cikkek, hangnem, képek és közösségi posztok egy AI+ Studio oldalon. Az AI+ Studio plugin a Claude-ban dolgozó szerkesztőnek szól: skillek az oldal szövegeihez, cikkekhez, képekhez, közösségi posztokhoz és a kész-jelentéshez. Egy plugin minden oldalhoz: a bejelentkezett Studio-csatlakozók döntik el, melyik oldalon dolgozik. A Claude csak a szerkesztő kifejezett igene után tesz közzé valamit, vagy küld ki posztot. English: AI+ Studio is the shared plugin for editing a website that runs on the AI+ Studio, in your own Claude: skills for page text, articles, tone, images and social posts. One plugin serves every site: the Studio connectors you are signed in to decide which site you work on. Claude publishes, or sends a post, only after your explicit yes.",
+  "version": "1.0.27",
+  "description": "v1.0.27 · 2026-12-08 13:47 · Hungarian website editing for Claude: oldalak, cikkek, hangnem, képek és közösségi posztok egy AI+ Studio oldalon. Az AI+ Studio plugin a Claude-ban dolgozó szerkesztőnek szól: skillek az oldal szövegeihez, cikkekhez, képekhez, közösségi posztokhoz és a kész-jelentéshez. Egy plugin minden oldalhoz: a bejelentkezett Studio-csatlakozók döntik el, melyik oldalon dolgozik. A Claude csak a szerkesztő kifejezett igene után tesz közzé valamit, vagy küld ki posztot. English: AI+ Studio is the shared plugin for editing a website that runs on the AI+ Studio, in your own Claude: skills for page text, articles, tone, images and social posts. One plugin serves every site: the Studio connectors you are signed in to decide which site you work on. Claude publishes, or sends a post, only after your explicit yes.",
   "author": {
     "name": "ITLine Kft."
   },

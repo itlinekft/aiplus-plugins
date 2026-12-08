@@ -12,7 +12,8 @@ description: „Legyen más a szín, a betű, az elrendezés.” Mi szerkeszthet
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
-> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. A `site-guide` javaslat-kapcsolóját az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a nyers régi és új szöveget nem.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # A design változtatása: mi a tiéd, és mi megy a design-körön
@@ -112,6 +113,11 @@ design-kör, és vezesd végig rajta.
    azonnal lássa; a chatben csak ott add oda linkként, ahol a felületen nincs beépített böngésző. A mostani oldal szövegei és SEO-adatai átkerülnek az új
    kinézet piszkozataiba. Amit nem sikerült átvinni, azt a `nemAtvitt` lista sorolja fel: mutasd meg neki,
    mert ezeket a szövegeket kézzel kell visszaírni.
+   Ha a válaszban `keptPages` van, a telepítés ezeknek a lapoknak a meglévő piszkozatát nem írta felül, mert nem úgy
+   állt, ahogy a telepítés írta, például valaki azóta szerkesztette. A beszámolódban mindegyiket nevezd meg útvonallal
+   és nyelvvel, és mondd meg, hogy az előnézet ezeken a korábbi piszkozatot mutatja, nem az új kinézet változatát. Ha
+   neki az új változat kell, a lapot a Studióban megnyitva az „Elvetés…” gombbal dobja el a piszkozatot. Ez az ő
+   gombja, és a piszkozat módosításai elvesznek vele. Utána ugyanezzel a design-verzióval indítasz új munkát.
    Ha az oldal még épül, a terv menüje már a menüben van, a terv új lapjai rejtetten ott vannak a Studióban, a régi
    „MINTA:” lapokat pedig a Studio elrejtette. Élő oldalon a menü javaslat marad, azt a szerkesztő menti.
    Mondd ki azt is, hogy az előnézet piszkozat, és az élő oldal addig nem változik, amíg a
@@ -121,15 +127,18 @@ design-kör, és vezesd végig rajta.
 8. **Élesítés:** ha a szerkesztőnek tetszik, ő élesíti a Studióban, az Indulás fülön, az „Élesítem az új
    kinézetet” gombbal. Ehhez a panelen nyisd meg neki az Indulás fület, a válasz `studioUrl` mezőjével; ha a panelen
    még nem lépett be, előtte mondd el, amit az 5. lépés ír a belépésről. MCP-n
-   át az élesítés nem indítható, ne is próbáld. Ha azt mondja, hogy megnyomta, kövesd a munkát a
+   át az élesítés nem indítható, ne is próbáld. A válaszod utolsó sora: „Ha megnyomtad, írd: kész.”
+   Ha azt mondja, hogy megnyomta, kövesd a munkát a
    `get_design_job` hívással úgy, mint a 6. lépésben, amíg `elesitve` nem lesz, és minden kör után írj
    egy sort. Utána a szerkesztő a Studióban közzéteszi a piszkozatokat, élő oldalon a menüt is.
+   Amikor ezt elmondod, megint ezzel zársz: „Ha megnyomtad, írd: kész.”
 9. **Elvetés:** ha a szerkesztőnek nem kell az új kinézet („dobd el”, „nem kérem”), ő veti el ugyanott, az
    Indulás fül Kinézet részében, az „Elvetem az új kinézetet…” gombbal, majd az „Igen, elvetem” gombbal. Előtte
    mutasd meg neki a `get_design_job` válaszának `elvetesTerv` lépéseit változatlanul: az előnézet újra az élő
    oldalt mutatja, a munka érintetlen piszkozatai törlődnek, amit valaki átírt, megmarad, az élő oldal és a
    publikált tartalom nem változik. Ha márkakészlet is várt az előnézeten, az is lekerül, utána a készletet újra
-   el kell menteni (`marka`). MCP-n át az elvetés sem indítható. Ha megnyomta, kövesd a munkát a
+   el kell menteni (`marka`). MCP-n át az elvetés sem indítható. Itt is ez az utolsó sorod: „Ha megnyomtad, írd: kész.”
+   Ha megnyomta, kövesd a munkát a
    `get_design_job` hívással, amíg `elvetve` nem lesz. Ha a munka `elvetes_bukott` hibával visszakerül az
    előnézetre, az élő oldal akkor sem változott. Mondd el neki a válasz kiútját: az elvetést ugyanott újra kérheti,
    vagy élesítheti az új kinézetet, és ha másik kinézet kell, egy új munka előnézete leváltja ezt.
@@ -181,6 +190,15 @@ design-verzióval, hiányzó design-verziónál pedig a `get_design`.
 
 Egy régebbi Studio válasza még azt írhatja, hogy a szerkesztő szóljon valakinek. Ezt a mondatot ne add tovább,
 bármelyik hibakódnál látod: ilyenkor is azt mondd el, mi történt, és ajánld fel az újraindítást.
+
+## Saját telepítésű oldalon
+
+Saját telepítésű Studión nincs design-szolgáltatás, ezért ott az `analyze_design` és a `start_design_job` azt
+válaszolja, hogy a kinézetet a Claude Code építi be. Ez nem hiba, és újraindítani sem kell. Mondd el a szerkesztőnek
+a válasz `nextStep` mondatát: nyissa meg az oldal mappáját a Claude Code-ban, és írja be: „Építsd be az új dizájnt”.
+A tervet a Claude Designból fájlként (Export) vagy a linkjével viszi oda. A beépítést ott a mappa saját lépéssora
+vezeti: a szövegek piszkozatba kerülnek, és élesre csak a szerkesztő igenje után megy bármi. Ebben a beszélgetésben
+a kinézethez ilyenkor nem nyúlsz, a tartalmat viszont ugyanúgy szerkesztheted. Ezt az utat még nem próbáltuk végig.
 
 ## A design Claude-ban készül, artifactként
 

@@ -12,7 +12,8 @@ description: Lapok szövege és blokkjai EGY lapon, az oldal kerete (felső sáv
 > 5. **Kérdést CSAK az `AskUserQuestion` eszközzel teszel fel, 2–4 konkrét válasz-opcióval.** Szabad szöveges kérdéssel nem zárod a válaszod, és a kérdést nem rejted egy bekezdés végére. A szerkesztő kattint, nem fogalmaz; a „Más" opciót az eszköz magától adja.
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
-> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók.
+> **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. A `site-guide` javaslat-kapcsolóját az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a nyers régi és új szöveget nem.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # Lap-szerkesztés: egy lap szövege és szerkezete
@@ -63,7 +64,8 @@ lap piszkozatába. Ehhez a Studiót nem kell megnyitni.
 3. **Egy hívás, egy nyelv.** A `fields` kulcs–szöveg párokat kap, egyszerre legfeljebb 60-at. A minta-lap összes
    mintaszövege mehet egy hívásban, ha elfér 60 mezőben, különben több hívásra osztod. A másik nyelvhez külön hívás kell, és magadtól nem fordítasz.
 4. **A válasz után** mondd el, mi került be (`written`). A szöveg a piszkozatban van, a látogató még nem látja:
-   a szerkesztő teszi ki a Studióban a Publikálás gombbal, vagy a publikálás kétfázisú menetében, az igenje után. A
+   a szerkesztő teszi ki a Studióban a Publikálás gombbal, vagy a publikálás kétfázisú menetében, az igenje után.
+   Ha a gombhoz küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” A
    `warnings`, `guidelineWarnings` és `linkWarnings` sorait, a `saveMessage` mondatát és az `embedNormalized`
    jelzését add tovább.
 
@@ -170,7 +172,7 @@ jelentsd, ne pótold magadtól, és idézetet soha ne fordíts.
 3. ⚠ **A mentés nem publikálás.** A mentett változás a draftban vár; a látogató a
    publikáltat látja, amíg a szerkesztő a Studióban a **Publikálás** gombot meg nem nyomja (a
    változáslista után). Ne mondd, hogy „kint van", mondd, hogy a draftban vár, és hol látja: a
-   Studio előnézete a draftot mutatja.
+   Studio előnézete a draftot mutatja. A jelentés utolsó sora: „Ha megnyomtad, írd: kész.”
 4. Ha megmutatnád, hová írtál: `mezoMutat(blokkId, ut)` (`studio-ajto`), görget és keretez, nem ír. A
    válasza MÉRT: `elonezet: false` azt jelenti, hogy a mező nem látszik, mondd ki így.
 
@@ -208,6 +210,7 @@ Egy rejtett lap egy későbbi időpontban magától válik láthatóvá, újabb 
 5. A szerkesztő maga is megteheti: a Studio sávjában az „Időzítve…” gombbal. Ha a Studio-linket adod neki, tedd rá a
    tervezett időt: `…/studio/?lap=<út>&mod=agent&idopont=2026-12-01T09:00:00%2B01:00` (a `+` jele `%2B`). Az „Időzítve…”
    ablak akkor ezzel az idővel nyílik, nem holnappal; az „Időzítés” gombot a szerkesztő nyomja meg.
+   Ilyenkor a válaszod utolsó sora: „Ha megnyomtad, írd: kész.”
 
 - Élő lapra időpont nem adható, mert addig elrejtené. Ha a szerkesztő mégis ezt kéri, kérdezd meg, elrejtsd-e előbb.
 - Átütemezés: új időponttal új terv (a sávban „Átütemezés…”). Az időzítést az Elrejtés vonja vissza.
@@ -232,7 +235,7 @@ piszkozatba hozol vissza.
    hívd a `studio_restore_page_version`-t, ugyanazzal az `oid` és `kind` értékkel.
 4. A változat a lap piszkozata lesz, az élő oldal nem változik. Mondd meg, hogy közzétenni a sáv „Publikálás…”
    gombjával lehet. Ha a válaszban `replacedDraft: true` áll, mondd ki azt is, hogy a korábbi piszkozat sem veszett el,
-   ott van a változatok között.
+   ott van a változatok között. A válaszod utolsó sora: „Ha megnyomtad, írd: kész.”
 
 - Több nyelvű lapnál előbb az alapnyelvet állítsd vissza, mert a többi nyelv szerkezete ahhoz igazodik. Egy másik nyelv
   régi, eltérő szerkezetű változatára a válasz `szerkezet_zarolva`.
@@ -326,8 +329,9 @@ egy kódkérés hozhat ilyet. Térkép-kódot szöveg-mezőbe ne írj.
 ## Amit ez a skill NEM tud
 
 - **Új lapot létrehozni**: `uj-layout`, és ott áll, hogy ez ma milyen úton megy.
-- **Menüt írni**: a `studio-ajto` `menuSzerkeszt`-je (MCP-n `edit_menu`) TERVET ad; a terv `kovetkezoLepes`-ében kapott linket a böngésző-paneleden nyitod meg (agent módban), a szerkesztő ott menti.
+- **Menüt írni**: a `studio-ajto` `menuSzerkeszt`-je (MCP-n `edit_menu`) TERVET ad; a terv `kovetkezoLepes`-ében kapott linket a böngésző-paneleden nyitod meg (agent módban), a szerkesztő ott menti. A válaszod utolsó sora: „Ha megnyomtad, írd: kész.”
 - **A draftot elvetni**: a Studio „Elvetés…" gombja, ember nyomja; az ajtón nincs rá metódus. A Claude
   oldalpaneljében ez a gomb a sáv „Továbbiak ▾” menüje alatt van, a teljes Studióban magán a sávon. Így nevezd meg.
+  A válaszod utolsó sora itt is: „Ha megnyomtad, írd: kész.”
   A **publikálás** nem itt van: `studio-ajto` (kétfázisú `kozzetetel()`, a szerkesztő igenjével).
 - **Cikket szerkeszteni**: `cikk-iras`.
