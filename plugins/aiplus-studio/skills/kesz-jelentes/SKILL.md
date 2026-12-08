@@ -109,7 +109,7 @@ draft eldobása) csak emberi gomb marad. A jelentés mellé a kapott TERV is kim
 
 | rovat | forrás |
 |---|---|
-| 1 | a `write_block` / `mezoIr` válaszai és a `read_block` ELŐTTE, nem emlékezetből |
+| 1 | a `studio_set_page_fields` / `mezoIr` / `studio_set_article_fields` / `cikk_blokk_ir` válaszai. A régi szöveg az írás ELŐTTI olvasásból jön, nem emlékezetből: lapnál `get_page_layout`, cikk címénél és összefoglalójánál az ajtó `allapot().cikk` mezője, cikk törzsénél egy korábbi válasz blokklistája. Ha ilyen nincs, írd oda: „a régi szöveg nem olvasható” |
 | 2 | a szerver cikk-kapujának válasza; ⚠ pontozó ellenőrzés nincs, ezt írd oda |
 | 3 | ⚠ nincs pontozó, ezt írd oda |
 | 4 | a subagent kimenete (A/B alak) |
@@ -121,6 +121,11 @@ draft eldobása) csak emberi gomb marad. A jelentés mellé a kapott TERV is kim
 
 ## A szabályok
 
+- **Publikálást később csak friss adatból javasolsz.** A szerkesztő közben a Studióban publikálhatott. Cikknél előbb
+  nézd meg a `get_site_structure` cikk-sorában a `pendingDraft` mezőt: `false` esetén nincs piszkozat, ami a
+  Publikálás… gombra várna, ezért nem javaslod. Ha a Studio nem ad `pendingDraft` mezőt, a cikk-nézet
+  `allapot().cikk.draftVan` értéke mondja meg ugyanezt. Ha egyik sem olvasható, nem javasolsz későbbi publikálást,
+  hanem kimondod, hogy nem látod, vár-e piszkozat.
 - **Lapnál** (ajtó vagy overlay) a 2–4. rovat „nem értelmezhető, lap", de az 1., 5., 6.,
   8., 9. ugyanúgy kötelező. Egy hero-cím is állítás.
 - **Ne minősítsd** („jó", „elég") azt, amit nem mértél. Ami nem futott, az „nem futott", nem

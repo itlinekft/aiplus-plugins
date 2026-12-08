@@ -1,6 +1,6 @@
 ---
 name: tervezesi-brief
-description: Arculat, weboldal és posztképek tervezése az AI+ Studiónak Claude artifactokkal. Előbb egy Design System, aztán egy Design vászon, úgy, hogy a Studio tisztán átalakítsa.
+description: "Brand, website and post design for AI+ Studio as Claude artifacts: „arculat”, „tervezz weboldalt”, „olyan legyen, mint ez az oldal” (example sites). Design System first, then a Design canvas."
 ---
 
 <!-- vasszabalyok:kezdet -->
@@ -22,7 +22,8 @@ Ez a rövid munkarend. A szabályok indoka és a részletek a `brief.md`-ben van
 ## Sorrend
 
 1. **Kérdezz egyszer** (brief 1.): logó, márkaszín, betű, fotók, hangnem, a cég adatai, a látogató egy cselekvése.
-   Amire nincs válasz, az `[KITÖLTENDŐ]`.
+   Amire nincs válasz, az `[KITÖLTENDŐ]`. Ha a szerkesztő példaoldalt mutat, előbb az `example-sites.md` menete
+   jön.
 2. **Arculat:** egy „Design System" artifact, „<Cég> arculat" címmel, a típus saját lépései szerint.
    - `project/tokens.json`: a `minta/tokens.json` kitöltve. A nevek maradnak, csak az értékek és a betűk változnak.
    - `project/README.md`: arculati kézikönyv a hangnemmel és egy „Design vásznon" bekezdéssel (brief 6.).
@@ -45,9 +46,11 @@ Ez a rövid munkarend. A szabályok indoka és a részletek a `brief.md`-ben van
 - kitalált tény, szám, vélemény, ügyfélnév;
 - fejléc vagy lábléc laponként újrarajzolva;
 - csúszka, szkripttel épített felület, rajzolt illusztráció 48 px fölött;
-- három változat, visszaolvasás, renderelés, képernyőkép.
+- szöveg, kép, logó, név vagy egyedi jegy egy példaoldalról;
+- három változat, és a saját terved visszaolvasása, renderelése vagy képernyőképe.
 
 ## Takarékosan
 
 Egy menet: egy olvasás, artboardonként egy írás és egy küldés, ellenőrzés nélkül. A részletek a brief 10.
-pontjában.
+pontjában. Kivétel a példaoldalas munka: a példákról készülhet képernyőkép, és átadás előtt egyszer átnézed, maradt-e
+a tervben valami a példából (`example-sites.md`, 5. pont).

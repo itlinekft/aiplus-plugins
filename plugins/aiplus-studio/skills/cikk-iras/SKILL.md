@@ -51,6 +51,12 @@ A menet:
 6. **Archivált cikk vissza:** `archivum()` sorolja (`articles/<szlug>`), `lapVisszaallit` állítja
    vissza, TERVET ad; a szerkesztő az Archívumban a „Visszaállítás…" gombbal állítja vissza, REJTETTEN.
 
+⚠ **A blokkot nem találgatod.** Az azonosító a legutóbbi `cikk_letrehoz`, `cikk_blokk_ir` vagy `add_article_image`
+válasz blokklistájából jön, vagy a `cikk_audit` megállapításából, és írás után elmozdulhat. A számozás minden blokkot
+számol, a címsorokat és a képeket is, ezért a `p3` általában nem a harmadik bekezdés. Ha nem egyértelmű, melyik
+blokkról van szó, kérd el a bekezdés első szavait. Ha így sincs azonosító, mondd meg, hogy ezt a bekezdést most nem
+tudod biztosan eltalálni.
+
 ⚠ **Külön, keresett publikáló tool nincs.** Ha a szerkesztő azt kéri, hogy „MCP-n tedd ki",
 a válasz a cikk-nézet ajtaja (a 4. pont: terv, igen, majd ugyanaz a terv), vagy a gombja, nem egy keresett tool.
 
@@ -135,6 +141,15 @@ A mostani címet és összefoglalót a cikk-nézeten olvasd el (`/studio?cikk=<s
    üzemeltetőjének a frissítésért, és ne kerüld meg: ne hozz létre új cikket, és ne írd a címet vagy az összefoglalót a törzs blokkjaiba.
 
 ### 7. A kész-jelentés
+
+Írás után a nyitott cikk-nézet magától frissül. Ha fél perc múlva is a régi szöveget mutatja, kérd meg a szerkesztőt,
+hogy töltse újra.
+
+Publikálást később csak akkor javasolj, ha a `get_site_structure` cikk-sorában a `pendingDraft` igaz. `false` esetén
+nincs közzétételre váró piszkozat, a szerkesztő már kitehette. Ha a Studio nem ad ilyen mezőt, a cikk-nézet
+`allapot().cikk.draftVan` értéke mondja meg ugyanezt. Ha egyiket sem tudod elolvasni, ne javasolj későbbi publikálást,
+hanem mondd meg, hogy nem látod, vár-e piszkozat. A `status` `draft` értéke mást jelent: a cikk nem látható, és a
+láthatóvá tételéhez Élesítés kell.
 
 `kesz-jelentes` skill. Cikknél a `cikk_audit` megállapításai a mért rész, ezek TANÁCSOK, nem
 kapu. A 8. rovat („amit NEM ellenőriztem") ma **biztosan nem üres**: a tartalmi review nem

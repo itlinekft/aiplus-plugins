@@ -145,8 +145,9 @@ Az üres szöveg (`''`) és a `false` **TÖRLI** a mezőt. Ismeretlen mezőnévr
 rossz típusra `rossz_argumentum`, egyik sem ír. ⚠ A SEO a `ment()`-tel megy a draftba, mint
 minden más; külön mentése nincs.
 
-⚠⚠ **A lap FŐCÍME (a nagy nyitó sor, a legtöbb lapon a `<h1>`) NEM blokk-mező**, a
-`fejIr('title', …)` írja, és az `allapot().fej` mutatja. ⚠ **A
+⚠⚠ **A lap FŐCÍME (a nagy nyitó sor) ott, ahol a lapnak fejléc-címe van, NEM blokk-mező**: a
+`fejIr('title', …)` írja, és az `allapot().fej` mutatja. A főoldalon és más nyitó blokkoknál a cím blokk-mezőkben
+van, ezeket a `shownAs: headline` jelöli (`lap-szerkesztes`). ⚠ **A
 `solution-definition` blokk `def/serviceName`-je NEM a főcím**: a lapon sehol nem látszik, csak
 a keresőknek szóló JSON-LD-ben. Aki a főcímet a `mezoIr`-ral keresi, azt fogja átírni, és a H1
 nem változik, mérve 2026-09-26, három klónon pontosan így maradt a minta főcíme.

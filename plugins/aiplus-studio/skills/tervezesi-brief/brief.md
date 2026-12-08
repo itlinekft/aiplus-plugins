@@ -29,14 +29,16 @@ Két artifactot készítesz, ebben a sorrendben:
 A mappában: ez a brief; a `SKILL.md` (a rövid munkarend); az `oldalkeszletek/` (lapkészletek); a `minta/` (egy
 `tokens.json`, egy lap és egy poszt váza, ezekből másolj); a `tokenek.md` (mit jelent egy-egy token); a
 `szakasz-szotar.json` (a 3. pont gépi alakja); az `iranyok/` (három kiinduló stílusirány, ha az ügyfélnek nincs
-arculata).
+arculata); az `example-sites.md` (ha az ügyfél más weboldalt mutat példának).
 
 ## 1. Az ügyfél adatai
 
 Mielőtt rajzolsz, kérdezd meg az ügyfelet, egyszerre, egy listában:
 
 - a logója (SVG, ha van), vagy hogy rajzolj-e egyet;
-- egy-három márkaszín, vagy egy fotó, egy oldal, ami tetszik neki;
+- egy-három márkaszín, vagy egy fotó, amiből indulhatsz;
+- egy-három weboldal, ami tetszik neki, címmel vagy képernyőképpel, és hogy mi tetszik rajtuk
+  (`example-sites.md`);
 - a betűi, ha vannak;
 - öt-tíz saját fotó (munka, csapat, helyszín);
 - három jelző a hangnemre;
@@ -251,3 +253,5 @@ három poszt egy menetben elkészül, ha így dolgozol:
 - **Tömör szöveg.** A mintaszöveg legyen rövid és valódi; ahol nincs tény, ott `[KITÖLTENDŐ]`.
 - **Átadásnál** csak a két linket és az `ATADAS.md` lényegét mondd el, a fájlok tartalmát ne másold a
   beszélgetésbe.
+- **Kivétel a példaoldalas munka.** A példákról készülhet képernyőkép, és átadás előtt egyszer átnézed, maradt-e a
+  tervben valami a példából (`example-sites.md`, 5. pont).

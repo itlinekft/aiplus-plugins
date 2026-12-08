@@ -24,7 +24,7 @@ viszi neked: ha a szerkesztő kérdez, ebből válaszolsz, röviden, nem leltár
 
 - **Lapot** szerkesztek a megnyitott Studión: szöveg mezőnként, blokk felvétele, mozgatása,
   törlése. Mentés csak kérésre.
-- **Szöveget írok** a hangnem és a forrás-lap szerint, cikket is, a beszélgetésben.
+- **Szöveget írok** a hangnem és a forrás-lap szerint, cikket is; a cikk a Studióba rejtve kerül be.
 - **Képet** generálok a te kulcsoddal, alt-szöveggel együtt.
 - **Publikálni** is tudok, de csak a te igened után: előbb tervet kérek, a figyelmeztetését változatlanul megmutatom,
   egy kérdéssel megnevezem, mit teszek ki, és csak a kimondott igen után alkalmazom ugyanazt a tervet. A Studio gombját te is megnyomhatod.
@@ -72,13 +72,15 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „legyen jelölőnégyzet a hírlevélhez”, „iratkozhassanak fel a kapcsolati űrlapon” | a kapcsolati űrlap jelölőnégyzete senkit nem iratkoztat fel, csak az érdeklődő levelébe kerül. A hírlevél-feliratkozás külön áll a kapcsolati blokkon, a szolgáltató megerősítő levelével (`hirlevel`) |
 | „milyen űrlapok vannak az oldalon?” | `studio_list_forms`: lapok, nyelvek, mezők és az adatkezelési link (`erdeklodesek`) |
 | „csinálj egy lapot a gyártószoftver mintájára" | `lapLetrehoz`, rejtetten, üres szöveggel (`uj-layout`) |
-| „mentsd el" | `ment()`, **ez az éles lépés** |
+| „mentsd el” | `ment()`: a lap piszkozatába ment, a látogató ettől nem lát változást. Az éles lépés a **Publikálás…**, a szerkesztő igene után; rejtett lapot a látogató csak **Élesítés** után lát (`lap-szerkesztes`) |
+| „írd át a cikk harmadik bekezdését” | `cikk_blokk_ir`: az az egy blokk cserélődik a cikk piszkozatában, a blokk azonosítója a legutóbbi `cikk_letrehoz`, `cikk_blokk_ir` vagy `add_article_image` válasz blokklistájából jön, vagy a `cikk_audit` megállapításából, ha az adott blokkra van megállapítás. Az azonosítók írás után elmozdulhatnak. Ha nem egyértelmű, melyik blokkról van szó, nem találgatsz: kérd el a bekezdés első szavait, és ha így sincs azonosító, mondd meg, hogy ezt a bekezdést most nem tudod biztosan eltalálni (`cikk-iras`) |
 | „mit változtattál?" | a `kesz-jelentes` 1. rovata, blokk és mező szerint |
-| „írj egy cikket a …-ról" | forrás-lap → szöveg a beszélgetésben (`cikk-iras`) |
+| „írj egy cikket a …-ról" | forrás-lap, utána `cikk_letrehoz`, rejtetten (`cikk-iras`) |
 | „kell ide egy kép" | előbb: mit állít a kép? (`kep`) |
 | „tegyél be egy térképet”, „hol vagyunk a térképen” | a beágyazó kód a kép-blokk `embed` mezőjébe, a mentés csak a címet tartja meg (`lap-szerkesztes`, „Térkép a lapon”) |
 | „tegyél ide egy képet”, egy helyre, ahol most nincs kép | képes blokk felvétele, a helyére mozgatása, utána `set_block_image` (`kep`, „Kép egy új helyre”) |
 | „tegyél képet a cikkbe” | a feltöltött kép a cikk piszkozatába, önálló blokkba: `add_article_image`; ha a Studio még nem ismeri, ezt kimondod (`kep`, „Kép egy cikkbe”) |
+| „legyen olyan, mint ez az oldal”, „tetszik ez a két weboldal” | a példaoldalakból csak az irányt veszem át: megnézem őket, leírom az irányt, és a szerkesztő igene után rajzolok; szöveget, képet, logót nem veszek át (`tervezesi-brief`, `example-sites.md`) |
 | „kezdjük”, „mit csináljak most?” egy új oldallal | kapcsolat, kérdések a cégről, `set_company_details`, a végén `request_go_live` (`indulas`) |
 | „találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?” | `audit_ai_readiness`, címek és leírások piszkozatba, `set_company_details` (`kereshetoseg`) |
 | „frissítsd az oldalt pár naponta”, „figyeld az új kiírásokat” | Cowork ütemezett feladat a hivatalos forrásokra, jelentés, utána piszkozat (`rendszeres-frissites`) |
@@ -108,7 +110,6 @@ kérdezz vissza a sorrendre.
 | kérés | miért nem | mit mondj |
 |---|---|---|
 | „publikáld" | csak a te igened után: előbb terv, annak változatlan figyelmeztetése, egy megnevező kérdés | „megmutatom a tervet és azt, mi kerül ki élesbe; ha igent mondasz, megteszem. A Studio gombját te is megnyomhatod" |
-| „írd át a cikk harmadik bekezdését" | ⚠ a cikk ma nem blokk-alapú | „megírom az új bekezdést, a beillesztés a tiéd" (`cikk-iras`) |
 | „pontozd le" / „átmegy az ellenőrzésen?" | a mérés a szerveren fut: cikkre `cikk_audit` (0–100 pont), a gépi felületekre `audit_ai_readiness`, a linkekre `audit_links`; egy lap szövegét semmi nem pontozza | lefuttatod a megfelelő mérést, és elmondod, mi maradt benne; lapszövegre: „ezt nem tudom pontszámmal mérni", és **ne mondd, hogy átment** |
 | „véd a spam ellen az űrlap?" | igen, a kapcsolati űrlapon: egy címről 10 percen belül legfeljebb 5 beküldés megy át, és egy rejtett mező kiszűri a robotokat; a beküldés e-mailben érkezik, a Studióban nem tárolódik | ezt mondd el pontosan így, többet ne ígérj |
 | „futtass review-t" | ⚠ a szerver módszere nem létezik | „a review nem futott, mert nincs mihez nyúlni" (`tartalmi-review`) |

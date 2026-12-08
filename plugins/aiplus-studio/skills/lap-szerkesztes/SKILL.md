@@ -54,6 +54,10 @@ lap piszkozatába. Ehhez a Studiót nem kell megnyitni.
    a hívásból, mert egyetlen elutasított kulcs miatt az egész hívás elmarad. A lapon álló kép alt szövegét a
    `set_block_image` írja át, a `kep` skill szerint. A `studio_set_image_alt` csak a kép saját szövegét menti, attól a
    lapok nem változnak.
+   A lap nyitó szövegeinél a `shownAs` mondja meg, minek látja a látogató a mezőt: `headline` a nagy cím, `eyebrow` a
+   fölötte álló kis sor, `lead` az alatta álló bevezető. „A lap címe” kérésnél a `headline` jelű mezőket írod át, és ha
+   több ilyen van, együtt adják a címet. A mező nevéből erre ne következtess: a főoldal nyitó blokkjában (`landing-hero`) például a `h1` a kis sor. Ha a Studio
+   nem ad `shownAs` mezőt, nézd meg a lapon, melyik szöveg a nagy cím, vagy kérdezd meg a szerkesztőt.
 2. **Mondd el, mit írsz át**, mezőnként. Ha a szöveget te fogalmaztad meg, csak a szerkesztő igene után írod be. Ha ő
    adta meg a pontos szöveget, azt változtatás nélkül írod be, külön kérdés nélkül.
 3. **Egy hívás, egy nyelv.** A `fields` kulcs–szöveg párokat kap, egyszerre legfeljebb 60-at. A minta-lap összes

@@ -185,7 +185,8 @@ bármelyik hibakódnál látod: ilyenkor is azt mondd el, mi történt, és ajá
 ## A design Claude-ban készül, artifactként
 
 Az önálló Claude Design december 14-én bezár, utána a weboldal terve Claude-ban készül, artifactként. A tervezés
-munkarendje a `tervezesi-brief` skillben van; ezt a sorrendet kövesd.
+munkarendje a `tervezesi-brief` skillben van; ezt a sorrendet kövesd. Ha a szerkesztő másik weboldalt
+mutat példának, a rajzolás előtt a `tervezesi-brief` skill `example-sites.md` menete jön.
 
 1. **Először az arculat.** Készíts a cégnek egy Design System artifactot a logóval, a színekkel, a betűpárral és a hangnemmel. Ha már van ilyen, azt használd, és a `marka` skill szerint vidd be a Studióba.
 2. **Utána a vászon.** Egy Design artifactban rajzold meg az oldal lapjait, ezzel a design systemmel. Minden lap egy teljes szélességű tábla, és a fájl neve a lap azonosítója, például `Fooldal.dc.html`. A közösségi bejegyzések képei ugyanerre a vászonra kerülnek, fix méretű táblára. Minden szakaszt és minden szöveget, gombot, linket és képet jelölj meg a brief szerint, mert a Studio a jelölésből bontja vissza a lapot.
