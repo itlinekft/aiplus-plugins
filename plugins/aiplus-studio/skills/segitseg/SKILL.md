@@ -84,7 +84,7 @@ skill**, és ne ígérj. Az „utánanézek" jobb, mint a kitalált képesség.
 | „tegyél képet a cikkbe” | a feltöltött kép a cikk piszkozatába, önálló blokkba: `add_article_image`; ha a Studio még nem ismeri, ezt kimondod (`kep`, „Kép egy cikkbe”) |
 | „legyen olyan, mint ez az oldal”, „tetszik ez a két weboldal” | a példaoldalakból alapból csak az irányt veszem át: megnézem őket, leírom az irányt, és a szerkesztő igene után rajzolok; ha kifejezetten egy példa elrendezését kéri, egy visszakérdezés után azt szorosan követem; szöveget, képet, logót és egyedi jegyet akkor sem veszek át (`tervezesi-brief`, `example-sites.md`) |
 | „kezdjük” egy új oldallal | kapcsolat, kérdések a cégről, `set_company_details`, a végén `request_go_live` (`indulas`) |
-| „mi jön most?”, „mit csináljak most?” | a következő lépés az oldal állapotából, épülő és élő oldalon is (`site-guide`) |
+| „mi jön most?”, „mit csináljak most?”, „kész” | `studio_get_next_step`: mi vár még a Studio gombjára, és mi a következő lépés. Régebbi Studión, ahol ez az eszköz nincs meg, a „mi jön most?” az élesítés ellenőrzéséből, élő oldalon a saját domainről szól, a „kész” után pedig a változtatást olvasod vissza (`site-guide`) |
 | „hogyan kapcsoljam ki a javaslatokat?” | a „ne ajánlj következő lépést” mondat kikapcsolja őket az oldal minden szerkesztőjénél, az „ajánlj megint” visszakapcsolja, kérdezni kikapcsolva is lehet (`site-guide`) |
 | „találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?” | `audit_ai_readiness`, címek és leírások piszkozatba, `set_company_details` (`kereshetoseg`) |
 | „frissítsd az oldalt pár naponta”, „figyeld az új kiírásokat” | Cowork ütemezett feladat a hivatalos forrásokra, jelentés, utána piszkozat (`rendszeres-frissites`) |
