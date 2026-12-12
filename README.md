@@ -22,4 +22,18 @@ puts on the computer. `aiplus-office` needs no installer: it downloads the ArtCr
 
 This repository is published from each product's release step; do not edit it by hand. `aiplus-desktape` is listed by reference: its code is installed from its own repository.
 
-© ITLine Kft. All rights reserved.
+© 2026 ITLine Kft. Licence: [LICENSE](LICENSE) for the marketplace; each module has its own in its folder.
+
+## Nyílt forráskód, ingyen; segítünk, ha kéred
+
+Ez a piactér és a moduljai nyílt forráskódúak (a piactér Apache-2.0, minden modulé a saját mappájának LICENSE fájlja szerint): ingyen letöltheted, használhatod, viheted.
+Ha segítség kell, fizetősen vállaljuk: beüzemelés, testreszabás, a cégedre készített modul, betanítás:
+[itline.hu](https://www.itline.hu/).
+A Claude-pluginhoz fizetős Claude-előfizetés kell (Pro, Max, Team vagy magasabb).
+
+## Open source and free; paid help if you want it
+
+This marketplace and its modules are open source (the marketplace is Apache-2.0, each module as the LICENSE in its folder says): free to download, use and take with you.
+We offer paid help: setup, customisation, a module built for your firm, training:
+[itline.hu](https://www.itline.hu/).
+The Claude plugin needs a paid Claude plan (Pro, Max, Team or higher).
