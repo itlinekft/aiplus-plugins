@@ -14,7 +14,7 @@ description: A szabványos „kész" jelentés cikk és lap-mentés után, a meg
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
 > **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
-> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # Kész-jelentés: ugyanaz a rovat minden gépen
@@ -22,9 +22,6 @@ description: A szabványos „kész" jelentés cikk és lap-mentés után, a meg
 A „kész / megírtam / megvan" szavakat **csak ezzel a jelentéssel együtt** írod le. Ez az,
 amit a szerkesztő elolvas, mielőtt IGENT mond, és ez az, amitől két szerkesztő két gépen
 ugyanazt kapja. A rovatok kötelezők; **egy üres rovat = nem kész**.
-
-⚠ **Cikknél és a főoldalnál** a szerkesztő a Publish GOMBOT nyomja meg a Studióban, oda
-a jelentés vezet.
 
 ⚠⚠ **EZ A BEKEZDÉS 2026-09-27-én ÁTÍRÓDOTT.** Eddig úgy szólt, hogy a Publikálás, az Elvetés, az
 Élesítés és az Elrejtés „emberi kézben áll, az ajtón nincs rájuk metódus". Azóta **a négyből
@@ -83,11 +80,11 @@ draft eldobása) csak emberi gomb marad. A jelentés mellé a kapott TERV is kim
   - A MUNKÁM: a draftban vár publikálásra (a `ment()` válasza `draft: true`; a sáv: „mentett,
     nem publikált") | publikálva
   ⚠ lapnál az „él" NEM azt jelenti, hogy a te mentésed kint van, az a draftban vár, amíg
-  ember a Studióban közzé nem teszi
+  közzé nem kerül
 - CIKKNÉL: ugyanez a két sor, A CIKK: él | ütemezett | rejtett; A MUNKÁM: a `cikk_blokk_ir`
   válasza `draft: true` → a cikk DRAFTJÁBAN vár, a látogató a régit látja. A kivitel a Studio
-  cikk-nézetén (`/studio?cikk=<szlug>`): Publikálás… · Élesítés · Elrejtés… · Archiválás…, a
-  szerkesztő gombja; az ajtó ehhez csak tervet ad (`cikk-iras`)
+  cikk-nézetén (`/studio?cikk=<szlug>`): Publikálás… · Élesítés · Elrejtés… · Archiválás…, az
+  ajtón ugyanez kétfázisú: a szerkesztő igene után te alkalmazod, vagy ő nyomja meg a gombot (`cikk-iras`)
 - ⚠ SORREND: rejtett lapnál vagy cikknél, amelyen piszkozat vár, előbb Publikálás…, utána Élesítés. Fordítva a
   Studio vagy elutasítja az Élesítést, vagy a korábbi szöveget teszi láthatóvá.
 - ⚠ KÉSŐBBI TANÁCS: a panelen a szerkesztő közben megnyomhatta a gombot. Publikálást vagy jóváhagyást később csak
@@ -106,10 +103,9 @@ draft eldobása) csak emberi gomb marad. A jelentés mellé a kapott TERV is kim
 - amit a művelet érint: lapok × nyelvek, és mi lesz utána (látható / nem látható / törölve / létrejön)
 - archiválásnál: a szerver `figyelmeztetes`-e, az `erintettUtak` darabszáma és a `menupontok`, ÉS a lapra mutató bejövő hivatkozások, azok 404-re fognak vezetni, és az archiválás NEM írja át őket. ⚠ A „törlés" ARCHIVÁLÁS: a dokumentumok visszaállíthatók, de az út azonnal 404, mondd ki mindkettőt, egyik felét sem
 - menü-írásnál: nyelvenként a feloldott cél
-- élesre ható műveletnél a végén a GOMB, nevesítve: „<művelet>, <lap(ok)>, <nyelvek>: a Studióban a
-  <gomb neve> gomb" (pl. „Élesítés, /rolunk, hu, en: a lap alatti sávban az Élesítés gomb"; menünél
-  „a Menü fülön a Menü mentése gomb"). Igent nem kérsz, és azonosítóval nem hívod újra.
-  A jelentés utolsó sora ilyenkor: „Ha megnyomtad, írd: kész.”
+- élesre ható műveletnél a végén a kérdés, NEVESÍTVE, a gomb nevével együtt: „Élesítsem a /rolunk lapot (hu, en)?
+  Írd: igen. A lap alatti sávban az Élesítés gombbal te is megteheted.” (menünél „a Menü fülön a Menü mentése
+  gombbal”). Csak kifejezett igen után hívod újra a fenti azonosítóval
 - nyelvi változatnál a kérdés a végén, NEVESÍTVE: „Nyelvi változat, <lap(ok)>, <nyelvek>. Írd be: igen".
   A puszta „Alkalmazzam?" TILOS. Homályos válaszra („jó", „oké") UGYANEZT kérdezed még EGYSZER;
   csak „igen" után hívod újra a fenti azonosítóval

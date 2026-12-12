@@ -14,12 +14,12 @@ description: Cikk írása és javítása a weboldalra, ⚠ ELŐSZÖR: az MCP a c
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
 > **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
-> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # Cikk-írás: és ami ma a valóság
 
-## ⛔ ELŐSZÖR EZT: a cikk a tárban él, a DRAFTBA írsz, és a publikálás a szerkesztő gombja
+## ⛔ ELŐSZÖR EZT: a cikk a tárban él, a DRAFTBA írsz, és a publikálás külön lépés
 
 ⚠ **Mérve 2026-09-27 (az oldal weboldal-tára, `dev`).** A cikk a tartalom-tárban él (markdown törzzsel), a
 lap életciklusát kapta, de a törzse NEM blokk-alapú:
@@ -45,8 +45,8 @@ A menet:
    Élesítést, vagy a korábbi szöveget teszi láthatóvá. Új cikknél, ha a `cikk_letrehoz` után még írtál bele (blokk, kép,
    cím, címke), mindig ezt a sorrendet mondd. Lapnál ugyanez a szabály.
 4. **Ha a szerkesztő TŐLED kéri** („publikáld", „élesítsd"): az ajtón, a cikk-nézetben, az 1.
-   vasszabály szerint, kész-jelentés, a szerver TERVE változatlanul, és megmondod, melyik gombot
-   nyomja meg a cikk-nézet sávjában, azonosítóval pedig nem hívod újra. „Publikáld és élesítsd" → EGY terv
+   vasszabály szerint, kész-jelentés, a szerver TERVE változatlanul, egy megnevező kérdés, és kifejezett
+   igen után ugyanazzal az azonosítóval alkalmazod. A cikk-nézet sávjának gombját ő is megnyomhatja. „Publikáld és élesítsd" → EGY terv
    (`kozzetetelEsElesites`), nem kettő egymás után.
 5. **Időzített élesítés** („tedd ki a cikket hétfő reggel 8-kor”): ugyanaz, mint a lapnál (`lap-szerkesztes`,
    „Időzített élesítés”), a cikk-nézet ajtaján: `lathatova(undefined, { idopont })` → a terv kimondja az időt → igen →
@@ -54,7 +54,8 @@ A menet:
    A szerkesztő a cikk-nézet sávjában az „Időzítve…” gombbal is megteheti; a linkre tedd rá a tervezett időt
    (`…/studio/?cikk=<szlug>&mod=agent&idopont=<ISO, a + jele %2B>`), és az ablak azzal nyílik.
 6. **Archivált cikk vissza:** `archivum()` sorolja (`articles/<szlug>`), `lapVisszaallit` állítja
-   vissza, TERVET ad; a szerkesztő az Archívumban a „Visszaállítás…" gombbal állítja vissza, REJTETTEN.
+   vissza, TERVET ad; a szerkesztő igene után te alkalmazod, vagy ő az Archívumban a „Visszaállítás…" gombbal. A cikk REJTETTEN
+   jön vissza.
 
 ⚠ **A blokkot nem találgatod.** Az azonosító a legutóbbi `cikk_letrehoz`, `cikk_blokk_ir` vagy `add_article_image`
 válasz blokklistájából jön, vagy a `cikk_audit` megállapításából, és írás után elmozdulhat. A számozás minden blokkot
@@ -165,7 +166,7 @@ DRAFTBAN van, a látogató a Publikálás…-ig a régit látja.
 
 | kérés | miért nem | mit mondj |
 |---|---|---|
-| „publikáld" | 1. vasszabály | megmutatod a tervet a cikk-nézet ajtaján, és a gomb nevét: Publikálás… |
+| „publikáld" | 1. vasszabály | megmutatod a tervet a cikk-nézet ajtaján, igent kérsz, és a gomb nevét is mondod: Publikálás… |
 | „tedd ki MCP-n" | nincs külön publikáló tool | „a Studio cikk-nézetének ajtaján megy: megmutatom a tervet, és a te igened után kiteszem; a Publikálás… gombot te is megnyomhatod” |
 | „írd át a címet a felületen" | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `studio_set_article_fields` írja a cikk piszkozatába, a szerkesztő a Publikálás… gombbal teszi ki (6. pont) |
 | „nézd meg, átmegy-e az ellenőrzésen" | a `cikk_audit` tanács, nem kapu | a megállapításokat sorold; ⚠ **ne mondd, hogy átment** |

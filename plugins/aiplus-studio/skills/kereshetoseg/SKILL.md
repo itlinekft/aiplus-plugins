@@ -14,14 +14,15 @@ description: „Találjanak meg a keresőben”, „mit mond rólunk a ChatGPT?�
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
 > **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
-> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # Kereshetőség: hogy a kereső és az AI-asszisztens jól olvassa az oldalt
 
 Ez a skill akkor indul, ha a szerkesztő azt kéri, hogy találják meg az oldalt a keresőben, vagy azt kérdezi,
 mit mond a cégről egy AI-asszisztens. A munka végig a meglévő szövegből dolgozik. Új állítást, számot vagy
-ügyfelet nem írsz bele. Minden írás piszkozatba megy, a közzététel a szerkesztő gombja.
+ügyfelet nem írsz bele. A szöveg-írás piszkozatba megy (a menünek nincs piszkozata), és
+magadtól nem teszel közzé; ha kéri, az 1. vasszabály szerint (terv, kérdés, igen).
 
 ## 0. Mi igaz most
 
@@ -74,7 +75,8 @@ feltételeire vagy egy másik ügyféltípusra. A javaslatot a szerkesztő hagyj
 - A cserepróba: ha a lap szövegében kicseréled a program vagy a szolgáltatás nevét egy másikra, és a
   szöveg ugyanúgy igaz marad, akkor a lap nem mond semmi sajátot. Ilyenkor vagy konkrét tény kerül bele,
   vagy a lapot összevonod egy másikkal.
-- A menüpontot a `create_page` csak megtervezi, a szerkesztő teszi fel a Studio Menü fülén.
+- A menüpontot a `create_page` csak megtervezi. Az `edit_menu` a saját tervével, a szerkesztő igene után teszi fel,
+  vagy ő maga a Studio Menü fülén.
 
 ## 3. Írás, piszkozatba
 
@@ -96,8 +98,8 @@ dolgozz, és mentés előtt mutasd meg a régit és az újat egymás mellett.
 
 **A cikk címe és összefoglalója.** Ha egy cikk címe vagy összefoglalója túl hosszú, hibás, vagy a szerkesztő át
 akarja íratni, a `studio_set_article_fields` írja a cikk piszkozatába, a `cikk-iras` skill szerint. Az összefoglaló a
-cikk leírása a keresőben, ezért a 4. pontban a címre és a leírásra megadott hossz itt is csak javaslat. A közzététel a
-szerkesztő gombja a Studióban. Ha a csatlakozó nem listázza az eszközt, ezt mondd meg, és ne kerüld meg.
+cikk leírása a keresőben, ezért a 4. pontban a címre és a leírásra megadott hossz itt is csak javaslat. Közzétenni
+magadtól nem teszed. Ha a csatlakozó nem listázza az eszközt, ezt mondd meg, és ne kerüld meg.
 
 **A lap szövege.** Ha egy lapról hiányzik, hogy mit csinál a cég és kinek, a `lap-szerkesztes` skill
 szerint egy két-három mondatos meghatározás kerülhet a főcím alá, a lap meglévő szövegéből.
@@ -138,7 +140,7 @@ rövidebb vagy hosszabb változatot, amit elfogadhat. A többi munkát emiatt ne
   `loadingExperience` mezőt olvasd: ha van benne adat, az valódi látogatók mérése, ha nincs, akkor csak a
   laborban mért értéket mondhatod el, és ezt ki is mondod. Lassú lapnál a nagy képeket nézd meg először.
 - A `kesz-jelentes` skill szerint jelentsd, mi változott, lapról lapra.
-- A közzététel a szerkesztő gombja a Studióban, te nem teszel közzé.
+- Magadtól nem teszel közzé; ha kéri, az 1. vasszabály szerint (terv, kérdés, igen).
 
 ## 7. Utána
 

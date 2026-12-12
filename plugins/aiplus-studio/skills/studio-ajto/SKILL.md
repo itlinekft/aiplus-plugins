@@ -14,7 +14,7 @@ description: A Studio vezérlése a Cowork-panelen JavaScriptből, `window.itStu
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
 > **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
-> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
+> **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
 # A Studio ajtaja: `window.itStudio`
@@ -92,24 +92,24 @@ indul (mérve 2026-09-27), ez nem hiba, a korábbi gépi mentés nyoma a mentés
 | `ment()` | a hívás pillanatának állapotát menti, a **DRAFTBA** | `Promise<{ ok, uzenet?, draft? }>` |
 | `reloadDraft({ discard })` | a megnyitott lapot és a mentés horgonyát újraolvassa a szerverről (a draftot, különben a publikáltat). Mentetlen munkával csak `{ discard: true }`-val fut, és azt eldobja. A tárba nem ír | `Promise<{ ok, forras, uzenet }>` vagy `rossz_argumentum` |
 | `lapKlonoz(ut)` | a megnyitott lapból **új, NEM PUBLIKÁLT** lap az `ut`-on (szerkezet + szöveg) | `Promise<{ ok, lap, uzenet? }>` vagy hiba |
-| `lapArchival(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), a megnyitott lap ARCHIVÁLÁSA | `Promise<{ ok, fazis, terv? … }>` |
-| `lathatova(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), a lap láthatóvá tétele a látogatónak | `Promise<{ ok, fazis, terv? … }>` |
-| `kozzetetel(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), a mentett draft a publikált szöveg helyére | `Promise<{ ok, fazis, terv? … }>` |
-| `visszavonas(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), a lap elrejtése a látogató elől | `Promise<{ ok, fazis, terv? … }>` |
-| `kozzetetelEsElesites(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), Publikálás ÉS Élesítés egy tervvel, egy lépésben | `Promise<{ ok, fazis, terv? … }>` |
+| `lapArchival(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a megnyitott lap ARCHIVÁLÁSA | `Promise<{ ok, fazis, terv? … }>` |
+| `lathatova(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lap láthatóvá tétele a látogatónak | `Promise<{ ok, fazis, terv? … }>` |
+| `kozzetetel(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a mentett draft a publikált szöveg helyére | `Promise<{ ok, fazis, terv? … }>` |
+| `visszavonas(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lap elrejtése a látogató elől | `Promise<{ ok, fazis, terv? … }>` |
+| `kozzetetelEsElesites(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, Publikálás ÉS Élesítés egy tervvel, egy lépésben | `Promise<{ ok, fazis, terv? … }>` |
 | `menuKivetel(tervAzonosito?)` | Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a megnyitott lap „menü nélkül: kampány-lap" kivétele (CSAK a szerkesztő kifejezett választására. A lapsávban nincs rá gomb.) | `Promise<{ ok, fazis, terv? … }>` |
-| `menuKivetelVissza(tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), a menü-kivétel visszavonása; az élő lapot nem rejti el | `Promise<{ ok, fazis, terv? … }>` |
-| `lapVisszaallit(ut, tervAzonosito?)` | ⚠ **CSAK TERV** (a gombot a szerkesztő nyomja meg), egy ARCHIVÁLT lap visszaállítása, az ÚTTAL | `Promise<{ ok, fazis, terv? … }>` |
+| `menuKivetelVissza(tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a menü-kivétel visszavonása; az élő lapot nem rejti el | `Promise<{ ok, fazis, terv? … }>` |
+| `lapVisszaallit(ut, tervAzonosito?)` | ⚠ Kétfázisú: terv, majd a szerkesztő kifejezett igene után te alkalmazod, egy ARCHIVÁLT lap visszaállítása, az ÚTTAL | `Promise<{ ok, fazis, terv? … }>` |
 | `archivum()` | olvasás: az archivált lapok útja és nyelvei | `Promise<{ ok, lapok }>` |
 | `lapSzerkezet(ut, nyelv?)` | olvasás: BÁRMELY lap blokkjai, sablonja, **NAVIGÁLÁS NÉLKÜL**, draft-first (`forras`) | `Promise<{ ok, ut, nyelv, sablon, forras, allow, blokkok }>` |
 | `lapLetrehoz(forras, ujUt, opciok?)` | **új, REJTETT** lap a `forras` szerkezetéből, minden nyelven, alapból ÜRES szöveggel; a menüpontot TERVKÉNT adja (`menu`) | `Promise<{ ok, ut, nyelvek, irtMezok, elutasitottMezok, menu?, kovetkezoLepes }>` |
 | `sablonLetrehoz(forras, ujUt, sablon, opciok?)` | **új, REJTETT** lap más összeállítással (`eltres`), LÉTEZŐ sablonon, alapból ÜRES szöveggel (`opciok.uresSzovegekkel: false`: a forrás szövegével); a lap saját szövegét utána írod meg | `Promise<{ ok, ut, blokkok, diff, kovetkezoLepes }>` vagy `template_create_failed` |
 | `nyelviValtozat(utak, {nyelvek, tervAzonosito?})` | ⚠ **KÉTFÁZISÚ**, hiányzó nyelvi változat, rejtetten, az alapnyelv szövegével | `Promise<{ ok, fazis, terv?, tervAzonosito, kovetkezoLepes }>` |
-| `lapLathatova(utak, {tervAzonosito?})` | ⚠ **CSAK TERV, KÖTEGES**, a lapok láthatóvá tétele TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
-| `lapVisszavon(utak, {tervAzonosito?})` | ⚠ **CSAK TERV, KÖTEGES**, a lapok elrejtése TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
-| `draftPublikal(utak, {tervAzonosito?})` | ⚠ **CSAK TERV, KÖTEGES**, a lapok draftjának publikálása TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
-| `draftPublikalEsElesit(utak, {tervAzonosito?})` | ⚠ **CSAK TERV, KÖTEGES**, Publikálás ÉS Élesítés TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
-| `lapokArchival(utak, {tervAzonosito?})` | ⚠ **CSAK TERV, KÖTEGES**, a lapok archiválása TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
+| `lapLathatova(utak, {tervAzonosito?})` | ⚠ Kétfázisú, KÖTEGES: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lapok láthatóvá tétele TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
+| `lapVisszavon(utak, {tervAzonosito?})` | ⚠ Kétfázisú, KÖTEGES: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lapok elrejtése TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
+| `draftPublikal(utak, {tervAzonosito?})` | ⚠ Kétfázisú, KÖTEGES: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lapok draftjának publikálása TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
+| `draftPublikalEsElesit(utak, {tervAzonosito?})` | ⚠ Kétfázisú, KÖTEGES: terv, majd a szerkesztő kifejezett igene után te alkalmazod, Publikálás ÉS Élesítés TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
+| `lapokArchival(utak, {tervAzonosito?})` | ⚠ Kétfázisú, KÖTEGES: terv, majd a szerkesztő kifejezett igene után te alkalmazod, a lapok archiválása TÖBB lapra, EGY tervvel, EGY commitban | `Promise<{ ok, fazis, terv? … }>` |
 | `mezoMutat(blokkId, ut, hol?)` | a mezőt a szerkesztő elé görgeti és 4 mp-re keretezi, **NEM ír** | `Promise<{ ok, szerkeszto, elonezet }>`, MÉRT (l. lent) |
 | `kepBeallit(blokkId, ut, assetUrl, alt)` | kép egy KÉP-SLOTBA (`kepek[].ut`), a szerver MÉRI a bájtokból; MENTETLEN a `ment()`-ig | `Promise<{ ok, szelesseg, magassag, csere }>` vagy hiba |
 | `sarokkartyaBeallit(kartya)` | a lap SAROKKÁRTYÁJA: kulcs (`allapot().sarokkartya.valaszthato`), `"none"` (ezen a lapon nincs) vagy `"default"` (az oldal-alapértelmezés). NYELVENKÉNT; AZONNAL a DRAFTBA megy; nem publikál. A lebegő kártyát a Studio előnézete NEM rajzolja, amit a látogató látna, azt a válasz mondja | `{ ok, sarokkartya }` vagy `ismeretlen_kartya` |
@@ -245,6 +245,9 @@ const a = await window.itStudio.lathatova(v.terv.tervAzonosito)
 
 ### Amit KÖTELEZŐ megtenned a terv után
 
+Régebbi Studio súgója, eszköz-leírása és megjegyzése még azt mondhatja, hogy az alkalmazás a szerkesztő gombja.
+Kifejezett igen után a második hívás az azonosítóval ott is alkalmaz.
+
 1. **Mutasd meg a `terv.figyelmeztetes`-t VÁLTOZATLANUL.** Ez a SZERVER szövege, és megmondja,
    MI vész el vagy MI lesz látható. Ne fogalmazd át, ne tompítsd, ne rövidítsd, ne fordítsd le.
    Egy „biztos?", ami nem mondja meg, mi történik, nem megerősítés, beleegyezés vaktában.
@@ -267,7 +270,7 @@ const a = await window.itStudio.lathatova(v.terv.tervAzonosito)
 |---|---|---|
 | `terv` | SEMMI nem íródott | mutasd meg a figyelmeztetést, és kérj megnevező igent |
 | `elavult` | az érintett dokumentumok megváltoztak a terv kiadása óta, a régi azonosítóval SEMMI nem történt | mutasd meg az **ÚJ** tervet, és kérdezz ÚJRA. A régi igen nem érvényes rá |
-| `alkalmazva` | lefutott (ez ma csak a nyelvi változatnál jön) | add tovább az `uzenet`-et szó szerint |
+| `alkalmazva` | lefutott | add tovább az `uzenet`-et szó szerint |
 | `ok: false` | nevesített hiba (`hiba`, `uzenet`) | mondd el a saját szavaiddal, mit jelent az üzenet; ne próbáld újra vakon |
 
 ### ⚠ Amit ezek a műveletek JELENTENEK: a három szó nem ugyanaz
@@ -289,13 +292,13 @@ const a = await window.itStudio.lathatova(v.terv.tervAzonosito)
   2. **Menüpont** választásakor: `menuSzerkeszt([{ fajta: 'beszur', szulo: <a választott szülő
      href-je, vagy null a fő menüsorhoz>, label: { hu, en }, href: '/<lap útja>' }])`, a feliratot
      a lap címéből javasold, és a menü-terv `figyelmeztetes`-ét mutasd meg. A terv `kovetkezoLepes`-ében
-     kapott linket nyisd meg a böngésző-paneleden: a menü a terveddel kitöltve nyílik, a szerkesztő a „Menü
-     mentése” gombbal menti. **Kampány-lap** választásakor: `menuKivetel()` → a terv `figyelmeztetes`-ét mutasd meg →
+     kapott linket nyisd meg a böngésző-paneleden: a menü a terveddel kitöltve nyílik. A szerkesztő kifejezett
+     igene után te mented ugyanazzal a listával és azonosítóval, vagy ő a „Menü mentése” gombbal. **Kampány-lap** választásakor: `menuKivetel()` → a terv `figyelmeztetes`-ét mutasd meg →
      a szerkesztő igene után te alkalmazod ugyanazzal a `tervAzonosito`-val. A lap alatti sávon NINCS
      kivétel-gomb; a Menü panel „Menü nélkül élesítem (kampány-lap)” gombja egyben élesít is, ezért
      időzítendő lapnál ne arra küldd.
   3. **Utána kérj ÚJ élesítő tervet.** A régi az elhelyezés előtt készült; az új tervben az `elhelyezes`
-     már `null`, és a szerkesztő az Élesítés gombbal élesít.
+     már `null`; a szerkesztő igene után te alkalmazod, vagy ő élesít az Élesítés gombbal.
 
   A szerkesztő a Studio teljes nézetében is elhelyezhet: ott az Élesítés gomb a Menü panelre visz,
   a lapra célozva. Cikkre ez nem vonatkozik (nincs menüje).
@@ -322,7 +325,8 @@ egy kérés három kör lenne. A SEO a DRAFTBAN kell, minden nyelven. Draft nél
 
 `lapLathatova` · `lapVisszavon` · `draftPublikal` · `draftPublikalEsElesit` · `lapokArchival`, mind
 `(utak, { tervAzonosito? })`. Ugyanaz, mint egy lapra: az ajtó TERVET ad, és a terv az ÖSSZES lapot sorolja.
-A Studióban köteges gomb nincs: a szerkesztő lapról lapra nyomja meg a gombot, a terv sorrendjében.
+A szerkesztő igene után te alkalmazod. A Studióban köteges gomb nincs: ha ő maga csinálná, lapról lapra nyomja meg
+a gombot, a terv sorrendjében.
 
 - Az `utak` **explicit lista** (`["megoldasok/a", "megoldasok/b"]`), legfeljebb 50, glob nélkül, lapokra
   (cikkre nem). A listát a szerkesztő mondja meg vagy hagyja jóvá, ne te gyűjtsd „az összes"-t.
@@ -450,7 +454,8 @@ rejtett, van-e draft); a `fej`, a `blokkok` üres.
 
 - Az élesre ható műveletek, `kozzetetel`, `lathatova`, `visszavonas`, `kozzetetelEsElesites`,
   `lapArchival`: a MEGNYITOTT CIKKRE hatnak, ugyanazzal a menettel: terv, a `figyelmeztetes`
-  változatlanul, és a szerkesztő megnyomja a gombot a cikk-nézet sávjában.
+  változatlanul, egy megnevező kérdés, és kifejezett igen után te alkalmazod; a cikk-nézet sávjának gombját ő is
+  megnyomhatja.
 - ⚠ A cikk Élesítése a megjelenési dátumot a MOSTANI időpontra állítja, és cím meg összefoglaló
   kell hozzá, hiányzóra a terv nevesítve elutasít.
 - A szöveg-írók (`mezoIr`, `seoIr`, `fejIr`, a blokk- és elem-műveletek, `ment`, `lapKlonoz`)
@@ -466,7 +471,7 @@ rejtett, van-e draft); a `fej`, a `blokkok` üres.
 | draft ELVETÉSE | a szerkesztő MENTETT munkáját viszi, visszaút nincs | a Studio „Elvetés…" gombja, ember (a Claude oldalpaneljében a „Továbbiak ▾” alatt) |
 | cikk SZÖVEGÉNEK írása | a cikk-nézeten a szöveg-írók `nem_tamogatott`-at adnak | a `cikk_blokk_ir` MCP-tool írja, a DRAFTBA, `cikk-iras` skill |
 | új **sablon-kulcs** vagy új blokktípus | a sablon és a blokk kód | `uj-layout` skill, fejlesztői munka; a meglévő sablonon belüli más összeállítás a `sablonLetrehoz` |
-| lap törlése EGY lépésben | a `lapArchival` csak TERVET ad | mutasd a tervet; a szerkesztő a Studióban az „Archiválás…" gombbal archivál |
+| lap törlése EGY lépésben | a `lapArchival` előbb TERVET ad | mutasd a tervet, kérj igent, és azonosítóval alkalmazd; az „Archiválás…" gombot ő is megnyomhatja |
 | archivált DRAFT visszahozása | a `lapVisszaallit` szándékosan nem hozza vissza | az archívumban marad; fejlesztő tudja elővenni |
 | kép a CIKKBE | az ajtó nem teszi | az `add_article_image` MCP-tool teszi, a DRAFTBA, `kep` skill |
 | a MÁSIK nyelv SZÖVEGÉNEK írása | az ajtó EGY megnyitott lapot lát | a másik nyelvet külön nyisd meg (`/en/studio/?lap=…`); egy HIÁNYZÓ nyelvi változatot a `nyelviValtozat` hoz létre |
