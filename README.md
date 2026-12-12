@@ -24,16 +24,16 @@ This repository is published from each product's release step; do not edit it by
 
 © 2026 ITLine Kft. Licence: [LICENSE](LICENSE) for the marketplace; each module has its own in its folder.
 
-## Nyílt forráskód, ingyen; segítünk, ha kéred
+## Ingyen; segítünk, ha kéred
 
-Ez a piactér és a moduljai nyílt forráskódúak (a piactér Apache-2.0, minden modulé a saját mappájának LICENSE fájlja szerint): ingyen letöltheted, használhatod, viheted.
+A piactér Apache-2.0, minden modul a saját mappájának LICENSE fájlja alatt áll: ingyen letöltheted, használhatod, viheted. A Kereső forrása még nem publikus, a mappájában csak a lefordított program van.
 Ha segítség kell, fizetősen vállaljuk: beüzemelés, testreszabás, a cégedre készített modul, betanítás:
 [itline.hu](https://www.itline.hu/).
 A Claude-pluginhoz fizetős Claude-előfizetés kell (Pro, Max, Team vagy magasabb).
 
-## Open source and free; paid help if you want it
+## Free; paid help if you want it
 
-This marketplace and its modules are open source (the marketplace is Apache-2.0, each module as the LICENSE in its folder says): free to download, use and take with you.
+The marketplace is Apache-2.0, each module is under the LICENSE in its own folder: free to download, use and take with you. The Kereső (search) module's source is not public yet; its folder holds only the built program.
 We offer paid help: setup, customisation, a module built for your firm, training:
 [itline.hu](https://www.itline.hu/).
 The Claude plugin needs a paid Claude plan (Pro, Max, Team or higher).
