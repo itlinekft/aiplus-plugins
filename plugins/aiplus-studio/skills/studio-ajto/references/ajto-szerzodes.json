@@ -48,7 +48,7 @@
     {
       "nev": "blokkFelvesz",
       "alairas": "blokkFelvesz(tipus)",
-      "leiras": "Új blokk a lap végére, üres szövegekkel és kép nélkül. Csak a `felvehetoTipusok` elemei. Élesítés előtt töltsd ki, vagy töröld.",
+      "leiras": "Új blokk a lap végére, üres szövegekkel és kép nélkül (az oldal saját típusa, ha mintát ad, a minta szövegeivel). Csak a `felvehetoTipusok` elemei. Élesítés előtt töltsd ki, vagy töröld.",
       "sugoban": true
     },
     {

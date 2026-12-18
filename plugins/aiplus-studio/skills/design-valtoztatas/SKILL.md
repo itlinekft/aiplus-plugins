@@ -13,7 +13,7 @@ description: „Legyen más a szín, a betű, az elrendezés.” Mi szerkeszthet
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
-> **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
+> **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, skill, mező és hibakód nevét, illetve belső szakszavakat („bérlő”, „ajtó”, „draft”) nem mondasz: közérthető magyarul mondod el, mit jelent („piszkozat”, „az oldal”).
 > **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
@@ -44,6 +44,8 @@ design-kör, és vezesd végig rajta.
   egyformák a kártyák” vagy „komolyabb, sötétebb színeket szeretnék”.
 
 ## A design-kör, lépésenként
+
+⚠ **Mielőtt bármelyik feltöltő vagy elemző eszközt hívnád, nézd meg a `studio_allapot` válaszának `deploymentMode` mezőjét.** Ha az értéke `self-hosted` (saját telepítésű oldal), a lenti „Saját telepítésű oldalon” menetet kövesd, ne a 3–6. lépést: ne hívd a `create_design_upload`, az `analyze_design` vagy a `start_design_job` eszközt, ne említs üzemeltetői szervert, és ne sorolj belső skillneveket.
 
 1. **A mostani design:** `get_design` verziószám nélkül felsorolja a tárolt verziókat. Egy verzióval
    visszaadja a `DESIGN.md`-t, az átadási jegyzetet és a lapokat szövegként.
@@ -198,17 +200,21 @@ bármelyik hibakódnál látod: ilyenkor is azt mondd el, mi történt, és ajá
 
 ## Saját telepítésű oldalon
 
-Saját telepítésű Studión nincs design-szolgáltatás, ezért ott az `analyze_design` és a `start_design_job` azt
-válaszolja, hogy a kinézetet a Claude Code építi be. Ez nem hiba, és újraindítani sem kell. Mondd el a szerkesztőnek
-a válasz `nextStep` mondatát: nyissa meg az oldal mappáját a Claude Code-ban, és írja be: „Építsd be az új dizájnt”.
-A tervet a Claude Designból fájlként (Export) vagy a linkjével viszi oda. A beépítést ott a mappa saját lépéssora
-vezeti: a szövegek piszkozatba kerülnek, és élesre csak a szerkesztő igenje után megy bármi. Ebben a beszélgetésben
-a kinézethez ilyenkor nem nyúlsz, a tartalmat viszont ugyanúgy szerkesztheted. Ezt az utat még nem próbáltuk végig.
+Saját telepítésű oldalon (`studio_allapot` `deploymentMode: "self-hosted"`, vagy ha a szerver `not_configured` választ ad azzal, hogy a kinézetet a Claude Code építi be) nincs üzemeltetői design-munkás. Ez nem hiba, ne említs hiányzó szervert vagy belső skillnevet, és ne próbáld a `create_design_upload`, `analyze_design` vagy `start_design_job` eszközöket.
+
+A tervet itt, a beszélgetésben elkészítheted Claude Design artifactként. Ha a szerkesztő be akarja építeni az oldalába, add meg neki ezt a három lépést:
+
+1. A Claude Designben mentse ki a tervet önálló HTML-fájlként (Export as standalone HTML).
+2. A Claude Desktopban váltson a **Code** fülre, és nyissa meg az oldal mappáját.
+3. Írja be: „Építsd be az új dizájnt”, és adja meg a kimentett fájl helyét.
+
+A beépítés helyi előnézetet készít, összeveti a mostani oldallal, a szövegeket piszkozatba teszi, és az élő oldal csak a szerkesztő külön igene után változik. Ebben a beszélgetésben a kinézethez nem nyúlsz, a lapok tartalmát viszont ugyanúgy szerkesztheted.
 
 ## A design Claude-ban készül, artifactként
 
 Az önálló Claude Design december 14-én bezár, utána a weboldal terve Claude-ban készül, artifactként. A tervezés
-munkarendje a `tervezesi-brief` skillben van; ezt a sorrendet kövesd. Ha a szerkesztő másik weboldalt
+munkarendje a `tervezesi-brief` skillben van; ezt a sorrendet kövesd. Itt is minden sorod a szerkesztő nyelvén
+szól, a lépések közötti állapotsor is, skill- és eszköznév nélkül: „Most feltöltöm a tervet a Studióba.” Ha a szerkesztő másik weboldalt
 mutat példának, a rajzolás előtt a `tervezesi-brief` skill `example-sites.md` menete jön.
 
 1. **Először az arculat.** Készíts a cégnek egy Design System artifactot a logóval, a színekkel, a betűpárral és a hangnemmel. Ha már van ilyen, azt használd, és a `marka` skill szerint vidd be a Studióba.

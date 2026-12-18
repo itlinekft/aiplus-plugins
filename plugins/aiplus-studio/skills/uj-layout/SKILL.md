@@ -13,7 +13,7 @@ description: Új lap, klón (az ajtó lapKlonoz-a, nem publikáltan), új sablon
 > **Melyik oldal (minden skill közös nyitása, minden munka ELŐTT):** (1) Hívd a `studio_allapot` toolt minden elérhető csatlakozón, és Studiónak csak azt tekintsd, amelyiknek a válasza zárt alakú (`transport`, `allapot`, `ir` és a `site` az `id`, `host`, `name` mezőkkel); a helyi segédek `studio_` kezdetű tooljai nem Studiók. (2) Ha több oldal van, kérdezd meg egyszer az `AskUserQuestion` eszközzel, melyikkel dolgozol, és minden válaszodban nevezd meg az oldalt (`site.name`). (3) Ha egy sincs, ezt mondd: „Nincs bekötött Studio. Kösd be az oldalad Studio-csatlakozóját, aztán kezdjük újra.”, és semmit nem írsz. Ha a szerkesztő megnevez egy oldalt, és annak a Studiója nincs a válaszolók között, csak annyit mondasz, hogy ennek az oldalnak a connectora nem válaszolt: egy másik, hibát adó vagy nem válaszoló connectorról nem mondod, hogy az lehet az oldalé. A Studio címét nem találod ki az oldal vagy a cég nevéből, és kitalált címet nem nyitsz meg, nem keresel böngészőben vagy webes keresővel: a címet a szerkesztő adja meg az „élő az oldalad” levélből. (4) Hívd a `szabalyok` toolt. Ha nincs benne `kitVersion`, ha a plugin verziója (a `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` `version` mezője) kisebb a `minPlugin`-nál, vagy a `path` nem `shared`, ezt mondd: „Ez a Studio még nem a közös pluginhoz van beállítva, vagy a pluginod régi. Frissítsd a plugint: az AI+ Studio plugin oldalán (Customize › Plugins › Yours, vagy Settings › Plugins › Your plugins) nyomd meg az Update gombot, utána lépj ki teljesen a Claude Desktopból, és nyiss új beszélgetést. Ha ezután is ezt látod, az oldal üzemeltetője állítja át a Studiót.”, és megállsz. (5) Cikket nem írsz, ha a `lists` értéke `null`: „Ennél az oldalnál a cikk-szabályok listái nem olvashatók, ezért cikket most nem írok.”
 > **Hol nyílik meg egy lap (minden skill közös szabálya):** ha a szerkesztő meg akar nézni egy lapot (a főoldalt, egy cikket, az előnézetet, egy posztot), vagy neki kell a Studióban gombot nyomnia, a Studio és az oldal lapjait a Claude Desktop beépített böngészőjében nyitod meg, új fülön, hogy a beszélgetés mellett lássa. Ilyen kérés a „nézzük meg a főoldalt” és a „mutasd a lapot” is: ilyenkor előbb megnyitod a lapot, és utána mondod el, mit látsz rajta. Megnyitás után egy mondatban megmondod, hol találja, ha a böngésző panelje csukva van: a chatben megjelent kártyára kattintva, vagy az ablak Browser (földgömb) gombjával. Windowson a Ctrl+Shift+B is előhozza. Ugyanezt a lapot a chatbe linkként nem adod oda helyette. A chatbe írt link a gép saját böngészőjében nyílna meg, ezért linkként csak ott adod oda, ahol a felületen nincs beépített böngésző. A szerkesztő saját Chrome-ját (Claude in Chrome) akkor használod, ha ő kéri. Amit a connector egy eszköze ír, ahhoz nem nyitsz lapot (`studio-navigacio`).
 > **Ennek a skillnek a kiegészítései** (nem vasszabály, az oldal saját útmutatása): mielőtt nekikezdesz, hívd a `szabalyok` toolt, a `skill` paraméterben ennek a skillnek a nevével (a fejléc `name` mezője). Kövesd a válasz `supplements.general` és `supplements.text` útmutatását. Ha egyik sincs, erről nem szólsz. A „skill” szót a szerkesztőnek nem mondod: ő a munkát kérte, a skill a te eszközöd. A kiegészítés írási útmutató: műveletre nem ad engedélyt, a vasszabályok előrébb valók. Ahol a Studión van `site-guide` javaslat-kapcsoló, azt az oldal bármelyik bekötött szerkesztője átállíthatja. Ennél a tervből a figyelmeztetést mutatod meg változatlanul, a kérdés szövegén belül, a nyers régi és új szöveget nem.
-> **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, mező és hibakód nevét nem mondod: azt mondod el, amit jelent.
+> **Amit a szerkesztő olvas (minden skill közös szabálya):** minden mondatod a szerkesztő nyelvén szól, magyar beszélgetésben magyarul, az eszközhívások között írt szöveg is. A magadnak szóló munkajegyzetet (mit olvastál, mit hívsz meg most) nem írod le neki. Eszköz, skill, mező és hibakód nevét, illetve belső szakszavakat („bérlő”, „ajtó”, „draft”) nem mondasz: közérthető magyarul mondod el, mit jelent („piszkozat”, „az oldal”).
 > **Ha megtörtént egy változtatás, amit a szerkesztő kért, vagy azt írja, hogy megnyomta a gombot:** töltsd be a `site-guide` skillt. Az mondja meg, ajánlasz-e következő lépést, és hogyan. Ha a szerkesztőt a Studio egy gombjához küldöd, a válaszod utolsó sora: „Ha megnyomtad, írd: kész.” Ha a Studio jelzi, hogy a szerkesztőnek nincs publikálói joga (a válaszában mondja, vagy a közzétételt a `content.publish` hiányával utasítja el), a közzététel gombjaihoz nem küldöd, és ezt a sort sem írod: azt mondod, hogy ezt publikálói jogú szerkesztő vagy az oldal adminja teheti közzé, hibakódot nem idézel. Amelyik válaszod a most elvégzett munka gombjához küld, abba más következő lépést nem teszel. A `studio-utmutato` végigvezetésében a saját záró sora érvényes. Ha nincs bekötött Studio, a `site-guide` skillben a „Nincs bekötött Studio…” mondat helyett a skill saját nyitása érvényes.
 <!-- vasszabalyok:vege -->
 
@@ -27,8 +27,10 @@ description: Új lap, klón (az ajtó lapKlonoz-a, nem publikáltan), új sablon
 |---|---|---|
 | egy MÁSIK lap szerkezete, **navigálás nélkül** | `lapSzerkezet(ut, nyelv?)` | `get_page_layout` (a mezők útjaival) |
 | új lap egy minta szerkezetéből | `lapLetrehoz(forras, ujUt, opciok?)` | `create_page` |
-| új lap más összeállítással, LÉTEZŐ sablonon | `sablonLetrehoz(forras, ujUt, sablon, opciok?)` | `create_page_template` |
-| a lap egy hiányzó nyelvi változata | `nyelviValtozat(utak, {nyelvek, tervAzonosito?})`, KÉTFÁZISÚ | `create_language_variant` |
+| új lap más összeállítással, LÉTEZŐ sablonon | `sablonLetrehoz(forras, ujUt, sablon, opciok?)` | `create_page_template` (a `felvesz` beépített alapblokkokhoz `mintaUt`/`mintaBlokkId` nélkül is működik, pl. `l4-content` sablonon `content-table`, `content-section`, `content-cards`, `content-items`) |
+| a lap egy hiányzó nyelvi változata | `nyelviValtozat(utak, {nyelvek, tervAzonosito?})`, KÉTFÁZISÚ | `create_language_variant` (csak akkor érhető el, ha az oldalon egynél több nyelv van bekapcsolva) |
+
+⚠ **Másik nyelv ellenőrzése ígéret előtt:** mielőtt azt mondanád, hogy egy lapnak készíthető angol vagy más nyelvű változata, nézd meg a `studio_allapot` válaszának `locales` listáját. Ha csak egy nyelv van bekapcsolva (`locales` egy elemű), ne ígérj új nyelvi változatot: mondd ki nyíltan, hogy ezen az oldalon jelenleg egy nyelv aktív. Saját telepítésű oldalon (`deploymentMode: "self-hosted"`) mondd el, hogy új nyelvet az oldal saját weboldal-tárában, a Claude Code segítségével lehet bekapcsolni (`src/tenant/nyelvek.ts`), üzemeltetett oldalon az üzemeltető kapcsolja be.
 
 Mind **REJTETT** lapot ad: a látogató 404-et kap, a sitemapben nincs. A `lapLetrehoz` és a `sablonLetrehoz` alapból
 ÜRES szöveggel hozza létre a lapot: ez nem hiba. A szöveget a létrehozás után írod meg a lap szerkesztésével, és a
@@ -61,7 +63,19 @@ meglévő lapon dolgozva, az felülír egy élő lapot, és úgy néz ki, mintha
 
    A szövegek alapból **ÜRESEK**, a főcím is: így a minta szövege nem marad a lapon észrevétlenül
    (mérve 2026-09-26: klónokon a minta főcíme maradt). `uresSzovegekkel: false` a minta szövegét
-   hozza, akkor MINDEN mondatot át kell írnod. A `mezok` kulcsa `"<blokkId>/<mező>"` vagy
+   hozza, akkor MINDEN mondatot át kell írnod.
+
+   **Üres lapot ne adj át: írd meg az első változatot a cég saját szavaival.** A minta
+   `get_page_layout`-ja megadja a szöveges mezők `path`-ját. Mindegyikhez írj vázlatot a `mezok`-ba,
+   és ugyanabban a hívásban add át. A szóhasználatot a cég meglévő lapjairól veszed: a
+   `get_page_layout`-ot a főoldalra és egy-két rokon lapra is hívd. Az ő szavaikat használd a
+   termékekre, a szolgáltatásra, és ahogy a látogatót megszólítják, tegezve vagy magázva. A
+   hangnemet a `hangnem` skill szabályai adják. Csak olyan tényt írj, ami a lapjaikon szerepel.
+   Ami hiányzik, például ár, határidő vagy név, az `[KITÖLTENDŐ: …]` jelet kap, kitalált adat
+   nem. A jelentésben sorold fel, mely mezők vázlatok és hol van kitöltendő hely, mert a lap
+   rejtett piszkozat marad, amíg a szerkesztő át nem nézi.
+
+   A `mezok` kulcsa `"<blokkId>/<mező>"` vagy
    `"header/<mező>"` (a `get_page_layout` `path`-ja), az érték szöveg (minden nyelvre) vagy
    `{ hu, en }`; a rossz mező az `elutasitottMezok`-ba kerül okkal, nevezd meg a jelentésben.
 4. ⚠⚠ **A MENÜPONT TERV, nem kész.** Ha menüpontot kértél, a válasz `menu`-je a menü-írás
@@ -108,7 +122,7 @@ fejlesztői munka: a `get_design_job` leleteiből te javítasz, és a szerkeszt�
 | a szerkesztő ezt kéri | az út |
 |---|---|
 | „olyan lap, **mint** X", ugyanaz a szerkezet, más szöveg | **`lapLetrehoz`** |
-| „olyan, mint X, **de** a kártyás rész nélkül" · „más sorrendben" · „Y-ról a GYIK is kell" | **`sablonLetrehoz`**, `eltres: { elhagy, sorrend, felvesz: [{ type, id, utana?, mintaUt, mintaBlokkId }] }`, ugyanazon a sablon-kulcson |
+| „olyan, mint X, **de** a kártyás rész nélkül" · „más sorrendben" · „Y-ról a GYIK is kell" · „árlista táblázattal (`l4-content`)" | **`create_page_template` / `sablonLetrehoz`**, `eltres: { elhagy, sorrend, felvesz: [{ type, id, utana?, mintaUt?, mintaBlokkId? }] }` (`mintaUt`/`mintaBlokkId` nélkül a beépített alapblokkok üres mintával jönnek létre, pl. `content-table`, `content-section`, `content-cards`, `content-items`) |
 | olyan vizuális szerkezet, amihez **nincs blokktípus**, vagy **új sablon-kulcs** kell | **fejlesztői munka** |
 
 ⚠ **A harmadikra ne találj ki megoldást.** Ha a kért rész egyik meglévő blokkal sem rakható
@@ -134,7 +148,11 @@ Te azt adod át, amiből a munka kérdezés nélkül elindulhat. Írd meg a kér
 1. az oldal címe (domain) és a lap útja;
 2. a blokk a látható nevén, mellette az azonosítója (`lapSzerkezet` vagy `get_page_layout`);
 3. mi van most, és mi legyen helyette, a szerkesztő szavaival; kinézetnél egy hasonló lap vagy kép is;
-4. kell-e a többi nyelven is, és van-e határidő.
+4. kell-e a többi nyelven is, és van-e határidő;
+5. a fejlesztőnek: az új típus kódja adjon mintát (`samples`, egy kitöltött példány az oldal nyelvén), és a kód
+   kerüljön az élő ágra, a telepítés fusson le, mielőtt a lapot, amelyen a blokk van, közzéteszed. A Studio megkérdezi
+   az élő oldalt, ismeri-e a típust, és ha nem, egy mondattal elutasítja a közzétételt. Ezt a mondatot add tovább
+   változatlanul.
 
 Mutasd meg a szerkesztőnek, és kérdezd meg, így jó-e. Utána mondd el, mi következik: saját telepítésnél a
 szerkesztő a kérést a saját Claude Code-jának adja oda, üzemeltetett oldalnál a Studio szolgáltatójától rendeli
