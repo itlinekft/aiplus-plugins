@@ -7,6 +7,7 @@
   "plugins": [
     {
       "name": "aiplus",
+      "displayName": "AI+ Meeting Asszisztens",
       "source": "./plugins/aiplus",
       "version": "0.4.86",
       "description": "AI+ Meeting Asszisztens: élő meeting asszisztens a Claude Desktopban. A gépedre külön telepített AI+ motorral dolgozik, amely egyelőre nem tölthető le nyilvánosan: meghívott tesztelőknek adjuk, kérj hozzáférést (https://www.itline.hu/kapcsolat). A skillek elindítják és követik a meetinget, és ellenőrzik a működést. English: AI+ Meeting Asszisztens: the live meeting assistant in Claude Desktop. It works with the AI+ engine, installed separately; it has no public download yet, ask for access (https://www.itline.hu/kapcsolat). The skills start and follow a meeting and check that everything works."
