@@ -5,12 +5,12 @@ allowed-tools: mcp__aiplus__meeting_status, mcp__aiplus__meeting_doctor, mcp__ai
 ---
 
 <!-- aiplus:block:start -->
-> **AI+ Meeting Assistant plugin 0.4.77** · tool contract 41. If the user asks which version you are on, answer with this line.
+> **AI+ Meeting Assistant plugin 0.4.86** · tool contract 41. If the user asks which version you are on, answer with this line.
 >
 > **Before anything else, call `meeting_status`.**
-> - **The tool does not exist** → engine not installed on this computer or Claude Desktop not restarted. Say one sentence and stop (except in the `start` skill, which continues below with surface-appropriate setup guidance): „Az AI+ Meeting Asszisztens motorja nincs telepítve ezen a gépen: töltsd le a nyilvános letöltési oldalról (https://github.com/itlinekft/aiplus-meeting-assistant/releases; belépés nem kell), telepítsd, aztán indítsd újra teljesen a Claude Desktopot.” / “The AI+ Meeting Assistant engine is not installed on this computer: download it from the public download page (https://github.com/itlinekft/aiplus-meeting-assistant/releases; no sign-in), install it, then restart Claude Desktop completely.” A cloud Cowork task cannot reach the local engine; tell the user it needs a local task.
+> - **The tool does not exist** → engine not installed on this computer or Claude Desktop not restarted. Say one sentence and stop (except in the `start` skill, which continues below with surface-appropriate setup guidance): „Az AI+ Meeting Asszisztens motorja nincs telepítve ezen a gépen: még nincs nyilvános letöltés, kérj hozzáférést itt: https://www.itline.hu/kapcsolat; telepítés után indítsd újra teljesen a Claude Desktopot.” / “The AI+ Meeting Assistant engine is not installed on this computer: there is no public download yet, ask for access at https://www.itline.hu/kapcsolat; after installing it, restart Claude Desktop completely.” A cloud Cowork task cannot reach the local engine; tell the user it needs a local task.
 > - **`{refused: {code}, message}`** (`linked`, `linkedInside`, `unreadable`) → pass `message` on as is and stop until the user fixes it (`meeting_help` with the code finds the fix).
-> - **`contractVersion` != 41** → higher: update `aiplus` in Customize › Plugins (AI+ marketplace); lower: update the engine from https://github.com/itlinekft/aiplus-meeting-assistant/releases (no sign-in). Say which and stop.
+> - **`contractVersion` != 41** → higher: update `aiplus` in Customize › Plugins (AI+ marketplace); lower: the engine has to be updated, ask for the newer build at https://www.itline.hu/kapcsolat. Say which and stop.
 > - **Otherwise** continue below.
 >
 > **`{refused: {code: "held"}, waiting, started, message}`** → macOS folder wait: pass `message` on and retry only after the user allows it (`started: true`: check `meeting_status` first so nothing runs twice). If `message` names B-32 (timeout), check `meeting_status` and retry once. `worker-failed`: pass `message` on and stop.
@@ -35,25 +35,11 @@ MCP, CLI or tool names.
    - If `contractVersion` does not match, say which side needs the update (as the block above says) and stop.
    - If the tool does not exist (the engine is not installed on this computer, or Claude Desktop has not been restarted
      since installing it), do not stop at one line: give the surface-appropriate setup steps below and then stop.
-     - **Where the download comes from:** always name `https://github.com/itlinekft/aiplus-meeting-assistant/releases`
-       (open source, Apache-2.0, no sign-in needed). Every release ships `SHA256SUMS` and cosign `.sig` files checked
-       against the repository's public key (`releases/keys/aiplus-release.pub`). Never instruct the user to pipe an
-       unpinned latest-release URL directly into a shell.
-     - **On a surface with a local shell (Claude Code or local Cowork):** explain where the release comes from, then
-       show the pinned steps for the user's operating system: pick the current release tag on GitHub Releases, download
-       the OS archive together with `SHA256SUMS` and the matching `.sig`, verify the SHA-256 checksum and signature,
-       unpack it, and run `aiplus-meeting-assistant setup` (or download that pinned release's `install.sh` /
-       `install.ps1` after verifying its SHA-256 against `SHA256SUMS` and run it). Ask the user for explicit
-       confirmation before running any command on their machine, and remind them to restart Claude completely once
-       setup finishes.
-     - **On a surface without a local shell (Claude Desktop Chat) or in a cloud Cowork task:** state plainly in the
-       user's language that Chat cannot run local commands on their computer (and a cloud Cowork task cannot reach the
-       local engine; a local task or local Claude Desktop Chat is needed). Tell them to open
-       `https://github.com/itlinekft/aiplus-meeting-assistant/releases` (no sign-in needed), download and run the OS
-       installer for their system when one is published for that release (Windows `.exe` setup, macOS `.dmg`, or
-       Debian/Ubuntu `.deb`), or otherwise open Terminal (macOS/Linux) or PowerShell (Windows) and run the release's
-       pinned installer command listed on the release page. Afterwards, quit Claude Desktop completely (Cmd+Q on macOS;
-       tray icon > Quit on Windows) and start it again.
+     - **No public download yet.** Say in the user's language that the engine is not publicly downloadable for now and
+       is given to invited testers on request at `https://www.itline.hu/kapcsolat` („kérj hozzáférést”). Name no download address and
+       run no install command you have not been given by the user. Someone who already received a build follows the steps
+       that came with it, then quits Claude Desktop completely (Cmd+Q on macOS; tray icon > Quit on Windows) and starts
+       it again. A cloud Cowork task cannot reach the local engine; it needs a local task or Claude Desktop Chat.
 2. If the user reports a problem, call `meeting_doctor` and explain its result in plain words.
 3. Then give the next step in two lines:
    - „Indítsd a meetinget: írd be, hogy »indítsd a meetinget«.” / „Start a meeting: type »start the meeting«.”

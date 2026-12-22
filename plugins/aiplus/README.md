@@ -10,8 +10,7 @@ teszi fel.
 ### Mi kell hozzá
 
 - Claude Desktop, fizetős Claude-előfizetéssel (Pro, Max, Team vagy magasabb).
-- Az AI+ motor a gépeden, a saját telepítőjével: a GitHub Releases letöltési oldalról töltheted le ([github.com/itlinekft/aiplus-meeting-assistant/releases](https://github.com/itlinekft/aiplus-meeting-assistant/releases)), belépés és kulcs nélkül.
-  Linuxra, macOS-re és Windowsra van csomag és telepítő.
+- Az AI+ motor a gépeden. Nyilvános letöltése még nincs: meghívott tesztelőknek, kérésre adjuk ([kérj hozzáférést](https://www.itline.hu/kapcsolat)).
 - A beszédfelismeréshez a telepítési útmutatóban leírt beállítás: Soniox kulcs, vagy igény szerint letölthető, SHA-256-tal ellenőrzött helyi Whisper (`aiplus speech install-whisper` vagy a konzol Beállítások oldalán). A 0.6.0-s kiadástól a motor beépített cosign nyilvános kulccsal ellenőrzi a frissítések aláírását (`aiplus update`).
 
 ### Hová kerül a meeting tartalma
@@ -53,8 +52,7 @@ installer.
 ### What you need
 
 - Claude Desktop, with a paid Claude plan (Pro, Max, Team or higher).
-- The AI+ engine on your computer, from its own installer: download it from GitHub Releases
-  ([github.com/itlinekft/aiplus-meeting-assistant/releases](https://github.com/itlinekft/aiplus-meeting-assistant/releases)), with no sign-in and no key. There are archives and installers for Linux, macOS and Windows.
+- The AI+ engine on your computer. It has no public download yet: invited testers get it on request ([ask for access](https://www.itline.hu/kapcsolat)).
 - The speech-recognition setting described in the install guide: a Soniox key, or optional on-demand SHA-256-verified local Whisper (`aiplus speech install-whisper` or console Settings). From 0.6.0, the engine carries the cosign release public key and verifies update signatures in `aiplus update`.
 
 ### Where the meeting's content goes
