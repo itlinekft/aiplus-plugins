@@ -271,7 +271,7 @@ Kifejezett igen után a második hívás az azonosítóval ott is alkalmaz.
 |---|---|---|
 | `terv` | SEMMI nem íródott | mutasd meg a figyelmeztetést, és kérj megnevező igent |
 | `elavult` | az érintett dokumentumok megváltoztak a terv kiadása óta, a régi azonosítóval SEMMI nem történt | mutasd meg az **ÚJ** tervet, és kérdezz ÚJRA. A régi igen nem érvényes rá |
-| `alkalmazva` | lefutott | add tovább az `uzenet`-et szó szerint |
+| `alkalmazva` | lefutott. Ha a `verzio` `null`, semmi nem íródott, mert a kérés semmin nem változtat. A menünél ez már az első hívásra jöhet. | add tovább az `uzenet`-et szó szerint. Ha a `verzio` `null`, csak az `uzenet` mondatát mondd, mező- és eszköznév nélkül. Igent ne kérj, és ugyanezzel a kéréssel ne hívd újra. |
 | `ok: false` | nevesített hiba (`hiba`, `uzenet`) | mondd el a saját szavaiddal, mit jelent az üzenet; ne próbáld újra vakon |
 
 ### ⚠ Amit ezek a műveletek JELENTENEK: a három szó nem ugyanaz
@@ -378,10 +378,12 @@ const m = await window.itStudio.menuSzerkeszt(muveletek, { tervAzonosito: v.terv
   (`'Megoldások > Gyártószoftver'`) vagy `{ hu, en }`. A címezhető szülőket a
   `get_site_structure` `menu.insertTargets`-e sorolja, onnan vedd, ne találd ki.
 - A terv a mostani menüről készül. Ha a szerkesztő közben máshol is szerkesztette a menüt, kérj új tervet.
+- Ha a kérés után a menü ugyanaz, mint most, már az első hívás `alkalmazva`, `verzio: null` választ ad, tervet nem. Semmi nem íródott: csak az `uzenet` mondatát mondd, mező- és eszköznév nélkül, igent ne kérj, és ugyanezzel a kéréssel ne hívd újra.
 - **Nincs draft-réteg:** az alkalmazott menü AZONNAL a látogatóé. Ezt a `figyelmeztetes` is
   kimondja, ne hagyd ki a megmutatásból.
 - **Minden elutasításnak van kiútja:** a válasz `kovetkezoLepes` mezője mondja meg, mit tegyél
-  (pl. `nincs-lap`: előbb a lap jöjjön létre; `gyerekes-torles`: előbb a gyerekek). Add
+  (pl. `nincs-lap`: előbb a lap jöjjön létre; `gyerekes-torles`: ugyanez a törlés `liftChildren: true` mezővel, így az almenüpontok feljebb
+  kerülnek a helyére, és a terv egyetlen igen-kérdése a törlést és az almenüpontokat is megnevezi). Add
   tovább, ne próbálkozz vakon.
 
 ### ⚠ Választható mezők (`ertekek`): és nyelvenként kell írni
