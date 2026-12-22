@@ -1,0 +1,1205 @@
+<!doctype html>
+<!-- The console app page's template (aip-412 D1, D6). scripts/console-app-page.mjs fills the double-braced references and
+     writes plugin/skills/console-app/page.html: edit the sources, never that file. No sentence is written here, and no
+     lifetime: the length of the expiry animation is the reference to CLEAR_AFTER_MS of page-logic.js. -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="aiplus-build" id="aiplus-build" content="0.4.77 7d813c433f96">
+<title>AI+ Meeting Asszisztens</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f4f5f7;
+  --ink: #16181d;
+  --muted: #565d6b;
+  --line: #d5d9e0;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4500;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b;
+    --panel: #1f2229;
+    --ink: #eceef2;
+    --muted: #a9b0bd;
+    --line: #363b45;
+    --accent: #7fb0ff;
+    --accent-ink: #0c1a30;
+    --warn-bg: #3b2f10;
+    --warn-ink: #ffd98a;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f4f5f7;
+  --ink: #16181d;
+  --muted: #565d6b;
+  --line: #d5d9e0;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4500;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171b;
+  --panel: #1f2229;
+  --ink: #eceef2;
+  --muted: #a9b0bd;
+  --line: #363b45;
+  --accent: #7fb0ff;
+  --accent-ink: #0c1a30;
+  --warn-bg: #3b2f10;
+  --warn-ink: #ffd98a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+.app { max-width: 760px; margin: 0 auto; padding: 12px; }
+.header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.title { flex: 1 1 auto; margin: 0; font-size: 17px; }
+.languages, .tabs, .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs, .controls { flex-basis: 100%; }
+button {
+  min-width: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+button[aria-current="page"], button[aria-pressed="true"], .approve {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+button[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+button:focus-visible, .heading:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.floatingNote, .floatingStatus, .compactNote { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 13px; }
+.floatingStatus p { margin: 2px 0; }
+.view.expiry {
+  animation-name: expiry;
+  animation-duration: 90000ms;
+  animation-timing-function: step-end;
+  animation-fill-mode: forwards;
+}
+@keyframes expiry {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+.heading { margin: 14px 0 4px; font-size: 20px; }
+.updated { margin: 0; color: var(--muted); font-size: 13px; }
+.stale { margin: 6px 0; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); }
+.banner { margin: 8px 0; }
+.notice { margin: 4px 0; }
+.fact, .empty { margin: 4px 0; color: var(--muted); }
+.row { padding: 8px 0; border-top: 1px solid var(--line); }
+.row .time, .card .time, .category { margin-right: 8px; color: var(--muted); font-size: 13px; }
+.who { font-weight: 600; }
+.text { margin: 2px 0 0; white-space: pre-wrap; }
+.card, .document { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.cardTitle, .documentTitle { margin: 4px 0; font-size: 16px; }
+.meetingName, .document .time { margin: 2px 0; color: var(--muted); font-size: 13px; }
+.files { margin: 6px 0 0; padding-left: 18px; }
+.footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
+.footnote { margin: 2px 0; }
+.announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compact { padding: 8px; }
+.compact .title { font-size: 14px; }
+.compact .heading { font-size: 16px; }
+.compact .card { font-size: 20px; }
+.compact .cardTitle { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["overlay"]}</script>
+<script>
+(function () {
+"use strict";
+const PAGE_TEXTS = {"hu":{"consoleApp.title":"AI+ Meeting Asszisztens","consoleApp.tab.live":"Élő","consoleApp.tab.cards":"Kártyák","consoleApp.tab.documents":"Dokumentumok","consoleApp.language.hu":"HU","consoleApp.language.en":"EN","consoleApp.refresh":"Frissítés","consoleApp.approve":"Engedélyezés","consoleApp.updatedAt":"Frissítve: {time}","consoleApp.stale":"Régi adat: egy ideje nem jött friss válasz.","consoleApp.compact":"Kompakt nézet","consoleApp.compactExit":"Teljes nézet","consoleApp.compactWiden":"Húzd szélesebbre az ablakot a teljes nézethez.","consoleApp.hiddenPaused":"Amíg az ablak rejtve van, az oldal nem mutat értekezletadatot; amikor újra látszik, frissül.","consoleApp.alwaysOnTop":"Mindig felül","consoleApp.alwaysOnTopNote":"Bekapcsolva az ablak minden más ablak fölött lebeg a kártyákkal, és a megosztott képernyőn is látszik. Ha vendégszünet kezdődik, miközben a Claude lebegésről szóló kérdése nyitva van, a korábbi sorok és kártyák az oldalon maradhatnak, amíg nem válaszolsz a kérdésre.","consoleApp.alwaysOnTopNextOpen":"A beállítás az app következő megnyitásakor lép életbe.","consoleApp.alwaysOnTopWaiting":"Ha a Claude ablaka megkérdezi, lebeghet-e az app, válaszolj ott. Addig ez az ablak nem változik.","consoleApp.alwaysOnTopFailed":"A Mindig felül átállítása nem sikerült. Segítség: a hibaelhárítási útmutató Mindig felül bejegyzése.","consoleApp.alwaysOnTopReason.notPermitted":"Az app nem kapott rá engedélyt.","consoleApp.alwaysOnTopReason.notSupported":"Ebben az ablakban nem használható: nem telepített appként fut, vagy az ablak rejtve van.","consoleApp.alwaysOnTopReason.badOption":"A Claude nem fogadta el a beállítást.","consoleApp.alwaysOnTopReason.cancelled":"A kérés megszakadt.","consoleApp.clickDriven":"Az oldal most nem frissül magától: a Frissítés gombbal kérj új adatot.","consoleApp.build":"Az oldal változata: {build}","consoleApp.errorCode":"Hibakód: {code}","consoleApp.engineOld.versions":"A motor eszközszerződése {found}, az oldalnak legalább {needed} kell.","consoleApp.guests.counts":"Rejtett sorok: {rows}, rejtett kártyák: {cards}.","consoleApp.rows.empty":"Még nincs átiratsor.","consoleApp.cards.empty":"Még nincs kártya.","consoleApp.documents.empty":"Még nincs mentett dokumentum.","consoleApp.documents.startedAt":"Kezdés: {time}","consoleApp.documents.stoppedAt":"Vége: {time}","consoleApp.live.startedAt":"Kezdés: {time}","consoleApp.live.endsAt":"Tervezett vége: {time}","consoleApp.live.paused":"A felvétel szünetel ({time} óta).","consoleApp.who.operator":"Te","consoleApp.who.assistant":"Asszisztens","consoleApp.who.remote":"Másik fél","consoleApp.state.loading.title":"Betöltés…","consoleApp.state.loading.wayOut":"Ha nem jelenik meg semmi, nyomd meg a Frissítés gombot.","consoleApp.state.outside.title":"Az oldal nem a Claude alkalmazásban fut","consoleApp.state.outside.wayOut":"Nyisd meg a Claude alkalmazásban, telepített appként.","consoleApp.state.notConnected.title":"A motor nem érhető el ebből az ablakból","consoleApp.state.notConnected.wayOut":"Két oka lehet. Ha az oldal nem a Claude alkalmazásban van nyitva, nyisd meg a telepített appot. Ha a motor nincs a Claude-hoz kapcsolva, kérd meg Claude-ot, hogy futtassa a check skillt, és nézd meg a telepítési útmutatót.","consoleApp.state.notConnected.reopen":"Ha az app most lett telepítve, zárd be, és nyisd meg újra.","consoleApp.state.needsApproval.title":"Engedély kell a meeting olvasásához","consoleApp.state.needsApproval.wayOut":"Nyomd meg az Engedélyezés gombot, majd a Claude kérdésénél az Allow gombot.","consoleApp.state.toolUnavailable.title":"A meeting olvasása most nem megy","consoleApp.state.toolUnavailable.wayOut":"Nézd meg a Claude Desktopban: Settings › Plugins › aiplus › Permissions (hibaelhárítás B-50). Ha átállítottad, a Frissítés gomb újra megpróbálja.","consoleApp.state.engineOld.title":"A motor régebbi, mint amit az oldal vár","consoleApp.state.engineOld.wayOut":"Frissítsd a motort a telepítési útmutató szerint.","consoleApp.state.refused.title":"A motor nem olvassa a meeting mappáját","consoleApp.state.refused.wayOut":"Tedd, amit az alábbi üzenet ír, majd nyomd meg a Frissítés gombot.","consoleApp.state.guests.title":"Vendégek vannak jelen","consoleApp.state.guests.wayOut":"Amíg a vendégszünet tart, a sorok, a kártyák és a címek rejtve maradnak. Hogy hol kapcsolhatod ki, azt a lenti üzenet mondja meg.","consoleApp.state.none.title":"Nincs futó meeting","consoleApp.state.none.wayOut":"Kérd meg Claude-ot, hogy indítson egyet (start skill).","consoleApp.state.last.title":"A felvétel nem fut","consoleApp.state.last.wayOut":"Ha futnia kellene, kérd meg Claude-ot, hogy futtassa a check skillt.","consoleApp.state.live.title":"A meeting fut","consoleApp.state.live.wayOut":"A leállítást vagy a hosszabbítást a csevegésben kérheted Claude-tól.","consoleApp.state.expired.title":"Az adat régebbi másfél percnél, ezért az oldal elrejtette","consoleApp.state.expired.wayOut":"Nyomd meg a Frissítés gombot: az visszahozza."},"en":{"consoleApp.title":"AI+ Meeting Asszisztens","consoleApp.tab.live":"Live","consoleApp.tab.cards":"Cards","consoleApp.tab.documents":"Documents","consoleApp.language.hu":"HU","consoleApp.language.en":"EN","consoleApp.refresh":"Refresh","consoleApp.approve":"Allow reading","consoleApp.updatedAt":"Updated: {time}","consoleApp.stale":"Old data: no fresh answer has arrived for a while.","consoleApp.compact":"Compact view","consoleApp.compactExit":"Full view","consoleApp.compactWiden":"Drag the window wider for the full view.","consoleApp.hiddenPaused":"While the window is hidden, the page shows no meeting data; when it is shown again, it refreshes.","consoleApp.alwaysOnTop":"Always on top","consoleApp.alwaysOnTopNote":"When on, the window floats over every other window with the cards on it, and it shows on a shared screen too. If a guest pause begins while Claude's question about floating is open, earlier rows and cards may stay on the page until the question is answered.","consoleApp.alwaysOnTopNextOpen":"The setting applies the next time the app is opened.","consoleApp.alwaysOnTopWaiting":"If Claude's window asks whether the app may float, answer there. Until then this window does not change.","consoleApp.alwaysOnTopFailed":"Always on top could not be changed. Help: the Always on top entry of the troubleshooting guide.","consoleApp.alwaysOnTopReason.notPermitted":"The app was not permitted to do it.","consoleApp.alwaysOnTopReason.notSupported":"It cannot be used in this window: it does not run as an installed app, or the window is hidden.","consoleApp.alwaysOnTopReason.badOption":"Claude did not accept the setting.","consoleApp.alwaysOnTopReason.cancelled":"The request was cancelled.","consoleApp.clickDriven":"The page does not refresh by itself now: use the Refresh button for new data.","consoleApp.build":"Page build: {build}","consoleApp.errorCode":"Error code: {code}","consoleApp.engineOld.versions":"The engine's tool contract is {found}; the page needs {needed} or newer.","consoleApp.guests.counts":"Rows hidden: {rows}, cards hidden: {cards}.","consoleApp.rows.empty":"No transcript line yet.","consoleApp.cards.empty":"No card yet.","consoleApp.documents.empty":"No saved document yet.","consoleApp.documents.startedAt":"Started: {time}","consoleApp.documents.stoppedAt":"Ended: {time}","consoleApp.live.startedAt":"Started: {time}","consoleApp.live.endsAt":"Planned end: {time}","consoleApp.live.paused":"The recording is paused (since {time}).","consoleApp.who.operator":"You","consoleApp.who.assistant":"Assistant","consoleApp.who.remote":"Other side","consoleApp.state.loading.title":"Loading…","consoleApp.state.loading.wayOut":"If nothing appears, press the Refresh button.","consoleApp.state.outside.title":"The page is not running in the Claude app","consoleApp.state.outside.wayOut":"Open it in the Claude app, as the installed app.","consoleApp.state.notConnected.title":"The engine cannot be reached from this window","consoleApp.state.notConnected.wayOut":"There are two possible causes. If the page is open outside the Claude app, open the installed app. If the engine is not connected to Claude, ask Claude to run the check skill, and see the install guide.","consoleApp.state.notConnected.reopen":"If the app was just installed, close it and open it again.","consoleApp.state.needsApproval.title":"Permission is needed to read the meeting","consoleApp.state.needsApproval.wayOut":"Press the Allow reading button, then Allow when Claude asks.","consoleApp.state.toolUnavailable.title":"The meeting cannot be read right now","consoleApp.state.toolUnavailable.wayOut":"Look in Claude Desktop: Settings › Plugins › aiplus › Permissions (troubleshooting B-50). Once you have changed the setting, the Refresh button tries again.","consoleApp.state.engineOld.title":"The engine is older than the page expects","consoleApp.state.engineOld.wayOut":"Update the engine as the install guide says.","consoleApp.state.refused.title":"The engine does not read the meeting's folder","consoleApp.state.refused.wayOut":"Do what the message below says, then press the Refresh button.","consoleApp.state.guests.title":"Guests are present","consoleApp.state.guests.wayOut":"While the guest pause is on, the rows, the cards and the titles stay hidden. The message further down says where you can switch it off.","consoleApp.state.none.title":"No meeting is running","consoleApp.state.none.wayOut":"Ask Claude to start one (the start skill).","consoleApp.state.last.title":"The recording is not running","consoleApp.state.last.wayOut":"If it should be, ask Claude to run the check skill.","consoleApp.state.live.title":"The meeting is running","consoleApp.state.live.wayOut":"To stop or extend it, ask Claude in the chat.","consoleApp.state.expired.title":"The data is older than a minute and a half, so the page hid it","consoleApp.state.expired.wayOut":"Press the Refresh button: it brings the data back."}};
+
+// ---- runtime-adapter.js
+// The one file of the console app page that touches the artifact runtime (aip-412; design.md, appendix "Runtime
+// interface", contract 0.2.109). Everything else works against what this file returns, and the tests against a fake of
+// the runtime. The real runtime is measured on the test machines before a release. It is one of the page's sources: the
+// generator joins it before the logic, the render and the wiring, in the same closed module form (D1).
+//
+// Two readings the appendix does not spell out, both failing to the safe side (no control, no content):
+// - the window interface is reached as the MCP access is, by asking the runtime for "desktop" (R-56: it "resolved");
+// - the tool's answer in `payload` may be the answer itself, its JSON text, or the MCP result that holds that text.
+
+const CONSOLE_SERVER = "host:aiplus";
+const CONSOLE_TOOL = "meeting_snapshot";
+const WATCH_INTERVAL_MS = 30000;
+
+const WINDOW_FAILURES = { EPERM: "notPermitted", ENOTSUP: "notSupported", EINVAL: "badOption", ECANCELED: "cancelled" };
+
+async function runtimeCapability(root, name) {
+  try {
+    const claude = root.claude;
+    if (!claude || typeof claude.use !== "function") return null;
+    return (await claude.use(name)) || null;
+  } catch {
+    return null;
+  }
+}
+
+function runtimeFailure(error) {
+  const code = error && typeof error.code === "string" && error.code ? error.code : "upstream_error";
+  return { code };
+}
+
+// One runtime result as an event of the page. A result served from the runtime's cache keeps its marker and loses its
+// content here: nothing of it travels further.
+function runtimeResult(raw) {
+  if (raw && raw.cache !== undefined && raw.cache !== null) return { type: "data", result: { payload: null, cache: raw.cache } };
+  const payload = raw ? raw.payload : null;
+  let value = payload;
+  let failed = false;
+  if (value && typeof value === "object" && Array.isArray(value.content)) {
+    failed = value.isError === true;
+    const text = value.content.find((c) => c && c.type === "text");
+    value = value.structuredContent || (text ? text.text : null);
+  }
+  if (typeof value === "string") {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      value = null;
+    }
+  }
+  // A refused data folder is an error answer the page has its own screen for; any other error answer is a failure.
+  if (failed && !(value && value.refused)) return { type: "error", error: { code: "tool_error" } };
+  return { type: "data", result: { payload: value } };
+}
+
+// The page's read access, or null where the runtime gives none.
+async function connectReader(root) {
+  const mcp = await runtimeCapability(root, "mcp");
+  if (!mcp) return null;
+  return {
+    // The person's own read: never from the runtime's cache. Resolves to an event, never rejects.
+    async read() {
+      try {
+        return runtimeResult(await mcp.callTool(CONSOLE_SERVER, CONSOLE_TOOL, {}, { cache: false }));
+      } catch (error) {
+        return { type: "error", error: runtimeFailure(error) };
+      }
+    },
+    // Returns the function that ends the watch.
+    watch(handler) {
+      try {
+        return mcp.watchTool(
+          CONSOLE_SERVER,
+          CONSOLE_TOOL,
+          {},
+          (event) => {
+            if (event && event.type === "data") handler(runtimeResult(event.result));
+            else handler({ type: "error", error: runtimeFailure(event && event.error) });
+          },
+          { cache: { staleTime: 0 }, refetchInterval: WATCH_INTERVAL_MS },
+        );
+      } catch (error) {
+        handler({ type: "error", error: runtimeFailure(error) });
+        return () => {};
+      }
+    },
+  };
+}
+
+// The window's "always on top", or null where there is no window interface (a panel, a browser tab). Nothing here sets
+// an option until `setFloating` is called.
+async function connectWindow(root) {
+  const desktop = await runtimeCapability(root, "desktop");
+  const view = desktop ? desktop.window : null;
+  if (!view || typeof view.setOptions !== "function" || typeof view.getOptions !== "function") return null;
+  return {
+    // What the window reports as applied: `{floating, nextOpen}`.
+    async readFloating() {
+      const answer = (await view.getOptions()) || {};
+      const { options, applied } = answer;
+      if (applied && typeof applied === "object") return { floating: applied.alwaysOnTop === true, nextOpen: false };
+      const wanted = !!options && options.alwaysOnTop === true;
+      if (applied === "next_open") return { floating: !wanted, nextOpen: true };
+      return { floating: wanted && applied !== false, nextOpen: false };
+    },
+    // Called from the person's click only, with no await before the runtime's call. Rejects with `{reason}`.
+    async setFloating(wanted) {
+      try {
+        const answer = await view.setOptions({ alwaysOnTop: wanted });
+        return { nextOpen: !!answer && answer.applied === "next_open" };
+      } catch (error) {
+        const text = String((error && error.message) || "");
+        const code = Object.keys(WINDOW_FAILURES).find((c) => text.startsWith(c));
+        throw { reason: code ? WINDOW_FAILURES[code] : null };
+      }
+    },
+  };
+}
+
+// ---- page-logic.js
+// The console app page's decisions (aip-412 D4, D7): pure functions, no document and no runtime. Every sentence is the
+// name of a catalogue key; what comes from the engine stays data (`{ text }`) and is never read as anything else.
+
+const PAGE_CONTRACT = 41;
+// Design D4: one missed refresh of the 30-second watch marks the data old, three clear it.
+const OLD_AFTER_MS = 45000;
+const CLEAR_AFTER_MS = 90000;
+// Design D4, review round 4: how far an answer's `at` may be ahead of the page's own wall clock. The engine is local,
+// so both read one clock: an `at` further in the page's future than this was read before that clock was set back.
+const AHEAD_TOLERANCE_MS = 5000;
+// Design D4, the re-check of group 12: how many times of taken content answers the page remembers, so that it takes
+// none of them a second time without a click. A full memory is the protected reading, not a forgotten entry: the page
+// then takes no content answer without a click, until a click that brings content clears it.
+const TAKEN_MEMORY_MAX = 256;
+const COMPACT_UNDER_PX = 420;
+// The order of design D7. A state before "none" holds no row, card or title, and neither does "expired", which
+// replaces "none", "last" and "live" once the content's lifetime is over.
+const PAGE_STATES = ["loading", "outside", "notConnected", "needsApproval", "toolUnavailable", "engineOld", "refused", "guests", "none", "last", "live", "expired"];
+// The states that show inside the views; every other state replaces them.
+const VIEW_STATES = ["guests", "none", "last", "live"];
+// The states whose content has a lifetime: the ones "expired" replaces. Their view carries the compositor expiry.
+const LIFETIME_STATES = ["none", "last", "live"];
+// Design D4, round 6: what the document shows while the page knows it is hidden. It is no state of D7 and
+// `decideState` never returns it: it replaces every state, and holds one catalogue sentence and no value of an answer.
+const HIDDEN_SCREEN = "hiddenPaused";
+const PAGE_TABS = ["live", "cards", "documents"];
+const PAGE_LANGUAGES = ["hu", "en"];
+
+// Every catalogue key the page asks for: the catalogues and their test cover exactly these. Three sentences carry a
+// duty of design D5 and D7: `state.notConnected.wayOut` names both causes (opened outside the Claude app, or the engine
+// not connected: the check skill and the install guide); `state.toolUnavailable.wayOut` says that the refresh button
+// tries again once the setting is changed; `alwaysOnTopNote` says the window floats over everything, a shared screen
+// included, and that earlier rows may stay after a guest pause begins while the host's question about floating is
+// open, with no upper bound (a measured run was longer than the lifetime). `hiddenPaused` is the one sentence of the
+// screen a hidden window holds (`HIDDEN_SCREEN`).
+const PAGE_TEXT_KEYS = [
+  "consoleApp.title",
+  "consoleApp.tab.live",
+  "consoleApp.tab.cards",
+  "consoleApp.tab.documents",
+  "consoleApp.language.hu",
+  "consoleApp.language.en",
+  "consoleApp.refresh",
+  "consoleApp.approve",
+  "consoleApp.updatedAt",
+  "consoleApp.stale",
+  "consoleApp.compact",
+  "consoleApp.compactExit",
+  "consoleApp.compactWiden",
+  "consoleApp.hiddenPaused",
+  "consoleApp.alwaysOnTop",
+  "consoleApp.alwaysOnTopNote",
+  "consoleApp.alwaysOnTopNextOpen",
+  "consoleApp.alwaysOnTopWaiting",
+  "consoleApp.alwaysOnTopFailed",
+  "consoleApp.alwaysOnTopReason.notPermitted",
+  "consoleApp.alwaysOnTopReason.notSupported",
+  "consoleApp.alwaysOnTopReason.badOption",
+  "consoleApp.alwaysOnTopReason.cancelled",
+  "consoleApp.clickDriven",
+  "consoleApp.build",
+  "consoleApp.errorCode",
+  "consoleApp.state.notConnected.reopen",
+  "consoleApp.engineOld.versions",
+  "consoleApp.guests.counts",
+  "consoleApp.rows.empty",
+  "consoleApp.cards.empty",
+  "consoleApp.documents.empty",
+  "consoleApp.documents.startedAt",
+  "consoleApp.documents.stoppedAt",
+  "consoleApp.live.startedAt",
+  "consoleApp.live.endsAt",
+  "consoleApp.live.paused",
+  "consoleApp.who.operator",
+  "consoleApp.who.assistant",
+  "consoleApp.who.remote",
+  ...PAGE_STATES.flatMap((s) => [`consoleApp.state.${s}.title`, `consoleApp.state.${s}.wayOut`]),
+];
+
+function isPlainObject(v) {
+  return !!v && typeof v === "object" && !Array.isArray(v);
+}
+
+// An object that has every required key and no key outside the two lists (principle 12).
+function keysFit(v, required, optional = []) {
+  if (!isPlainObject(v)) return false;
+  const keys = Object.keys(v);
+  return required.every((k) => keys.includes(k)) && keys.every((k) => required.includes(k) || optional.includes(k));
+}
+
+function isText(v) {
+  return typeof v === "string";
+}
+
+function isTextOrNull(v) {
+  return v === null || typeof v === "string";
+}
+
+function isCount(v) {
+  return Number.isInteger(v) && v >= 0;
+}
+
+function isWithheld(v) {
+  return v === null || v === "guests";
+}
+
+function isRow(r) {
+  return keysFit(r, ["at", "since", "who", "text"]) && isTextOrNull(r.at) && isText(r.since) && isText(r.who) && isText(r.text);
+}
+
+function isCard(c) {
+  return keysFit(c, ["at", "category", "title", "text"]) && isTextOrNull(c.at) && isText(c.category) && isTextOrNull(c.title) && isText(c.text);
+}
+
+function isDocument(m) {
+  return keysFit(m, ["meeting", "title", "startedAt", "stoppedAt", "files"]) && isText(m.meeting) && isTextOrNull(m.title)
+    && isTextOrNull(m.startedAt) && isTextOrNull(m.stoppedAt) && Array.isArray(m.files) && m.files.every(isText);
+}
+
+// "snapshot", "refused" (a refused data folder), or null: not an answer the page knows.
+function checkAnswer(v) {
+  if (!isPlainObject(v)) return null;
+  if ("refused" in v) {
+    const ok = keysFit(v, ["refused"], ["message"]) && keysFit(v.refused, ["code"]) && isText(v.refused.code)
+      && (v.message === undefined || isText(v.message));
+    return ok ? "refused" : null;
+  }
+  if (!keysFit(v, ["engineVersion", "contractVersion", "at", "meeting", "guests", "transcript", "prompts", "memos"], ["note"])) return null;
+  const { meeting, guests, transcript, prompts, memos } = v;
+  if (!isText(v.engineVersion) || !Number.isInteger(v.contractVersion) || !isText(v.at) || Number.isNaN(Date.parse(v.at))) return null;
+  if (v.note !== undefined && !isText(v.note)) return null;
+  if (!keysFit(meeting, ["state", "startedAt", "endsAt", "paused", "transcriptLines"])) return null;
+  if (!["live", "last", "none"].includes(meeting.state) || !isTextOrNull(meeting.startedAt) || !isTextOrNull(meeting.endsAt) || !isCount(meeting.transcriptLines)) return null;
+  if (meeting.paused !== null && !(keysFit(meeting.paused, ["since"]) && isText(meeting.paused.since))) return null;
+  if (!keysFit(guests, ["present"]) || typeof guests.present !== "boolean") return null;
+  if (!keysFit(transcript, ["rows", "truncated", "withheld", "withheldCount"])) return null;
+  if (!Array.isArray(transcript.rows) || !transcript.rows.every(isRow) || typeof transcript.truncated !== "boolean") return null;
+  if (!isWithheld(transcript.withheld) || !isCount(transcript.withheldCount)) return null;
+  if (!keysFit(prompts, ["items", "withheld", "withheldCount"])) return null;
+  if (!Array.isArray(prompts.items) || !prompts.items.every(isCard) || !isWithheld(prompts.withheld) || !isCount(prompts.withheldCount)) return null;
+  if (!Array.isArray(memos) || !memos.every(isDocument)) return null;
+  return "snapshot";
+}
+
+// A result the runtime served from its cache: the page ignores it whole (D4). It is never shown as old data.
+function isCached(result) {
+  return !!result && result.cache !== undefined && result.cache !== null;
+}
+
+// The old-data mark: about the age of the last fresh snapshot only, by its own `at`. A time that cannot be read counts
+// as old.
+function isStale(at, now) {
+  const then = Date.parse(at);
+  return Number.isNaN(then) || now - then > OLD_AFTER_MS;
+}
+
+// Is an answer's `at` ahead of the page's own wall clock by more than the tolerance (D4, review round 4)? Both are
+// milliseconds. Such an answer was read before a backward clock step. A pair that cannot be compared counts as ahead:
+// the protected reading.
+function isAhead(answerAt, wall) {
+  return !(answerAt - wall <= AHEAD_TOLERANCE_MS);
+}
+
+// One reading of the content's lifetime, on one clock (D4): `freshAt` is that clock when the last fresh answer was
+// received, `now` is the same clock at the check. A moment that is not known counts as over, and so does one that is
+// ahead of `now`: that clock went backwards, so it cannot tell the age. A backward step smaller than the content's age
+// is not seen by one clock; `lifetimeOver` reads two.
+function isExpired(freshAt, now) {
+  if (typeof freshAt !== "number" || !Number.isFinite(freshAt)) return true;
+  const age = now - freshAt;
+  return !(age >= 0 && age <= CLEAR_AFTER_MS);
+}
+
+// The content's lifetime (D4, review round 3). A moment is `{ wall, mono }`: the page's wall clock and its monotonic
+// clock, read together; `fresh` is the moment the last fresh answer was received, never the snapshot's `at`, so an
+// engine clock that runs behind cannot keep content on screen. The lifetime is over when EITHER clock says so. The
+// monotonic one covers a wall clock set back by less than the content's age; the wall clock covers a machine that
+// slept, where the monotonic one may stand still. A moment that is not known counts as over.
+function lifetimeOver(fresh, at) {
+  if (!isPlainObject(fresh) || !isPlainObject(at)) return true;
+  return isExpired(fresh.wall, at.wall) || isExpired(fresh.mono, at.mono);
+}
+
+// Exactly one state of D7. `outcome` is null (nothing arrived yet), `{kind: "outside"}`, `{kind: "error", code}` or
+// `{kind: "answer"}`, and then `snapshot` is that answer. `now` and `freshAt` are moments (`lifetimeOver`). Only
+// "expired" depends on them: it replaces the three states that hold content once the last fresh answer, received at
+// `freshAt`, is over its lifetime.
+function decideState(outcome, snapshot, now, freshAt) {
+  if (!outcome) return "loading";
+  if (outcome.kind === "outside") return "outside";
+  if (outcome.kind === "error") {
+    // `capability_disabled` was measured in the first window of a freshly installed app (Mac mini, 2026-12-09); the app
+    // works after it is closed and opened again, so it shows the same state with one more sentence (`reopen`).
+    if (outcome.code === "server_not_connected" || outcome.code === "capability_disabled") return "notConnected";
+    return outcome.code === "approval_required" ? "needsApproval" : "toolUnavailable";
+  }
+  const shape = checkAnswer(snapshot);
+  if (!shape) return "toolUnavailable";
+  if (shape === "refused") return "refused";
+  if (snapshot.contractVersion < PAGE_CONTRACT) return "engineOld";
+  if (snapshot.guests.present || snapshot.transcript.withheld || snapshot.prompts.withheld) return "guests";
+  return lifetimeOver(freshAt, now) ? "expired" : snapshot.meeting.state;
+}
+
+function clearsContent(state) {
+  return state === "expired" || state === HIDDEN_SCREEN || PAGE_STATES.indexOf(state) < PAGE_STATES.indexOf("none");
+}
+
+// What the page may keep of a snapshot in a state that clears it: no row, no card, no document.
+function withoutContent(snapshot) {
+  if (checkAnswer(snapshot) !== "snapshot") return snapshot;
+  return { ...snapshot, transcript: { ...snapshot.transcript, rows: [] }, prompts: { ...snapshot.prompts, items: [] }, memos: [] };
+}
+
+function twoDigits(n) {
+  return String(n).padStart(2, "0");
+}
+
+// Local "HH:MM", or with seconds; a value that is no time is shown as it came.
+function clockTime(iso, seconds = false) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  const base = `${twoDigits(d.getHours())}:${twoDigits(d.getMinutes())}`;
+  return seconds ? `${base}:${twoDigits(d.getSeconds())}` : base;
+}
+
+function dayAndTime(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return `${d.getFullYear()}-${twoDigits(d.getMonth() + 1)}-${twoDigits(d.getDate())} ${clockTime(iso)}`;
+}
+
+// The engine's three speaker codes have catalogue names; any other value is a name and stays as it is.
+function speakerName(who) {
+  return ["operator", "assistant", "remote"].includes(who) ? { key: `consoleApp.who.${who}` } : { text: who };
+}
+
+function liveView(snapshot) {
+  const { meeting, transcript } = snapshot;
+  const facts = [];
+  if (meeting.startedAt) facts.push({ key: "consoleApp.live.startedAt", vars: { time: clockTime(meeting.startedAt) } });
+  if (meeting.endsAt) facts.push({ key: "consoleApp.live.endsAt", vars: { time: clockTime(meeting.endsAt) } });
+  if (meeting.paused) facts.push({ key: "consoleApp.live.paused", vars: { time: clockTime(meeting.paused.since) } });
+  const rows = transcript.rows.map((r) => ({ time: r.at ? clockTime(r.at) : r.since, who: speakerName(r.who), text: r.text }));
+  return { kind: "live", facts, rows, empty: rows.length ? null : { key: "consoleApp.rows.empty" } };
+}
+
+function cardsView(snapshot) {
+  const cards = snapshot.prompts.items.map((c) => ({ time: c.at ? clockTime(c.at) : null, category: c.category, title: c.title, text: c.text }));
+  return { kind: "cards", cards, empty: cards.length ? null : { key: "consoleApp.cards.empty" } };
+}
+
+function documentsView(snapshot) {
+  const documents = snapshot.memos.map((m) => ({
+    meeting: m.meeting,
+    title: m.title,
+    times: [
+      ...(m.startedAt ? [{ key: "consoleApp.documents.startedAt", vars: { time: dayAndTime(m.startedAt) } }] : []),
+      ...(m.stoppedAt ? [{ key: "consoleApp.documents.stoppedAt", vars: { time: dayAndTime(m.stoppedAt) } }] : []),
+    ],
+    files: m.files,
+  }));
+  return { kind: "documents", documents, empty: documents.length ? null : { key: "consoleApp.documents.empty" } };
+}
+
+// The page's own storage holds these three values and nothing else (D5).
+function readPreferences(raw) {
+  let v = null;
+  try {
+    v = JSON.parse(raw);
+  } catch {
+    v = null;
+  }
+  const p = isPlainObject(v) ? v : {};
+  return {
+    view: PAGE_TABS.includes(p.view) ? p.view : "live",
+    compact: p.compact === true,
+    lang: PAGE_LANGUAGES.includes(p.lang) ? p.lang : "hu",
+  };
+}
+
+function writePreferences(preferences) {
+  const { view, compact, lang } = preferences;
+  return JSON.stringify({ view, compact, lang });
+}
+
+// Everything the screen shows, as data. `now` and `freshAt` are moments (`lifetimeOver`); the old-data mark reads the
+// wall clock, the one the snapshot's `at` is compared with. `appWindow` is null where there is no window interface,
+// else `{floating, busy, waiting, nextOpen, failure}` (`failure`: null, or `{reason}`). `hidden` is true while the page knows
+// it is hidden: the model is then the hidden screen, whatever was answered, and nothing of `outcome` or `snapshot` is
+// read into it. `renewals` counts the times the lifetime was stamped; it names the run of the compositor expiry.
+function screenModel({ outcome, snapshot, now, freshAt, preferences, narrow, clickDriven, appWindow, build, hidden = false, renewals = 0 }) {
+  const state = hidden ? HIDDEN_SCREEN : decideState(outcome, snapshot, now, freshAt);
+  const stateTitle = { key: hidden ? "consoleApp.hiddenPaused" : `consoleApp.state.${state}.title` };
+  // The hidden screen is its one sentence: nobody reads a way out in a window that is not shown.
+  const wayOut = hidden ? null : { key: `consoleApp.state.${state}.wayOut` };
+  // States 0–6 and "expired" replace the views; 7–10 show inside them.
+  const inViews = VIEW_STATES.includes(state);
+  const compact = preferences.compact || narrow;
+  const tab = compact ? "cards" : preferences.view;
+
+  const details = [];
+  if (state === "toolUnavailable") {
+    details.push({ key: "consoleApp.errorCode", vars: { code: outcome.kind === "error" ? outcome.code : "unexpected_answer" } });
+  }
+  // Only the first window of a freshly installed app answers `capability_disabled`: close the app and open it again.
+  if (state === "notConnected" && outcome.kind === "error" && outcome.code === "capability_disabled") {
+    details.push({ key: "consoleApp.state.notConnected.reopen" });
+  }
+  if (state === "engineOld") details.push({ key: "consoleApp.engineOld.versions", vars: { found: snapshot.contractVersion, needed: PAGE_CONTRACT } });
+  if (state === "refused") {
+    details.push({ key: "consoleApp.errorCode", vars: { code: snapshot.refused.code } });
+    if (snapshot.message) details.push({ text: snapshot.message });
+  }
+  if (state === "guests") {
+    details.push({ key: "consoleApp.guests.counts", vars: { rows: snapshot.transcript.withheldCount, cards: snapshot.prompts.withheldCount } });
+    if (snapshot.note) details.push({ text: snapshot.note });
+  }
+
+  let content = null;
+  if (state === "none") content = tab === "cards" ? cardsView(snapshot) : documentsView(snapshot);
+  if (state === "last" || state === "live") content = { live: liveView, cards: cardsView, documents: documentsView }[tab](snapshot);
+
+  let floating = null;
+  if (appWindow) {
+    const status = [];
+    if (appWindow.nextOpen) status.push({ key: "consoleApp.alwaysOnTopNextOpen" });
+    if (appWindow.waiting) status.push({ key: "consoleApp.alwaysOnTopWaiting" });
+    if (appWindow.failure) {
+      status.push({ key: "consoleApp.alwaysOnTopFailed" });
+      if (appWindow.failure.reason) status.push({ key: `consoleApp.alwaysOnTopReason.${appWindow.failure.reason}` });
+    }
+    floating = {
+      label: { key: "consoleApp.alwaysOnTop" },
+      pressed: appWindow.floating,
+      busy: appWindow.busy,
+      note: { key: "consoleApp.alwaysOnTopNote" },
+      status,
+    };
+  }
+
+  // The host gives the page no way to resize its window, so a window that is narrow has no control for it: the compact
+  // view says in a sentence to widen it by hand. Where the person chose the compact view at 420 px or more, the control
+  // that leads back stays.
+  let compactControl = { action: "enter", label: { key: "consoleApp.compact" } };
+  let compactNote = null;
+  if (narrow) {
+    compactControl = null;
+    compactNote = { key: "consoleApp.compactWiden" };
+  } else if (preferences.compact) compactControl = { action: "exit", label: { key: "consoleApp.compactExit" } };
+
+  const shown = inViews && snapshot;
+  const footer = [];
+  if (clickDriven) footer.push({ key: "consoleApp.clickDriven" });
+  if (build) footer.push({ key: "consoleApp.build", vars: { build } });
+
+  return {
+    state,
+    tab,
+    compact,
+    lang: preferences.lang,
+    title: { key: "consoleApp.title" },
+    stateTitle,
+    heading: inViews ? { key: `consoleApp.tab.${tab}` } : stateTitle,
+    banner: [...(inViews ? [stateTitle] : []), ...(wayOut ? [wayOut] : []), ...details],
+    tabs: compact || !inViews ? [] : PAGE_TABS.map((id) => ({ id, label: { key: `consoleApp.tab.${id}` }, active: id === tab })),
+    languages: compact ? [] : PAGE_LANGUAGES.map((id) => ({ id, label: { key: `consoleApp.language.${id}` }, active: id === preferences.lang })),
+    // The approval screen has one button, which makes the same call as the refresh control.
+    approve: state === "needsApproval" ? { key: "consoleApp.approve" } : null,
+    refresh: state === "needsApproval" ? null : { key: "consoleApp.refresh" },
+    compactControl,
+    compactNote,
+    floating,
+    updated: shown ? { key: "consoleApp.updatedAt", vars: { time: clockTime(snapshot.at, true) } } : null,
+    stale: shown && isStale(snapshot.at, now.wall) ? { key: "consoleApp.stale" } : null,
+    content,
+    // The run of the compositor expiry (D4, round 6), or null where the view holds nothing with a lifetime. The screen
+    // starts the animation again when this number changes, and takes it off the view when it is null.
+    expiry: LIFETIME_STATES.includes(state) ? renewals : null,
+    footer,
+  };
+}
+
+// ---- page-render.js
+// The console app page's screen (aip-412 D6, D7; U2, U3): elements and text nodes only, so a value from the engine is
+// shown as the characters it holds. The controls are built once and stay, which keeps focus on them through a render;
+// the content is rebuilt only when it changed. The template's style hides what carries `hidden`.
+
+
+const VIEW_CLASS = "view";
+// The class of the template's expiry animation; the generator writes its length from `CLEAR_AFTER_MS`.
+const EXPIRY_CLASS = "expiry";
+
+// Reading a layout value makes the browser apply the pending style at once: what restarts an animation.
+function layoutOf(el) {
+  return el.offsetWidth;
+}
+
+// `texts` is `{hu: {key: sentence}, en: {…}}`; `actions` is what the controls call. Returns `render(model)`, which
+// carries `render.clear()`.
+function createScreen(doc, root, texts, actions) {
+  const make = (tag, className, parent) => {
+    const el = doc.createElement(tag);
+    if (className) el.className = className;
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+  const button = (className, parent, click) => {
+    const el = make("button", className, parent);
+    el.setAttribute("type", "button");
+    // The compact view's controls stay reachable by a finger (U1).
+    el.style.minHeight = "40px";
+    el.addEventListener("click", click);
+    return el;
+  };
+
+  const header = make("header", "header", root);
+  const title = make("h1", "title", header);
+  const languageBar = make("div", "languages", header);
+  const languageButtons = PAGE_LANGUAGES.map((id) => ({ id, el: button("language", languageBar, () => actions.language(id)) }));
+  const tabBar = make("nav", "tabs", header);
+  const tabButtons = PAGE_TABS.map((id) => ({ id, el: button("tab", tabBar, () => actions.tab(id)) }));
+  const controls = make("div", "controls", header);
+  const refresh = button("refresh", controls, () => actions.refresh());
+  const approve = button("approve", controls, () => actions.refresh());
+  const compact = button("compactControl", controls, () => actions.compact());
+  const compactNote = make("p", "compactNote", header);
+  const floating = button("floating", controls, () => actions.floating());
+  const floatingNote = make("p", "floatingNote", header);
+  const floatingStatus = make("div", "floatingStatus", header);
+
+  // The element that holds the meeting values. While it holds something with a lifetime it carries the class
+  // `expiry`: the template's animation, as long as the lifetime, that ends with the element not painted. It runs
+  // without this script, so a page whose timers the host does not run still stops showing the values (D4, round 6).
+  const view = make("main", VIEW_CLASS, root);
+  const heading = make("h2", "heading", view);
+  heading.setAttribute("tabindex", "-1");
+  const updated = make("p", "updated", view);
+  const stale = make("p", "stale", view);
+  const banner = make("div", "banner", view);
+  const content = make("div", "content", view);
+
+  const footer = make("footer", "footer", root);
+  const live = make("div", "announcer", root);
+  live.setAttribute("aria-live", "polite");
+  live.setAttribute("role", "status");
+
+  let previous = null;
+  const drawn = {};
+
+  // Hidden means empty (D4): takes every value of an answer out of the document, and touches nothing else. A hide
+  // calls it before its draw, so no later step of that draw can leave a value in the document by failing. The two
+  // blocks forget what they showed, so the next render builds them again.
+  function clear() {
+    content.replaceChildren();
+    banner.replaceChildren();
+    delete drawn.content;
+    delete drawn.banner;
+    for (const el of [heading, updated, stale]) el.textContent = "";
+  }
+
+  function render(model) {
+    const say = (spec) => {
+      if (!spec) return "";
+      if (spec.text !== undefined) return String(spec.text);
+      const sentence = (texts[model.lang] || {})[spec.key] ?? (texts.hu || {})[spec.key] ?? spec.key;
+      const vars = spec.vars || {};
+      return sentence.replace(/\{(\w+)\}/g, (whole, name) => (vars[name] === undefined ? whole : String(vars[name])));
+    };
+    const put = (el, spec) => {
+      const text = say(spec);
+      if (el.textContent !== text) el.textContent = text;
+      el.hidden = !spec;
+    };
+    const line = (parent, tag, className, text) => {
+      const el = make(tag, className, parent);
+      el.textContent = text;
+      return el;
+    };
+    // Rebuilds a block only when what it shows changed, so a tick or a quiet refresh moves nothing.
+    const block = (name, el, data, build) => {
+      const signature = JSON.stringify([model.lang, data]);
+      if (drawn[name] === signature) return;
+      drawn[name] = signature;
+      el.replaceChildren();
+      if (data) build(el, data);
+    };
+
+    const viewChanged = !!previous && (previous.state !== model.state || previous.tab !== model.tab || previous.compact !== model.compact);
+    // A refresh keeps the place; a new view, or a state that clears the page, starts at the top (U3).
+    const toTop = !!previous && (previous.tab !== model.tab || previous.compact !== model.compact
+      || (previous.state !== model.state && clearsContent(model.state)));
+    const scroller = doc.scrollingElement || null;
+    const place = [view.scrollTop, scroller ? scroller.scrollTop : 0];
+
+    root.className = `app state-${model.state}${model.compact ? " compact" : ""}`;
+    root.setAttribute("lang", model.lang);
+    put(title, model.title);
+    languageBar.hidden = !model.languages.length;
+    for (const { id, el } of languageButtons) {
+      const item = model.languages.find((l) => l.id === id);
+      put(el, item ? item.label : null);
+      el.setAttribute("aria-pressed", String(!!item && item.active));
+    }
+    tabBar.hidden = !model.tabs.length;
+    for (const { id, el } of tabButtons) {
+      const item = model.tabs.find((t) => t.id === id);
+      put(el, item ? item.label : null);
+      el.setAttribute("aria-current", item && item.active ? "page" : "false");
+    }
+    put(refresh, model.refresh);
+    put(approve, model.approve);
+    put(compact, model.compactControl ? model.compactControl.label : null);
+    put(compactNote, model.compactNote);
+    put(floating, model.floating ? model.floating.label : null);
+    if (model.floating) {
+      floating.setAttribute("aria-pressed", String(model.floating.pressed));
+      floating.setAttribute("aria-busy", String(model.floating.busy));
+    }
+    put(floatingNote, model.floating ? model.floating.note : null);
+    block("floatingStatus", floatingStatus, model.floating ? model.floating.status : null, (el, status) => {
+      for (const spec of status) line(el, "p", "status", say(spec));
+    });
+
+    put(heading, model.heading);
+    put(updated, model.updated);
+    put(stale, model.stale);
+    block("banner", banner, model.banner, (el, specs) => {
+      for (const spec of specs) line(el, "p", "notice", say(spec));
+    });
+    block("content", content, model.content, (el, data) => {
+      for (const fact of data.facts || []) line(el, "p", "fact", say(fact));
+      if (data.empty) line(el, "p", "empty", say(data.empty));
+      for (const row of data.rows || []) {
+        const item = make("div", "row", el);
+        line(item, "span", "time", row.time);
+        line(item, "span", "who", say(row.who));
+        line(item, "p", "text", row.text);
+      }
+      for (const card of data.cards || []) {
+        const item = make("article", "card", el);
+        line(item, "span", "category", card.category);
+        if (card.time) line(item, "span", "time", card.time);
+        if (card.title) line(item, "h3", "cardTitle", card.title);
+        line(item, "p", "text", card.text);
+      }
+      for (const entry of data.documents || []) {
+        const item = make("article", "document", el);
+        if (entry.title) line(item, "h3", "documentTitle", entry.title);
+        line(item, "p", "meetingName", entry.meeting);
+        for (const spec of entry.times) line(item, "p", "time", say(spec));
+        const files = make("ul", "files", item);
+        for (const file of entry.files) line(files, "li", "file", file);
+      }
+    });
+    block("footer", footer, model.footer, (el, specs) => {
+      for (const spec of specs) line(el, "p", "footnote", say(spec));
+    });
+
+    // The compositor expiry follows the lifetime: off where the view holds nothing with a lifetime, so a state's own
+    // sentence is always painted, and started again when the lifetime was renewed. Taking the class off, reading a
+    // layout value (the browser then ends the animation at once) and putting the class back starts it from its
+    // beginning; a draw that renewed nothing leaves it running.
+    if (model.expiry === null) {
+      if (view.className !== VIEW_CLASS) view.className = VIEW_CLASS;
+    } else if (!previous || previous.expiry !== model.expiry) {
+      view.className = VIEW_CLASS;
+      layoutOf(view);
+      view.className = `${VIEW_CLASS} ${EXPIRY_CLASS}`;
+    }
+
+    view.scrollTop = toTop ? 0 : place[0];
+    if (scroller) scroller.scrollTop = toTop ? 0 : place[1];
+    // The refresh button keeps focus through the render it caused; otherwise focus goes to what changed (U2).
+    if (viewChanged && !(doc.activeElement === refresh && !refresh.hidden)) heading.focus({ preventScroll: true });
+    // A render that changes neither the view nor the age says nothing.
+    if (!previous || viewChanged) live.textContent = [say(model.stateTitle), say(model.stale)].filter(Boolean).join(" ");
+    else if (model.stale && !previous.stale) live.textContent = say(model.stale);
+    previous = { state: model.state, tab: model.tab, compact: model.compact, stale: !!model.stale, expiry: model.expiry };
+  }
+
+  render.clear = clear;
+  return render;
+}
+
+// ---- page-main.js
+// The console app page's wiring (aip-412 D4, D5): one watch, the person's own reads, the age and lifetime tick, the
+// hidden window's empty screen, the compact view and "always on top". The runtime is reached through
+// runtime-adapter.js only. No timer here calls a tool.
+
+
+const PAGE_STORAGE_KEY = "aiplus-console-app";
+const AGE_TICK_MS = 5000;
+const FLOATING_TIMEOUT_MS = 10000;
+
+// The page's one entry. `texts` are the two catalogues' page keys, `build` the page's stamp; the rest is the page's own
+// window, its wall clock, its monotonic clock and its repeating timer (the real ones unless a test passes its own). A
+// host that gives the page no `performance` gives it no monotonic clock: the reading is then NaN, which every lifetime
+// check reads as expired, so the page boots and shows no content (the fail-closed reading).
+function startPage({
+  texts,
+  build,
+  root = globalThis,
+  now = () => Date.now(),
+  monotonic = () => (root.performance && typeof root.performance.now === "function" ? root.performance.now() : Number.NaN),
+  every = (run, ms) => root.setInterval(run, ms),
+} = {}) {
+  const doc = root.document;
+  let preferences = readPreferences(stored());
+  let outcome = null;
+  let snapshot = null;
+  // The moment the lifetime last began (D4): the page's wall clock and its monotonic clock, read together. The
+  // content's lifetime counts from here on both, never from the snapshot's `at`, and is over when either clock says so
+  // (`lifetimeOver`). Only an answer strictly above the ordering floor, or a click's answer, stamps it: a cached
+  // replay, a redelivered answer, an answer that was not taken and a refusal of the watch stamp nothing.
+  let freshAt = null;
+  // How many times the lifetime was stamped. The screen starts the compositor expiry again when it changes (D4, round
+  // 6), so an answer that stamps nothing leaves the animation running.
+  let renewals = 0;
+  // Hidden means empty (D4, round 6): true from the moment the page learns that it is hidden until the document says
+  // it is visible again. While it is true, every draw drops the content the page holds and shows the hidden screen,
+  // whatever arrives. A document that does not say "visible" counts as hidden, at the start too.
+  let paused = doc.visibilityState !== "visible";
+  // The read that a show started and that has not answered yet, or null. Hiding dropped the content and its fresh
+  // time, so what the page holds decides "expired" when it is shown again: a sentence about data older than the
+  // lifetime, untrue of a window that was hidden for seconds. While this read is on its way the draw shows the loading
+  // screen in that state's place: no value of an answer and no claim about its age. The wait ends when that read
+  // answers, when any answer is taken, and when the page is hidden again; then every state is drawn as itself.
+  let awaited = null;
+  // The ordering floor (D4, review round 3): the highest `at` of any snapshot-shaped answer the page took, kept apart
+  // from the held snapshot. An older closing answer, an error, a refused or unknown answer and the expiry change the
+  // held snapshot and never this, so an answer from before a guest pause that arrives late stays below it.
+  let floorAt = null;
+  // The peak (D4, review round 4): the highest `at` of any snapshot-shaped answer the page ever took. Nothing lowers
+  // it, a click included, so the floor is never above it. While the floor is below it, a click lowered the floor, and
+  // an answer from before a clock step, delivered again, would count as above the floor.
+  let peakAt = null;
+  // The remembered times (D4, the re-check of group 12): the `at` of every content answer the page took, a click's own
+  // included. An answer nobody clicked for whose `at` is here was taken before and is not taken again, whatever the
+  // floor and the clock say: the ahead check stops an answer from before a clock step only while the page's clock is
+  // more than the tolerance behind it. The memory is bounded (`TAKEN_MEMORY_MAX`) and never drops one entry to make
+  // room: when it is full the page takes no content answer without a click, and the person's own click that brings
+  // content clears it, the same click that resets the floor.
+  const takenAt = new Set();
+  let reader = null;
+  let connecting = false;
+  let endWatch = null;
+  let clickDriven = false;
+  // The code of a read nobody clicked that failed, and the one a later click answered past.
+  let watchFailure = null;
+  let answeredPast = null;
+  // How many outcomes reached the screen: tells a click whether something newer landed while it was reading.
+  let applied = 0;
+  let appWindow = null;
+  let floating = { floating: false, busy: false, nextOpen: false, failure: null };
+
+  const render = createScreen(doc, doc.getElementById("app"), texts, {
+    tab: (view) => choose({ view }),
+    language: (lang) => choose({ lang }),
+    // Where the width forces the compact view the page has no control for it (a sentence says to widen the window).
+    compact: () => choose({ compact: !preferences.compact }),
+    refresh: () => refresh(),
+    floating: () => toggleFloating(),
+  });
+
+  function stored() {
+    try { return root.localStorage.getItem(PAGE_STORAGE_KEY); } catch { return null; }
+  }
+
+  function store() {
+    try { root.localStorage.setItem(PAGE_STORAGE_KEY, writePreferences(preferences)); } catch { /* the page works without it */ }
+  }
+
+  function narrow() {
+    return root.innerWidth < COMPACT_UNDER_PX;
+  }
+
+  function moment() {
+    return { wall: now(), mono: monotonic() };
+  }
+
+  // Every draw applies the lifetime: content whose last fresh answer is over it is dropped from what the page holds,
+  // not only left undrawn, and the fresh time goes with it. So nothing but an answer that stamps a fresh time leaves
+  // the expired state: not a language change, not a resize, not a clock that moved either way. The ordering floor
+  // stays. A hidden page is treated the same way on every draw: an answer that lands while it is hidden is dropped
+  // here too, in the call that took it, so the page holds no row to show before the read on becoming visible answers.
+  function draw() {
+    const at = moment();
+    if (paused || decideState(outcome, snapshot, at, freshAt) === "expired") {
+      snapshot = withoutContent(snapshot);
+      freshAt = null;
+    }
+    // Between a show and its read's answer, nothing is said about content the hide removed (`awaited`).
+    const waiting = awaited !== null && !paused && decideState(outcome, snapshot, at, freshAt) === "expired";
+    render(screenModel({ outcome: waiting ? null : outcome, snapshot: waiting ? null : snapshot, now: at, freshAt, preferences, narrow: narrow(), clickDriven, appWindow: appWindow ? floating : null, build, hidden: paused, renewals }));
+  }
+
+  // The page learned that it is hidden: `visibilitychange` to a state that is not visible, or `pagehide`. No await and
+  // no call here: when this returns, the document holds the hidden screen and no value of any answer. The values go
+  // first: out of the document, then out of what the page holds, before the draw and its control, language and tab
+  // updates. So a step of that draw that fails leaves no value behind, and a later show finds none to draw.
+  function hide() {
+    paused = true;
+    awaited = null;
+    render.clear();
+    snapshot = withoutContent(snapshot);
+    freshAt = null;
+    draw();
+  }
+
+  function choose(change) {
+    preferences = { ...preferences, ...change };
+    store();
+    draw();
+  }
+
+  // One event of a read. `source` is "watch", "click" or "visible"; `before` is `applied` when that read began.
+  function receive(event, source, before) {
+    if (event.type === "data") {
+      // The runtime's cached answer may be from before a guest pause: nothing of it is shown (D4).
+      if (isCached(event.result)) return false;
+      if (source === "watch") {
+        clickDriven = false;
+        watchFailure = null;
+        answeredPast = null;
+      }
+      const answer = event.result.payload;
+      const shape = checkAnswer(answer);
+      const at = moment();
+      // A refused and an unknown answer carry no `at`: they are never above the floor and never move it.
+      const answerAt = shape === "snapshot" ? Date.parse(answer.at) : Number.NaN;
+      const above = shape === "snapshot" && (floorAt === null || answerAt > floorAt);
+      // An answer whose state clears content (guests, withheld, refused, an older engine) closes the page and is
+      // always taken, whatever its `at`: the protected reading wins over ordering, so a wrong clock cannot keep the
+      // page open past a guest pause.
+      const closes = clearsContent(decideState({ kind: "answer" }, answer, at, at));
+      // The person's own read with nothing applied since it began: it asked for no cache, so it is the newest there is.
+      const ownClick = source === "click" && applied === before;
+      // While a click has the floor below the peak, a content answer nobody clicked for whose `at` is ahead of the
+      // page's own wall clock was read before a backward clock step. The engine is local, so its `at` and this clock
+      // are one clock.
+      const beforeStep = floorAt !== null && peakAt !== null && floorAt < peakAt && isAhead(answerAt, at.wall);
+      // An answer whose `at` the page already took is that answer delivered again; with the memory full the page
+      // cannot tell, and reads it as one.
+      const takenBefore = takenAt.has(answerAt) || takenAt.size >= TAKEN_MEMORY_MAX;
+      // A content answer at or below the floor was read before something the page already took, or is that answer
+      // delivered again: it is not taken and stamps nothing. Neither is one from before a clock step, nor one the
+      // page took before. The second and the third condition only refuse more: an answer the first one drops stays
+      // dropped, and a closing answer and the person's own click are taken as before.
+      if (!closes && !ownClick && (!above || beforeStep || takenBefore)) {
+        draw();
+        return false;
+      }
+      outcome = shape ? { kind: "answer" } : { kind: "error", code: "unexpected_answer" };
+      snapshot = shape ? answer : null;
+      // A content answer that is taken is remembered by its `at`. Only the person's own click is taken with the
+      // memory full, and it starts the memory again; a closing answer is not content and changes nothing here.
+      if (shape === "snapshot" && !closes) {
+        if (takenAt.size >= TAKEN_MEMORY_MAX) takenAt.clear();
+        takenAt.add(answerAt);
+      }
+      // The floor only rises, with one exception: content answering the person's own click sets it to that answer's
+      // `at`, which is the way out after an engine clock was set back. A closing answer never lowers it.
+      if (above || (ownClick && !closes)) floorAt = answerAt;
+      // The peak only rises, a click's answer included.
+      if (shape === "snapshot" && (peakAt === null || answerAt > peakAt)) peakAt = answerAt;
+      // A click asks for no cache, so its answer always starts the lifetime again. An answer nobody clicked for does
+      // only when it is strictly above the floor: the same answer delivered again must not renew it, and an older
+      // closing answer stamps nothing.
+      if (source === "click" || above) {
+        freshAt = at;
+        renewals += 1;
+      }
+      if (shape && clearsContent(decideState(outcome, snapshot, at, freshAt))) snapshot = withoutContent(snapshot);
+    } else {
+      const { code } = event.error;
+      if (source !== "click") {
+        watchFailure = code;
+        // The same refusal of a call without a click, after a click that answered: the page keeps that answer and
+        // stays click-driven, so one flaky refusal does not blank a good view. It stamps no fresh time, so the draw
+        // below still ends the answer at its lifetime. A first `approval_required` is the approval screen, not this.
+        const repeated = code === answeredPast;
+        if (code !== "approval_required" || repeated) clickDriven = true;
+        if (repeated) {
+          draw();
+          return false;
+        }
+      }
+      // The failure removes the held answer and its fresh time; the ordering floor stays.
+      outcome = { kind: "error", code };
+      snapshot = null;
+      freshAt = null;
+    }
+    applied += 1;
+    // An answer was taken: the wait a show began is over, whichever read brought it.
+    awaited = null;
+    draw();
+    return true;
+  }
+
+  function startWatch() {
+    if (endWatch) endWatch();
+    let current = true;
+    let end = null;
+    endWatch = () => {
+      current = false;
+      if (typeof end === "function") end();
+    };
+    end = reader.watch((event) => { if (current) receive(event, "watch", applied); });
+  }
+
+  async function connect() {
+    if (connecting) return;
+    connecting = true;
+    reader = await connectReader(root);
+    connecting = false;
+    if (!reader) {
+      outcome = { kind: "outside" };
+      draw();
+      return;
+    }
+    if (outcome && outcome.kind === "outside") {
+      outcome = null;
+      draw();
+    }
+    startWatch();
+  }
+
+  // The person's click: the refresh control, or the approval screen's button.
+  async function refresh() {
+    // A click in a document that says it is visible ends a pause that `pagehide` began and no `visibilitychange`
+    // ended. A document that is not visible stays paused, whatever is clicked.
+    if (paused && doc.visibilityState === "visible") {
+      paused = false;
+      draw();
+    }
+    if (!reader) {
+      await connect();
+      return;
+    }
+    const before = applied;
+    const event = await reader.read();
+    if (receive(event, "click", before) && event.type === "data" && watchFailure) {
+      // The click may have granted what the watch lacked: start it again.
+      answeredPast = watchFailure;
+      watchFailure = null;
+      startWatch();
+    }
+  }
+
+  async function readFloating() {
+    // Await first, then merge into what the page holds now: a click that landed during the read keeps its own state.
+    let read;
+    try {
+      read = await appWindow.readFloating();
+    } catch {
+      read = { floating: false, nextOpen: false };
+    }
+    floating = { ...floating, ...read };
+  }
+
+  // The host may ask its own question about floating and leave it open longer than the timeout. After the timeout the
+  // page says it waits (the control stays usable); the answer that comes later is drawn as what it is. Only the latest
+  // call's answer is drawn: a click after the timeout starts a new call and the earlier one no longer counts.
+  let floatingCall = null;
+  function toggleFloating() {
+    if (!appWindow || floating.busy) return;
+    const wanted = !floating.floating;
+    // An applied change reloads the page: the view is stored first.
+    store();
+    floating = { ...floating, busy: true, waiting: false, nextOpen: false, failure: null };
+    const call = {};
+    floatingCall = call;
+    let answered = false;
+    const failed = (reason) => {
+      floating = { ...floating, floating: wanted ? false : floating.floating, busy: false, waiting: false, failure: { reason } };
+      draw();
+    };
+    const timer = root.setTimeout(() => {
+      if (answered || floatingCall !== call) return;
+      floating = { ...floating, busy: false, waiting: true };
+      draw();
+    }, FLOATING_TIMEOUT_MS);
+    appWindow.setFloating(wanted).then(
+      async (answer) => {
+        answered = true;
+        root.clearTimeout(timer);
+        if (floatingCall !== call) return;
+        if (answer.nextOpen) floating = { ...floating, floating: !wanted, nextOpen: true };
+        else await readFloating();
+        if (floatingCall !== call) return;
+        floating = { ...floating, busy: false, waiting: false, failure: null };
+        draw();
+      },
+      (error) => {
+        answered = true;
+        root.clearTimeout(timer);
+        if (floatingCall !== call) return;
+        failed((error && error.reason) || null);
+      },
+    );
+    draw();
+  }
+
+  draw();
+  root.addEventListener("resize", () => draw());
+  // Hidden means empty (D4, round 6): the document is emptied in this handler, before it returns. There is no handler
+  // for `blur`: a floating window is read while another window has the focus. The watch pauses while the window is
+  // hidden; on becoming visible the page draws what it still holds, which is no content, and then reads once (D4).
+  // Where the hide removed content, that draw is the loading screen until the read answers (`awaited`).
+  doc.addEventListener("visibilitychange", () => {
+    if (doc.visibilityState !== "visible") {
+      hide();
+      return;
+    }
+    paused = false;
+    // Two screens keep their own rule and start no read here: before the first answer the watch is the read, and the
+    // approval screen waits for the person's click. What the page holds decides this, not what the draw shows.
+    const state = decideState(outcome, snapshot, moment(), freshAt);
+    const reads = !!reader && state !== "loading" && state !== "needsApproval";
+    const mine = reads ? {} : null;
+    awaited = mine;
+    draw();
+    if (!reads) return;
+    const before = applied;
+    reader.read().then((event) => {
+      if (awaited === mine) awaited = null;
+      // An answer that is refused, fails or is not taken ends the wait too: the page then draws the state it holds.
+      if (!receive(event, "visible", before)) draw();
+    });
+  });
+  root.addEventListener("pagehide", () => hide());
+  // The age mark and the lifetime: this tick calls no tool and only draws, so it only clears. Where the host runs it
+  // in a hidden window, it draws the hidden screen again.
+  every(() => draw(), AGE_TICK_MS);
+  connect();
+  // Reads the window's applied state; sets nothing on load (D5).
+  connectWindow(root).then(async (found) => {
+    if (!found) return;
+    appWindow = found;
+    await readFloating();
+    draw();
+  });
+}
+
+startPage({ texts: PAGE_TEXTS, build: document.getElementById("aiplus-build").getAttribute("content") });
+})();
+</script>
+</body>
+</html>

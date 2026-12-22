@@ -1,12 +1,13 @@
 {
   "name": "aiplus",
-  "version": "0.4.25",
-  "description": "AI+ Meeting Asszisztens: élő meeting asszisztens a Claude Desktopban. A gépedre külön telepített AI+ motorral dolgozik, érvényes AI+ licenc kell hozzá. A skillek elindítják és követik a meetinget, és ellenőrzik a működést. English: AI+ Meeting Asszisztens: the live meeting assistant in Claude Desktop. It works with the AI+ engine, installed separately, and needs a valid AI+ licence. The skills start and follow a meeting and check that everything works.",
+  "displayName": "AI+ Meeting Asszisztens",
+  "version": "0.4.77",
+  "description": "AI+ Meeting Asszisztens: élő meeting asszisztens a Claude Desktopban. A gépedre külön telepített AI+ motorral dolgozik, amely nyilvános oldalról tölthető le, belépés nélkül. A skillek elindítják és követik a meetinget, és ellenőrzik a működést. English: AI+ Meeting Asszisztens: the live meeting assistant in Claude Desktop. It works with the AI+ engine, installed separately and downloaded from a public page with no sign-in. The skills start and follow a meeting and check that everything works.",
   "author": {
     "name": "ITLine Kft.",
     "url": "https://www.itline.hu/ai-plus/"
   },
-  "license": "LicenseRef-ITLine-Proprietary",
+  "license": "Apache-2.0",
   "homepage": "https://www.itline.hu/ai-plus/",
   "repository": "https://github.com/itlinekft/aiplus-plugins"
 }
