@@ -4,7 +4,7 @@ description: A meeting asszisztens konzolja saját alkalmazásként a Claude-ban
 ---
 
 <!-- aiplus:block:start -->
-> **AI+ Meeting Assistant plugin 0.4.86** · tool contract 41. If the user asks which version you are on, answer with this line.
+> **AI+ Meeting Assistant plugin 0.4.103** · tool contract 59. If the user asks which version you are on, answer with this line.
 <!-- aiplus:block:end -->
 
 # The console as the user's own app
@@ -23,7 +23,7 @@ it.
 
 The page is the file `${CLAUDE_PLUGIN_ROOT}/skills/console-app/page.html`. Publish it as a new artifact of the user,
 so that the user is its owner: the page reaches the engine only for its owner. The route below is the one measured on
-macOS (2026-12-09); the Windows reading is still owed.
+macOS (2026-12-09); on Windows it has not been measured.
 
 - **Copy first.** Copy the shipped `page.html` into your own working folder, unchanged, and publish that copy.
 - **The content:** the file's content, unchanged. Do not rewrite, reformat, shorten, translate or improve any part of

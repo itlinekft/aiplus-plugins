@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="aiplus-build" id="aiplus-build" content="0.4.77 7d813c433f96">
+<meta name="aiplus-build" id="aiplus-build" content="0.4.103 8225baab7a3b">
 <title>AI+ Meeting Asszisztens</title>
 <style>
 :root {
@@ -256,7 +256,7 @@ async function connectWindow(root) {
 // The console app page's decisions (aip-412 D4, D7): pure functions, no document and no runtime. Every sentence is the
 // name of a catalogue key; what comes from the engine stays data (`{ text }`) and is never read as anything else.
 
-const PAGE_CONTRACT = 41;
+const PAGE_CONTRACT = 59;
 // Design D4: one missed refresh of the 30-second watch marks the data old, three clear it.
 const OLD_AFTER_MS = 45000;
 const CLEAR_AFTER_MS = 90000;

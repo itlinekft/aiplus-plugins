@@ -1,0 +1,2250 @@
+<!doctype html>
+<!-- The task list page's template (aip-358 D8). scripts/task-list-page.mjs fills the double-braced references and writes
+     plugin/skills/task-list/page.html: edit the sources, never that file. No sentence is written here. -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="aiplus-build" id="aiplus-build" content="0.4.103 28df1e7946bd">
+<title>Teendők</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f4f5f7;
+  --ink: #16181d;
+  --muted: #565d6b;
+  --line: #d5d9e0;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4500;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b;
+    --panel: #1f2229;
+    --ink: #eceef2;
+    --muted: #a9b0bd;
+    --line: #363b45;
+    --accent: #7fb0ff;
+    --accent-ink: #0c1a30;
+    --warn-bg: #3b2f10;
+    --warn-ink: #ffd98a;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f4f5f7;
+  --ink: #16181d;
+  --muted: #565d6b;
+  --line: #d5d9e0;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --warn-bg: #fff3d6;
+  --warn-ink: #6b4500;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171b;
+  --panel: #1f2229;
+  --ink: #eceef2;
+  --muted: #a9b0bd;
+  --line: #363b45;
+  --accent: #7fb0ff;
+  --accent-ink: #0c1a30;
+  --warn-bg: #3b2f10;
+  --warn-ink: #ffd98a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+.app { max-width: 760px; margin: 0 auto; padding: 12px; }
+.title { margin: 0; font-size: 20px; }
+.updated, .hint, .groupTime, .facts, .offTime, .footnote { color: var(--muted); font-size: 13px; }
+.updated, .hint { margin: 2px 0; }
+.controls, .statuses, .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.controls { align-items: center; margin: 10px 0; }
+.ownerFilter { display: flex; align-items: center; gap: 6px; min-width: 0; }
+button, select, input, textarea {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+button { min-width: 40px; padding: 6px 12px; cursor: pointer; }
+select { max-width: 100%; padding: 6px; }
+button:disabled, select:disabled, input:disabled { opacity: 0.55; cursor: default; }
+button[aria-pressed="true"], .save, .confirmYes { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+button[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.banner, .notice, .undo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 6px 10px; border-radius: 8px; }
+.banner, .notice { background: var(--warn-bg); color: var(--warn-ink); }
+.undo { background: var(--panel); }
+.bannerLine, .noticeLine, .undoLine { flex: 1 1 200px; min-width: 0; margin: 0; }
+.message, .empty { margin: 16px 0; }
+.messageTitle { margin: 0 0 4px; font-size: 17px; }
+.messageLine, .emptyLine, .emptyWayOut { margin: 4px 0; }
+.emptyWayOut { color: var(--muted); }
+.group { margin-top: 16px; }
+.groupHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.groupTitle { flex: 1 1 200px; min-width: 0; margin: 0; font-size: 16px; }
+.groupTime { margin: 0; }
+.tasks, .offRows { margin: 6px 0 0; padding: 0; list-style: none; }
+.task { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.tick { display: flex; flex: 0 0 40px; align-items: center; justify-content: center; min-height: 40px; cursor: pointer; }
+.check { width: 22px; height: 22px; min-height: 0; margin: 0; }
+.body { flex: 1 1 220px; min-width: 0; }
+.text { margin: 0; white-space: pre-wrap; }
+.task.done .text { text-decoration: line-through; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 0; }
+.gone { display: inline-block; margin: 4px 0 0; padding: 0 6px; border-radius: 6px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13px; }
+.confirm, .joinPanel { flex-basis: 100%; margin: 6px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.joinPanel { display: flex; flex-direction: column; gap: 6px; }
+.question { margin: 0 0 6px; }
+.target { text-align: left; white-space: pre-wrap; }
+.editor { flex: 1 1 100%; min-width: 0; margin: 4px 0; padding: 10px; border: 1px solid var(--accent); border-radius: 10px; }
+.field { display: block; margin-bottom: 8px; }
+.fieldName { display: block; color: var(--muted); font-size: 13px; }
+.fieldInput { width: 100%; padding: 6px 8px; }
+textarea.fieldInput { min-height: 64px; resize: vertical; }
+.editorNote, .editorError { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); }
+.off { margin-top: 24px; }
+.offTitle { margin: 0; font-size: 15px; }
+.offRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.offName { flex: 1 1 180px; min-width: 0; }
+.footer { margin-top: 20px; }
+.footnote { margin: 2px 0; }
+.announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+"use strict";
+const PAGE_TEXTS = {"hu":{"taskList.title":"Teendők: {project}","taskList.titlePlain":"Teendők","taskList.updated":"Frissítve: {when}","taskList.updatedPeriod":"Frissítve: {when}, időszak: {from} – {to}","taskList.howToRefresh":"Frissítéshez írd a chatbe: »Frissítsd a teendőlistát«","taskList.again":"Újra","taskList.filter.open":"Nyitott","taskList.filter.done":"Kész","taskList.filter.all":"Összes","taskList.filter.owner":"Felelős","taskList.filter.everyone":"Mindenki","taskList.filter.noOwner":"Nincs felelős","taskList.add":"Új teendő","taskList.group.hand":"Saját teendők","taskList.group.untitled":"Cím nélküli meeting","taskList.task.tick":"Kész: {task}","taskList.task.owner":"Felelős: {owner}","taskList.task.due":"Határidő: {due}","taskList.task.edit":"Javítás","taskList.task.editNamed":"Javítás: {task}","taskList.task.remove":"Törlés","taskList.task.removeNamed":"Törlés: {task}","taskList.task.gone":"Már nincs a jegyzőkönyvben","taskList.join.button":"Ugyanaz, mint…","taskList.join.named":"Ugyanaz, mint…: {task}","taskList.join.question":"Melyik mostani teendővel azonos?","taskList.join.cancel":"Mégse","taskList.editor.text":"Teendő","taskList.editor.owner":"Felelős","taskList.editor.due":"Határidő","taskList.editor.save":"Mentés","taskList.editor.cancel":"Mégse","taskList.editor.emptyText":"A teendő szövege nem lehet üres.","taskList.editor.oneAtATime":"Előbb mentsd a megkezdett javítást, vagy nyomd meg a Mégse gombot.","taskList.editor.orphan":"Ez a teendő közben megváltozott a listán. A beírt szöveg itt megmaradt: másold ki, ha kell, aztán nyomd meg a Mégse gombot.","taskList.takeOff.button":"Levétel a listáról","taskList.takeOff.named":"Levétel a listáról: {title}","taskList.takeOff.question":"Leveszed ezt a meetinget a listáról? A hozzá tartozó pipák és javítások itt elvesznek. A felvétel a gépeden megmarad.","taskList.takeOff.confirm":"Levétel","taskList.takeOff.cancel":"Mégse","taskList.off.heading":"Levett meetingek","taskList.off.back":"Visszavétel","taskList.off.backNamed":"Visszavétel: {title}","taskList.undo.button":"Visszavonás","taskList.undo.done":"Késznek jelölve: {task}","taskList.undo.reopened":"Újra nyitott: {task}","taskList.undo.removed":"Törölve: {task}","taskList.undo.joined":"Összekapcsolva: {task}","taskList.say.saved":"Mentve.","taskList.say.undone":"Visszavonva.","taskList.say.takenOff":"Levéve a listáról: {title}","taskList.say.takenBack":"Visszavéve: {title}. A teendői a következő frissítéskor jönnek vissza.","taskList.save.failed":"Nem sikerült menteni. Próbáld újra.","taskList.save.full":"Nem sikerült menteni: a lista tárhelye megtelt. Vegyél le egy régi meetinget a listáról, aztán próbáld újra.","taskList.save.busy":"Nem sikerült menteni: túl sok kérés egyszerre. Várj egy kicsit, aztán próbáld újra.","taskList.save.revoked":"Az oldal elvesztette a hozzáférést, ezért nem ment. Másold ki, amit beírtál, és töltsd újra az oldalt.","taskList.save.changed":"Közben megváltozott valami, ezért nem mentettem. Nézd meg a listát, és próbáld újra.","taskList.save.notConfirmed":"Még nem jött friss adat, ezért most nem lehet módosítani. Várj egy kicsit, aztán próbáld újra.","taskList.save.joinHalf":"Az összekapcsolás félig sikerült: mindkét teendő megmaradt. Az Ugyanaz, mint… gombbal befejezheted.","taskList.save.undoChanged":"Az új teendő azóta megváltozott, ezért úgy maradt, ahogy most látod. A régi visszakerült.","taskList.save.takeOffHalf":"A meeting lekerült a listáról, de néhány sorát nem sikerült törölni.","taskList.stale.cached":"Még nem jött friss adat: amit látsz, régebbi lehet, és most nem módosítható.","taskList.stale.stopped":"A lista most nem frissül magától.","taskList.empty.allDone":"Minden teendő kész.","taskList.empty.allDoneWayOut":"Az Összes szűrővel megnézheted őket.","taskList.empty.filtered":"Ebben a szűrőben nincs teendő.","taskList.empty.filteredWayOut":"Válassz másik szűrőt, vagy nézd meg az összes teendőt.","taskList.empty.showAll":"Minden teendő","taskList.empty.none":"A listán most nincs teendő.","taskList.foot.data":"A lista adatai a Claude-fiókodban, az Anthropic szerverein vannak.","taskList.foot.build":"Az oldal változata: {build}","taskList.state.loading.title":"Betöltés…","taskList.state.loading.wayOut":"Egy pillanat, jön a lista.","taskList.state.slow.title":"Még töltődik","taskList.state.slow.wayOut":"Ha nem jelenik meg a lista, nyomd meg az Újra gombot.","taskList.state.noStorage.title":"Itt az oldal nem tud adatot tárolni","taskList.state.noStorage.wayOut":"A lista fizetős Claude-csomaggal működik. Nyisd meg bejelentkezve a claude.ai-on vagy a Claude Desktopban, vagy nyomd meg az Újra gombot.","taskList.state.failed.title":"Nem sikerült betölteni a listát","taskList.state.failed.wayOut":"Nyomd meg az Újra gombot.","taskList.state.revoked.title":"Az oldal elvesztette a hozzáférést","taskList.state.revoked.wayOut":"Töltsd újra az oldalt.","taskList.state.unfilled.title":"Itt még nincs teendő.","taskList.state.unfilled.wayOut":"Ha nem te készítetted ezt a listát: csak a tulajdonosa látja a tartalmát."},"en":{"taskList.title":"Tasks: {project}","taskList.titlePlain":"Tasks","taskList.updated":"Updated: {when}","taskList.updatedPeriod":"Updated: {when}, period: {from} – {to}","taskList.howToRefresh":"To refresh, write in the chat: \"Refresh the task list\"","taskList.again":"Try again","taskList.filter.open":"Open","taskList.filter.done":"Done","taskList.filter.all":"All","taskList.filter.owner":"Owner","taskList.filter.everyone":"Everyone","taskList.filter.noOwner":"No owner","taskList.add":"New task","taskList.group.hand":"My own tasks","taskList.group.untitled":"Meeting with no title","taskList.task.tick":"Done: {task}","taskList.task.owner":"Owner: {owner}","taskList.task.due":"Due: {due}","taskList.task.edit":"Edit","taskList.task.editNamed":"Edit: {task}","taskList.task.remove":"Delete","taskList.task.removeNamed":"Delete: {task}","taskList.task.gone":"No longer in the memo","taskList.join.button":"Same as…","taskList.join.named":"Same as…: {task}","taskList.join.question":"Which of the current tasks is it?","taskList.join.cancel":"Cancel","taskList.editor.text":"Task","taskList.editor.owner":"Owner","taskList.editor.due":"Due","taskList.editor.save":"Save","taskList.editor.cancel":"Cancel","taskList.editor.emptyText":"The task's text cannot be empty.","taskList.editor.oneAtATime":"Save the edit you started first, or press Cancel.","taskList.editor.orphan":"This task changed on the list meanwhile. What you typed is kept here: copy it if you need it, then press Cancel.","taskList.takeOff.button":"Take off the list","taskList.takeOff.named":"Take off the list: {title}","taskList.takeOff.question":"Take this meeting off the list? Its ticks and corrections are lost here. The recording stays on your computer.","taskList.takeOff.confirm":"Take off","taskList.takeOff.cancel":"Cancel","taskList.off.heading":"Meetings taken off","taskList.off.back":"Take back","taskList.off.backNamed":"Take back: {title}","taskList.undo.button":"Undo","taskList.undo.done":"Marked done: {task}","taskList.undo.reopened":"Open again: {task}","taskList.undo.removed":"Deleted: {task}","taskList.undo.joined":"Joined: {task}","taskList.say.saved":"Saved.","taskList.say.undone":"Undone.","taskList.say.takenOff":"Taken off the list: {title}","taskList.say.takenBack":"Taken back: {title}. Its tasks return with the next refresh.","taskList.save.failed":"Could not save. Try again.","taskList.save.full":"Could not save: the list's storage is full. Take an old meeting off the list, then try again.","taskList.save.busy":"Could not save: too many requests at once. Wait a moment, then try again.","taskList.save.revoked":"The page lost its access, so it cannot save. Copy what you typed and reload the page.","taskList.save.changed":"Something changed meanwhile, so nothing was saved. Check the list and try again.","taskList.save.notConfirmed":"No fresh data has arrived yet, so nothing can be changed. Wait a moment, then try again.","taskList.save.joinHalf":"The join only half worked: both tasks are still there. You can finish it with the Same as… button.","taskList.save.undoChanged":"The new task was changed since, so it stays as you see it now. The old one is back.","taskList.save.takeOffHalf":"The meeting is off the list, but some of its rows could not be deleted.","taskList.stale.cached":"No fresh data has arrived yet: what you see may be older, and cannot be changed now.","taskList.stale.stopped":"The list is not refreshing by itself now.","taskList.empty.allDone":"Every task is done.","taskList.empty.allDoneWayOut":"The All filter shows them.","taskList.empty.filtered":"No task in this filter.","taskList.empty.filteredWayOut":"Choose another filter, or look at all tasks.","taskList.empty.showAll":"All tasks","taskList.empty.none":"There is no task on the list now.","taskList.foot.data":"The list's data is kept in your Claude account, on Anthropic's servers.","taskList.foot.build":"Page version: {build}","taskList.state.loading.title":"Loading…","taskList.state.loading.wayOut":"One moment, the list is coming.","taskList.state.slow.title":"Still loading","taskList.state.slow.wayOut":"If the list does not appear, press Try again.","taskList.state.noStorage.title":"The page cannot store data here","taskList.state.noStorage.wayOut":"The list needs a paid Claude plan. Open it signed in on claude.ai or in Claude Desktop, or press Try again.","taskList.state.failed.title":"Could not load the list","taskList.state.failed.wayOut":"Press Try again.","taskList.state.revoked.title":"The page lost its access","taskList.state.revoked.wayOut":"Reload the page.","taskList.state.unfilled.title":"There is no task here yet.","taskList.state.unfilled.wayOut":"If you did not make this list: only its owner sees what is in it."}};
+
+// ---- runtime-adapter.js
+// The one file of the task list page that touches the artifact runtime (aip-358; design.md, appendix "the page's `db`
+// interface", contract 0.2.111). It gives the storage interface list-store.js works against, and a listener per
+// collection. Everything else works against what this file returns, and the tests against a fake of the runtime. It is
+// one of the page's sources: the generator joins it before the others, in their closed module form.
+
+
+// An `unavailable` answer is tried once more, after a short random wait of this range.
+const RETRY_MIN_MS = 300;
+const RETRY_SPREAD_MS = 700;
+
+// A failure's code, from the closed list; an unknown one reads as "unavailable". The message is never read.
+function runtimeCode(error) {
+  return error && STORE_CODES.includes(error.code) ? error.code : STORE_UNAVAILABLE;
+}
+
+function documentAnswer(snapshot) {
+  return { exists: snapshot.exists === true, value: snapshot.exists === true ? snapshot.data() : undefined, fromCache: snapshot.metadata.fromCache };
+}
+
+function queryAnswer(snapshot) {
+  return { rows: snapshot.docs.map((doc) => ({ id: doc.id, value: doc.data() })), fromCache: snapshot.metadata.fromCache };
+}
+
+// The page's storage, or null where the runtime gives none. The call can take a long time to answer.
+async function connectStore(root) {
+  let db = null;
+  try {
+    const claude = root.claude;
+    if (claude && typeof claude.use === "function") db = await claude.use("db");
+  } catch {
+    db = null;
+  }
+  if (!db) return null;
+
+  const pause = () => new Promise((resolve) => root.setTimeout(resolve, RETRY_MIN_MS + Math.floor(Math.random() * RETRY_SPREAD_MS)));
+  async function twice(run) {
+    try {
+      return await run();
+    } catch (error) {
+      if (runtimeCode(error) !== STORE_UNAVAILABLE) throw error;
+      await pause();
+      return run();
+    }
+  }
+  const row = (collection, id) => db.doc(collection + "/" + id);
+
+  return {
+    get: (collection, id) => twice(async () => documentAnswer(await row(collection, id).get())),
+    list: (collection) => twice(async () => queryAnswer(await db.collection(collection).get())),
+    set: (collection, id, value) => twice(() => row(collection, id).set(value)),
+    update: (collection, id, fields) => twice(() => row(collection, id).update(fields)),
+    remove: (collection, id) => twice(() => row(collection, id).delete()),
+    // One listener: on the row `id`, or on the whole collection when `id` is null. Returns the function that ends it.
+    // A listener that failed is dead; the page starts a new one.
+    watch(collection, id, next, failed) {
+      try {
+        const source = id === null ? db.collection(collection) : row(collection, id);
+        const read = id === null ? queryAnswer : documentAnswer;
+        return source.onSnapshot((snapshot) => next(read(snapshot)), (error) => failed(runtimeCode(error)));
+      } catch (error) {
+        failed(runtimeCode(error));
+        return () => {};
+      }
+    },
+  };
+}
+
+// ---- list-logic.js
+// The task list page's decisions (aip-358 D1, D3, D4): pure functions, no document and no runtime. The list on the
+// screen is computed here from what the artifact stores: the memo rows the skill wrote (`memos/`), with the person's
+// own changes (`tasks/`, `off/`) laid over them. Nothing in this file writes; a change is returned as data, and
+// list-store.js writes it.
+//
+// Every stored value is foreign text (a memo's words, a name, a title): it is read into a closed shape, kept as a
+// string, and never read as anything else.
+//
+// One of the page's sources, in the closed module form its generator joins: one-line imports from a sibling source,
+// `export function` and `export const` only, and every top-level name its own.
+
+const LIST_SCHEMA = 1;
+const LIST_LANGUAGES = ["hu", "en"];
+const LIST_STATUSES = ["open", "done", "all"];
+const TASK_FIELDS = ["text", "owner", "due"];
+// What a memo writes where it states no owner or due date (design D5): read as an empty field, so the id of a task
+// does not depend on which of them the memo used.
+const UNSTATED_WORDS = ["nincs megadva", "nem hangzott el", "not stated"];
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The hash of an id. Its own SHA-256, because an id must be the same in every browser and is needed without waiting;
+// the constants are the standard's, written out, and the tests hold the result against Node's own.
+
+const SHA_ROUND = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+const SHA_START = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+
+// The text as UTF-8 bytes; a lone surrogate becomes U+FFFD, as an encoder writes it.
+function utf8Bytes(text) {
+  const out = [];
+  for (const ch of String(text)) {
+    let c = ch.codePointAt(0);
+    if (c >= 0xd800 && c <= 0xdfff) c = 0xfffd;
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  return out;
+}
+
+function sha256Hex(text) {
+  const bytes = utf8Bytes(text);
+  const bits = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const high = Math.floor(bits / 4294967296);
+  bytes.push((high >>> 24) & 255, (high >>> 16) & 255, (high >>> 8) & 255, high & 255);
+  bytes.push((bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+  const h = SHA_START.slice();
+  const w = new Array(64);
+  const rot = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let at = 0; at < bytes.length; at += 64) {
+    for (let i = 0; i < 16; i++) {
+      const p = at + i * 4;
+      w[i] = ((bytes[p] << 24) | (bytes[p + 1] << 16) | (bytes[p + 2] << 8) | bytes[p + 3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, k] = h;
+    for (let i = 0; i < 64; i++) {
+      const s1 = rot(e, 6) ^ rot(e, 11) ^ rot(e, 25);
+      const t1 = (k + s1 + ((e & f) ^ (~e & g)) + SHA_ROUND[i] + w[i]) >>> 0;
+      const s0 = rot(a, 2) ^ rot(a, 13) ^ rot(a, 22);
+      const t2 = (s0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      k = g;
+      g = f;
+      f = e;
+      e = (d + t1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (t1 + t2) >>> 0;
+    }
+    const round = [a, b, c, d, e, f, g, k];
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + round[i]) >>> 0;
+  }
+  return h.map((x) => x.toString(16).padStart(8, "0")).join("");
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ids (design D1, D3)
+
+// The shape of the stamp the engine puts in a meeting record's name (`src/knowledge/meeting-history.ts`, STAMP).
+const RECORD_STAMP = "\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}-\\d{3}Z";
+const STAMPED_RECORD = new RegExp(`^(.*?-${RECORD_STAMP})(?:-memo(?:-${RECORD_STAMP})?|-summary|-stitched)?$`);
+
+// What a row's name may hold in the artifact's store (design D1): ASCII letters, digits and `_ - . ~ : @ +`.
+const ROW_NAME_OTHER = /[^A-Za-z0-9_\-.~:@+]/gu;
+const ROW_NAME_LENGTH = 180;
+
+// A name the store accepts, by the fixed rule of design D1: every other character becomes `_`, and of a longer name
+// the last ROW_NAME_LENGTH characters stay, because the time stamp is at the end. An accented letter is read as one
+// character however the file system wrote it (composed, or a letter and its accent apart), so the name is the same on
+// every machine.
+function rowName(name) {
+  const safe = String(name === null || name === undefined ? "" : name).normalize("NFC").replace(ROW_NAME_OTHER, "_");
+  return safe.length > ROW_NAME_LENGTH ? safe.slice(safe.length - ROW_NAME_LENGTH) : safe;
+}
+
+// A meeting's id from the file `meeting_list` names for it: the name without folder and extension, and without the
+// closing part that tells a memo (`-memo`, and a rotated `-memo-<stamp>`), a summary or a stitched transcript from the
+// archive, then made a name the store accepts (`rowName`). So the id is the same whichever file of the meeting the
+// engine names, and holds no path. The name is cut at its first stamp: a meeting file whose own name ends in `-memo`
+// keeps it.
+function meetingId(file) {
+  const name = String(file === null || file === undefined ? "" : file).split(/[\\/]/).pop().replace(/\.[A-Za-z0-9]+$/, "");
+  const stamped = STAMPED_RECORD.exec(name);
+  return rowName(stamped ? stamped[1] : name.replace(/-(?:memo|summary|stitched)$/, ""));
+}
+
+// A text as it is compared: without case, punctuation, invisible characters and extra spaces. Never shown.
+function matchKey(text) {
+  return String(text === null || text === undefined ? "" : text)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\p{P}\p{Cc}\p{Cf}]+/gu, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+
+// The id of a memo's task: its meeting, text, owner and due date, and its place among the rows of that memo that are
+// equal in all three (`nth` of `of`; 1 of 1 for a row that has no equal). Whatever changes in a memo, a row's id is never
+// the id another row had: a changed date makes a new task, as new words do, and the person joins the two (design D3).
+function memoTaskId(meeting, text, owner, due, nth, of) {
+  const parts = ["task", String(meeting), matchKey(text), matchKey(owner), matchKey(due), String(nth || 1), String(of || 1)];
+  return "m" + sha256Hex(parts.join("\u0000")).slice(0, 32);
+}
+
+// The ids of a memo's tasks, in the memo's order: the one place that says which row is which (design D3). Rows equal
+// in all three cannot be told apart, so how many there are is in their ids: when one of them is dropped or added, a
+// tick stays on a row marked as gone, for the person to join, and never lands on one of the others.
+function memoTaskIds(meeting, tasks) {
+  const keys = tasks.map((fields) => [fields.text, fields.owner, fields.due].map(matchKey).join("\u0000"));
+  const total = new Map();
+  for (const key of keys) total.set(key, (total.get(key) || 0) + 1);
+  const seen = new Map();
+  return tasks.map((fields, at) => {
+    const nth = (seen.get(keys[at]) || 0) + 1;
+    seen.set(keys[at], nth);
+    return memoTaskId(meeting, fields.text, fields.owner, fields.due, nth, total.get(keys[at]));
+  });
+}
+
+// The id of a task the person added: the time first, so the ids sort in the order the tasks were added, then the
+// caller's random part.
+function handTaskId(nowMs, random) {
+  const time = Math.max(0, Math.floor(Number(nowMs) || 0)).toString(36).padStart(9, "0");
+  const tail = String(random === null || random === undefined ? "" : random).toLowerCase().replace(/[^0-9a-z]/g, "").slice(0, 16).padStart(8, "0");
+  return "h" + time + tail;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Stored rows, read into their closed shapes
+
+function isRecord(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+function cleanText(v) {
+  return typeof v === "string" ? v.trim() : "";
+}
+
+// An owner or a due date of a memo: a dash alone, or one of the words for "not stated", is an empty field.
+function statedField(v) {
+  const text = cleanText(v);
+  const key = matchKey(text);
+  return key === "" || UNSTATED_WORDS.includes(key) ? "" : text;
+}
+
+function memoFields(v) {
+  const from = isRecord(v) ? v : {};
+  return { text: cleanText(from.text), owner: statedField(from.owner), due: statedField(from.due) };
+}
+
+// `meta/list`, or null when the artifact is not a filled list of this schema.
+function readListMeta(value) {
+  if (!isRecord(value) || value.schema !== LIST_SCHEMA) return null;
+  return {
+    project: cleanText(value.project),
+    language: LIST_LANGUAGES.includes(value.language) ? value.language : LIST_LANGUAGES[0],
+    updatedAt: cleanText(value.updatedAt),
+    from: cleanText(value.from),
+    to: cleanText(value.to),
+  };
+}
+
+// A `memos/<meeting>` row. A task with no text is no task.
+function readMemoRow(value) {
+  if (!isRecord(value)) return null;
+  const tasks = Array.isArray(value.tasks) ? value.tasks.map(memoFields).filter((t) => t.text !== "") : [];
+  return { title: cleanText(value.title), startedAt: cleanText(value.startedAt), tasks };
+}
+
+// A `tasks/<id>` row: a memo's task the person touched, or a task the person added. The keys come in one fixed order,
+// so two equal rows are equal as JSON too. A correction stored as `null` is a correction taken back and reads as no
+// correction: the page's writes are merged into the row, and a merge cannot remove a field (design D1).
+function readTaskRow(value) {
+  if (!isRecord(value)) return null;
+  const from = isRecord(value.edit) ? value.edit : {};
+  if (value.hand === true) {
+    return { hand: true, edit: { text: cleanText(from.text), owner: cleanText(from.owner), due: cleanText(from.due) }, done: value.done === true, removed: value.removed === true };
+  }
+  if (typeof value.meeting !== "string" || value.meeting === "") return null;
+  const edit = {};
+  for (const field of TASK_FIELDS) if (typeof from[field] === "string") edit[field] = from[field].trim();
+  return { meeting: value.meeting, memo: memoFields(value.memo), edit, done: value.done === true, removed: value.removed === true };
+}
+
+// Whether a row holds anything of the person: a tick, a correction or a removal. A row without any of them stays
+// stored and counts as untouched (design D1): its task follows the memo, and goes with it (D4). A task the person
+// added is the person's own in any state.
+function rowTouched(row) {
+  if (!row) return false;
+  return row.hand === true || row.done || row.removed || TASK_FIELDS.some((field) => row.edit[field] !== undefined);
+}
+
+// Whether two stored rows read as the same row.
+function sameTaskRow(a, b) {
+  const one = readTaskRow(a);
+  const other = readTaskRow(b);
+  return one !== null && other !== null && JSON.stringify(one) === JSON.stringify(other);
+}
+
+// An `off/<meeting>` row: the row itself says the meeting is off; it keeps what the foot of the page shows.
+function readOffRow(value) {
+  const from = isRecord(value) ? value : {};
+  return { title: cleanText(from.title), startedAt: cleanText(from.startedAt) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The list (design D1, D3, D4)
+
+function startOf(startedAt) {
+  const at = Date.parse(startedAt);
+  return Number.isNaN(at) ? null : at;
+}
+
+// Newest first; a meeting with no readable start last; the id decides a tie.
+function newestFirst(a, b) {
+  const ta = startOf(a.startedAt);
+  const tb = startOf(b.startedAt);
+  if (ta !== tb) {
+    if (ta === null) return 1;
+    if (tb === null) return -1;
+    return tb - ta;
+  }
+  return a.meeting < b.meeting ? 1 : a.meeting > b.meeting ? -1 : 0;
+}
+
+function shownField(edit, memo, field) {
+  return edit[field] !== undefined ? edit[field] : memo[field];
+}
+
+function memoTask(id, meeting, memo, row, gone) {
+  const edit = row ? row.edit : {};
+  return {
+    id,
+    hand: false,
+    meeting,
+    text: shownField(edit, memo, "text"),
+    owner: shownField(edit, memo, "owner"),
+    due: shownField(edit, memo, "due"),
+    done: row ? row.done : false,
+    // Design D4: the person touched it and its row is no longer in the memo.
+    gone,
+    touched: rowTouched(row),
+    memo,
+    edit,
+    // The stored row as this list read it (null: none). A join holds the old task's against what is stored then.
+    row,
+  };
+}
+
+function handTask(id, row) {
+  return { id, hand: true, meeting: null, text: row.edit.text, owner: row.edit.owner, due: row.edit.due, done: row.done, gone: false, touched: true, memo: null, edit: row.edit, row };
+}
+
+// The list as the page shows it, from the stored rows: `{meta, memos, tasks, off}`, where `meta` is the value of
+// `meta/list` (or null) and the others are lists of `{id, value}`.
+//
+// - Without `meta/list` the state is "unfilled": the list was never filled, or the visitor is not its owner (design
+//   D2: a lower level gets empty lists and no error, so the two cannot be told apart). Nothing else is returned then.
+// - A memo's task with no row in `tasks/` is open and follows the memo. With a row, the person's changes are laid over
+//   the memo's words; a removed one is not shown, whether the memo has it or has it again.
+// - A row in `tasks/` whose task is no longer in its memo is shown as `gone`, with the words it had, while it holds a
+//   tick or a correction. A row that holds nothing of the person is not shown: its task follows the memo.
+// - A meeting in `off/` is not shown, and neither are its rows, whatever `memos/` holds for it.
+//
+// Groups: the person's own tasks first (newest first), then the meetings, newest first. In a meeting the memo's tasks
+// come in the memo's order, then the ones that left it. A meeting whose tasks were all removed keeps its group, with
+// no task; `filterList` leaves such a group out.
+function computeList(data) {
+  const input = isRecord(data) ? data : {};
+  const meta = readListMeta(input.meta);
+  if (!meta) return { state: "unfilled", meta: null, groups: [], off: [] };
+  const entries = (list) => (Array.isArray(list) ? list.filter((e) => isRecord(e) && typeof e.id === "string" && e.id !== "") : []);
+
+  const offIds = new Set();
+  const off = [];
+  for (const entry of entries(input.off)) {
+    if (offIds.has(entry.id)) continue;
+    offIds.add(entry.id);
+    off.push({ meeting: entry.id, ...readOffRow(entry.value) });
+  }
+  off.sort(newestFirst);
+
+  const rows = new Map();
+  for (const entry of entries(input.tasks)) {
+    const row = readTaskRow(entry.value);
+    if (row && !rows.has(entry.id)) rows.set(entry.id, row);
+  }
+
+  const groups = new Map();
+  const matched = new Set();
+  for (const entry of entries(input.memos)) {
+    const memo = readMemoRow(entry.value);
+    if (!memo || offIds.has(entry.id) || groups.has(entry.id)) continue;
+    const group = { meeting: entry.id, title: memo.title, startedAt: memo.startedAt, tasks: [] };
+    groups.set(entry.id, group);
+    const ids = memoTaskIds(entry.id, memo.tasks);
+    memo.tasks.forEach((fields, at) => {
+      const id = ids[at];
+      const found = rows.get(id);
+      const row = found && !found.hand && found.meeting === entry.id ? found : null;
+      if (row) matched.add(id);
+      if (row && row.removed) return;
+      group.tasks.push(memoTask(id, entry.id, fields, row, false));
+    });
+  }
+
+  const hand = [];
+  const left = [];
+  for (const [id, row] of rows) {
+    if (row.removed || matched.has(id)) continue;
+    if (row.hand) hand.push(handTask(id, row));
+    else if (!offIds.has(row.meeting) && rowTouched(row)) left.push(memoTask(id, row.meeting, row.memo, row, true));
+  }
+  left.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const task of left) {
+    // A touched task whose meeting has no row in `memos/` any more keeps its place, under a meeting with no title.
+    if (!groups.has(task.meeting)) groups.set(task.meeting, { meeting: task.meeting, title: "", startedAt: "", tasks: [] });
+    groups.get(task.meeting).tasks.push(task);
+  }
+  hand.sort((a, b) => (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
+
+  const meetings = [...groups.values()].sort(newestFirst);
+  return {
+    state: "list",
+    meta,
+    groups: hand.length ? [{ meeting: null, title: "", startedAt: "", tasks: hand }, ...meetings] : meetings,
+    off,
+  };
+}
+
+function findTask(list, id) {
+  for (const group of list.groups) for (const task of group.tasks) if (task.id === id) return task;
+  return null;
+}
+
+// The owners of the list's tasks, for the filter: one entry per name as compared, shown as first written, in the
+// order of the compared form; `none` says that a task has no owner.
+function listOwners(list) {
+  const names = new Map();
+  let none = false;
+  for (const group of list.groups) {
+    for (const task of group.tasks) {
+      const key = matchKey(task.owner);
+      if (key === "") none = true;
+      else if (!names.has(key)) names.set(key, task.owner);
+    }
+  }
+  const owners = [...names].map(([key, name]) => ({ key, name })).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return { owners, none };
+}
+
+// The groups a filter shows: `status` is one of LIST_STATUSES; `owner` is null for everyone, "" for the tasks with no
+// owner, else an owner's `key`. A task that left its memo passes every filter (design D4): it is where the person
+// looks when a finished task seems to have come back. A group left with no task is not returned.
+function filterList(list, filter) {
+  const status = filter && LIST_STATUSES.includes(filter.status) ? filter.status : LIST_STATUSES[0];
+  const owner = filter && typeof filter.owner === "string" ? filter.owner : null;
+  const passes = (task) => {
+    if (task.gone) return true;
+    if (status === "open" && task.done) return false;
+    if (status === "done" && !task.done) return false;
+    return owner === null || matchKey(task.owner) === owner;
+  };
+  return list.groups.map((group) => ({ ...group, tasks: group.tasks.filter(passes) })).filter((group) => group.tasks.length > 0);
+}
+
+// The tasks a task that left its memo may be joined with (design D3): the open tasks its meeting's memo has now. A ticked
+// one may take the ticked ones too: a join that failed half way left both ticked, and the person can still finish it.
+function joinTargets(list, task) {
+  if (!task || task.hand || !task.gone) return [];
+  const group = list.groups.find((g) => g.meeting === task.meeting);
+  return group ? group.tasks.filter((t) => !t.gone && (!t.done || task.done) && t.id !== task.id) : [];
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The person's changes, as data (design D1, "The page has no versions"). A change names only the fields the person
+// changed. The page never writes back a whole row that it read: `changeWrite` turns a change into a merge of those
+// fields, or into a whole row only where none is stored. So what another tab did to another field stays.
+
+function changeBase(task) {
+  return task.hand ? { hand: true } : { meeting: task.meeting, memo: { ...task.memo } };
+}
+
+function tickChange(task, done) {
+  return { id: task.id, base: changeBase(task), set: { done: done === true } };
+}
+
+// Removal keeps the row with `removed`, so the task stays removed when the memo has it again, and can be undone.
+function removeChange(task) {
+  return { id: task.id, base: changeBase(task), set: { removed: true } };
+}
+
+// A correction from the editor (design D3). `opened` holds the three values the editor showed when it opened, `values`
+// what it holds at saving, and `task` is the task as the list has it now. Only a field the person changed while the
+// editor was open is in the change: a field left alone is not sent, so it cannot erase a correction that another tab
+// made meanwhile. A field set to the memo's own word is a correction taken back (null), and follows the memo again.
+// An empty text is refused (null). A change with no field is no write.
+function editChange(task, opened, values) {
+  const shown = isRecord(opened) ? opened : {};
+  const given = isRecord(values) ? values : {};
+  const edit = {};
+  for (const field of TASK_FIELDS) {
+    if (typeof given[field] !== "string") continue;
+    const value = given[field].trim();
+    if (field === "text" && value === "") return null;
+    if (typeof shown[field] !== "string" || value === shown[field].trim()) continue;
+    edit[field] = !task.hand && value === task.memo[field] ? null : value;
+  }
+  return { id: task.id, base: changeBase(task), set: { edit } };
+}
+
+// The change that takes `change` back on `task` as it was before it: the earlier tick, the removal, and the earlier
+// corrections of the fields that `change` wrote. Nothing else is in it.
+function undoChange(task, change) {
+  const set = {};
+  if (change.set.done !== undefined) set.done = task.done;
+  if (change.set.removed !== undefined) set.removed = false;
+  if (change.set.edit) {
+    set.edit = {};
+    for (const field of Object.keys(change.set.edit)) set.edit[field] = task.edit[field] !== undefined ? task.edit[field] : null;
+  }
+  return { id: task.id, base: changeBase(task), set };
+}
+
+// A task the person adds; `id` from `handTaskId`. An empty text is refused (null).
+function addChange(id, values) {
+  const given = isRecord(values) ? values : {};
+  const text = cleanText(given.text);
+  if (text === "") return null;
+  return { id, base: { hand: true }, create: { text, owner: cleanText(given.owner), due: cleanText(given.due) } };
+}
+
+// The fields of a change as they are merged into a stored row, or null when it has none.
+function changeFields(change) {
+  const set = isRecord(change.set) ? change.set : {};
+  const fields = {};
+  if (typeof set.done === "boolean") fields.done = set.done;
+  if (typeof set.removed === "boolean") fields.removed = set.removed;
+  if (isRecord(set.edit)) {
+    const edit = {};
+    for (const field of TASK_FIELDS) {
+      if (typeof set.edit[field] === "string") edit[field] = set.edit[field];
+      // A task the person added has no memo to follow: only a memo's task takes a correction back.
+      else if (set.edit[field] === null && !change.base.hand) edit[field] = null;
+    }
+    if (Object.keys(edit).length) fields.edit = edit;
+  }
+  return Object.keys(fields).length ? fields : null;
+}
+
+// What a change writes to `tasks/<id>`, from the row stored there (null: no row):
+// - `{kind: "update", fields}`: the row exists, and only the changed fields are merged into it;
+// - `{kind: "set", row}`: no row is stored, and the whole row is written. The caller writes it only after a read that
+//   the store itself confirmed (list-store.js);
+// - `{kind: "none"}`: nothing to write. A change that would only store "no tick, no correction, no removal" where no
+//   row is stored writes nothing; a row that is stored is never deleted for holding nothing (design D1);
+// - `{kind: "refused"}`: the stored row is not a row this change can be laid on. A task the person added is never
+//   made again from a change: without its row there is nothing to change.
+// A stored value that does not read as a row counts as no row.
+function changeWrite(stored, change) {
+  const current = readTaskRow(stored);
+  if (change.create) {
+    return current ? { kind: "none" } : { kind: "set", row: { hand: true, edit: { ...change.create }, done: false, removed: false } };
+  }
+  const fields = changeFields(change);
+  if (!fields) return { kind: "none" };
+  if (change.base.hand) return current && current.hand ? { kind: "update", fields } : { kind: "refused" };
+  if (current) return current.hand ? { kind: "refused" } : { kind: "update", fields };
+  const edit = {};
+  for (const field of TASK_FIELDS) if (fields.edit && typeof fields.edit[field] === "string") edit[field] = fields.edit[field];
+  // The memo's own words are kept beside the changes, for the day the row leaves the memo.
+  const row = { meeting: change.base.meeting, memo: memoFields(change.base.memo), edit, done: fields.done === true, removed: fields.removed === true };
+  return rowTouched(row) ? { kind: "set", row } : { kind: "none" };
+}
+
+// A row after `fields` were merged into it, as the store merges them: nested objects field by field.
+function mergedTaskRow(row, fields) {
+  const edit = { ...row.edit };
+  if (fields.edit) for (const field of Object.keys(fields.edit)) edit[field] = fields.edit[field];
+  return readTaskRow({ ...row, ...fields, edit });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Joining (design D3): the person says that `old`, a task that left its memo, is `target`, an open task of the same
+// meeting's memo. The target keeps its own words, takes the old task's tick, and takes its owner and due corrections
+// where it has none of its own; the old task's correction of its text goes with the old words. Then the old row is
+// deleted. The two writes come in that order (list-store.js), so a failure between them leaves both rows.
+
+// What the person asked for, from the two tasks as the page showed them. Null when the two cannot be joined.
+function joinPlan(old, target) {
+  if (!old || !target || old.hand || target.hand || !old.gone || !old.row || target.gone || (target.done && !old.done)) return null;
+  if (old.meeting !== target.meeting || old.id === target.id) return null;
+  return { old: { id: old.id, row: old.row }, target: { id: target.id, meeting: target.meeting, memo: { ...target.memo } } };
+}
+
+// What the join writes, from both rows as they are stored at that moment (null: no row). What the person sees may be
+// older than what is stored, so:
+// - `{refused: true}` when the old row is gone or is no longer as the person saw it, or when the stored new task was
+//   removed. Nothing is written then, and the list is shown anew.
+// - The tick is only ever handed over: an open old task writes no "open" over a new task that was ticked meanwhile.
+// - A correction is handed over only where the stored new task has none of its own.
+// `write` is the new task's write, in the kinds of `changeWrite`. `undo` holds the old row, and the new task's row
+// before and after the write, for `undoJoinWrite`.
+function joinWrite(plan, storedOld, storedTarget) {
+  const old = readTaskRow(storedOld);
+  if (!old || old.hand || old.removed || !sameTaskRow(old, plan.old.row)) return { refused: true };
+  const target = readTaskRow(storedTarget);
+  if (target && (target.hand || target.removed || target.meeting !== plan.target.meeting)) return { refused: true };
+  const fields = {};
+  if (old.done && !(target && target.done)) fields.done = true;
+  const edit = {};
+  for (const field of ["owner", "due"]) if (old.edit[field] !== undefined && !(target && target.edit[field] !== undefined)) edit[field] = old.edit[field];
+  if (Object.keys(edit).length) fields.edit = edit;
+  let write = { kind: "none" };
+  let after = target;
+  if (Object.keys(fields).length && target) {
+    write = { kind: "update", fields };
+    after = mergedTaskRow(target, fields);
+  } else if (Object.keys(fields).length) {
+    after = { meeting: plan.target.meeting, memo: memoFields(plan.target.memo), edit, done: fields.done === true, removed: false };
+    write = { kind: "set", row: after };
+  }
+  return {
+    write,
+    undo: { old: { id: plan.old.id, row: old }, target: { id: plan.target.id, fields: write.kind === "none" ? null : fields, after } },
+  };
+}
+
+// What the undo of a join writes, from both rows as they are stored at that moment:
+// - `old`: the old row is written again where none is stored; a row that is at the old id by now is left as it is.
+// - `target`: the fields the join wrote are taken back, only while the row is still what the join wrote. After a later
+//   change it is `{kind: "changed"}`: nothing is written to it, and the page says that something changed since. The
+//   row itself stays stored, with nothing of the person in it, where the join made it.
+function undoJoinWrite(undo, storedOld, storedTarget) {
+  const old = readTaskRow(storedOld) ? { kind: "none" } : { kind: "set", row: undo.old.row };
+  const wrote = undo.target.fields;
+  if (!wrote) return { old, target: { kind: "none" } };
+  if (!sameTaskRow(storedTarget, undo.target.after)) return { old, target: { kind: "changed" } };
+  const fields = {};
+  if (wrote.done !== undefined) fields.done = false;
+  if (wrote.edit) {
+    fields.edit = {};
+    for (const field of Object.keys(wrote.edit)) fields.edit[field] = null;
+  }
+  return { old, target: { kind: "update", fields } };
+}
+
+// ---- list-store.js
+// The task list page's reads and writes (aip-358 D1, D3): the one place the page changes stored rows. It works against
+// a small storage interface, so the tests run it on a fake; the page's runtime adapter gives the real one.
+//
+//   storage.get(collection, id)             -> {exists, value, fromCache}
+//   storage.list(collection)                -> {rows: [{id, value}], fromCache}
+//   storage.set(collection, id, value)      -> nothing; the whole row, made if absent; the last writer wins
+//   storage.update(collection, id, fields)  -> nothing; merged into the row, nested objects too; a missing row is
+//                                              refused with {code: "invalid_argument"}
+//   storage.remove(collection, id)          -> nothing; a row that is already gone is no failure
+//
+// `fromCache` is false only for an answer the store itself gave. A value that was read may be frozen: nothing here
+// changes one.
+//
+// The page's rows have no versions (design D1, "The page has no versions"): the last write wins. So the rules are:
+// - `load`, `receive` and `list` write nothing.
+// - Nothing is changed until an answer of the store itself has come for every collection.
+// - The page writes `tasks/` and `off/`. It never writes `meta/`, and its one write to `memos/` is deleting the row of
+//   a meeting the person took off the list.
+// - A row that exists gets `update` with only the fields the person changed, so another tab's change of another field
+//   stays. A whole row is written with `set` only where none is stored, after a read the store itself confirmed,
+//   only while its
+//   task is in the stored memo, and looked at once more. An `update` that finds no row is refused as "changed": another tab joined the task or took
+//   its meeting off, and the row is not made again.
+// - A row of `tasks/` is deleted only by a join, or with its meeting.
+// - One write at a time per row: the next one waits for it, so a quick tick and untick end as the person left them.
+// - A join and its undo read both rows anew first (design D3).
+// - A listener's answer (`receive`) also delivers this page's own writes, at once. So where one arrived while a write or
+//   a read was running, it stands, and the page's copy is not set back to what that write or read knew.
+//
+// A failure is returned as `{ok: false, code}`: a code of the closed lists below, never a stored value or a message.
+//
+// One of the page's sources, in the closed module form its generator joins.
+
+const LIST_META_ID = "list";
+const LIST_COLLECTIONS = ["meta", "memos", "tasks", "off"];
+// The codes of the page's storage (design, appendix). Any other one reads as "unavailable".
+const STORE_CODES = ["invalid_argument", "resource_exhausted", "quota_exceeded", "unavailable", "revoked", "not_granted", "capability_disabled", "capability_removed", "transform_error"];
+const STORE_UNAVAILABLE = "unavailable";
+const STORE_MISSING_ROW = "invalid_argument";
+// This file's own codes: nothing was read yet; no answer of the store itself has come yet for every collection; what
+// is stored is not what the person saw, so nothing was written and the list is to be shown anew.
+const STORE_NOT_LOADED = "notLoaded";
+const STORE_NOT_CONFIRMED = "notConfirmed";
+const STORE_CHANGED = "changed";
+
+function storeFailure(error) {
+  return error && STORE_CODES.includes(error.code) ? error.code : STORE_UNAVAILABLE;
+}
+
+function plainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+// A value after `fields` were merged into it, as the storage's `update` merges them. For the page's own copy only.
+function mergedValue(value, fields) {
+  const out = plainObject(value) ? { ...value } : {};
+  for (const key of Object.keys(fields)) out[key] = plainObject(fields[key]) ? mergedValue(out[key], fields[key]) : fields[key];
+  return out;
+}
+
+function createListStore(storage) {
+  // What the page last read or wrote: `meta` as its value or null, the other collections as id -> value.
+  const rows = { meta: null, memos: new Map(), tasks: new Map(), off: new Map() };
+  // The collections that have answered at all, and those for which an answer of the store itself has come.
+  const answered = new Set();
+  const sure = new Set();
+  // How many answers of each collection were taken: tells a write whether a newer one arrived while it ran.
+  const taken = { meta: 0, memos: 0, tasks: 0, off: 0 };
+  // The last write of each row that is still running, by "collection/id".
+  const turns = new Map();
+
+  function loaded() {
+    return LIST_COLLECTIONS.every((collection) => answered.has(collection));
+  }
+
+  function confirmed() {
+    return LIST_COLLECTIONS.every((collection) => sure.has(collection));
+  }
+
+  function notReady() {
+    if (!loaded()) return { ok: false, code: STORE_NOT_LOADED };
+    return confirmed() ? null : { ok: false, code: STORE_NOT_CONFIRMED };
+  }
+
+  // One collection's answer, as `get` gives it for `meta` and `list` for the others; a listener's answers come here too.
+  function receive(collection, answer) {
+    if (collection === "meta") rows.meta = answer && answer.exists === true && plainObject(answer.value) ? answer.value : null;
+    else rows[collection] = new Map((answer && Array.isArray(answer.rows) ? answer.rows : []).map((row) => [row.id, row.value]));
+    taken[collection] += 1;
+    answered.add(collection);
+    if (answer && answer.fromCache === false) sure.add(collection);
+  }
+
+  async function load() {
+    try {
+      const answers = await Promise.all([storage.get("meta", LIST_META_ID), storage.list("memos"), storage.list("tasks"), storage.list("off")]);
+      answers.forEach((answer, at) => receive(LIST_COLLECTIONS[at], answer));
+      return { ok: true, confirmed: confirmed() };
+    } catch (error) {
+      return { ok: false, code: storeFailure(error) };
+    }
+  }
+
+  // The stored rows as `computeList` takes them, or null before the first load.
+  function data() {
+    if (!loaded()) return null;
+    const entries = (map) => [...map].map(([id, value]) => ({ id, value }));
+    return { meta: rows.meta, memos: entries(rows.memos), tasks: entries(rows.tasks), off: entries(rows.off) };
+  }
+
+  function list() {
+    return computeList(data());
+  }
+
+  // `work` runs when every earlier write of these rows has ended, whatever their end was.
+  function inTurn(keys, work) {
+    const earlier = keys.map((key) => turns.get(key)).filter(Boolean);
+    const run = Promise.all(earlier).then(work);
+    const turn = run.then(() => undefined, () => undefined);
+    for (const key of keys) turns.set(key, turn);
+    turn.then(() => {
+      for (const key of keys) if (turns.get(key) === turn) turns.delete(key);
+    });
+    return run;
+  }
+
+  // One row read anew. Only an answer of the store itself counts; the value is null when no row is stored.
+  async function readRow(collection, id) {
+    const before = taken[collection];
+    const answer = await storage.get(collection, id);
+    if (!answer || answer.fromCache !== false) throw Object.assign(new Error("not confirmed"), { code: STORE_UNAVAILABLE });
+    const value = answer.exists === true && plainObject(answer.value) ? answer.value : null;
+    if (taken[collection] !== before) return value;
+    if (value === null) rows[collection].delete(id);
+    else rows[collection].set(id, value);
+    return value;
+  }
+
+  // The page's own copy after a write of the store (null: the row is gone).
+  function keep(collection, id, value, before) {
+    if (taken[collection] !== before) return;
+    if (value === null) rows[collection].delete(id);
+    else rows[collection].set(id, value);
+  }
+
+  async function deleteRow(collection, id) {
+    const before = taken[collection];
+    await storage.remove(collection, id);
+    keep(collection, id, null, before);
+  }
+
+  // One write in the kinds of `changeWrite`: a whole row, or fields merged into `stored`.
+  async function writeRow(collection, id, write, stored) {
+    const before = taken[collection];
+    if (write.kind === "set") {
+      await storage.set(collection, id, write.row);
+      keep(collection, id, write.row, before);
+    } else {
+      await storage.update(collection, id, write.fields);
+      keep(collection, id, mergedValue(stored, write.fields), before);
+    }
+  }
+
+  function removeRow(collection, id) {
+    return inTurn([collection + "/" + id], async () => {
+      try {
+        await deleteRow(collection, id);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, code: storeFailure(error) };
+      }
+    });
+  }
+
+  // A tick, a correction, a removal, a new task of the person, or the undo of one of them (list-logic.js). The write
+  // trusts the row the page last read, because only the changed fields are sent. Where the page knows of no row, it
+  // is read anew before a whole row is written.
+  function change(what) {
+    const not = notReady();
+    if (not) return Promise.resolve(not);
+    return inTurn(["tasks/" + what.id], async () => {
+      try {
+        const known = rows.tasks.has(what.id);
+        let stored = known ? rows.tasks.get(what.id) : await readRow("tasks", what.id);
+        let write = changeWrite(stored, what);
+        if (write.kind === "set" && known) {
+          stored = await readRow("tasks", what.id);
+          write = changeWrite(stored, what);
+        }
+        if (write.kind === "none") return { ok: true };
+        if (write.kind === "refused") return { ok: false, code: STORE_CHANGED };
+        if (write.kind === "set") {
+          if (!(await stillThere(what))) return { ok: false, code: STORE_CHANGED };
+          await writeRow("tasks", what.id, write, stored);
+          return await keepFirstWrite(what, write.row);
+        }
+        try {
+          await writeRow("tasks", what.id, write, stored);
+        } catch (error) {
+          // A row goes only with a join or with its meeting, both the person's acts in another tab. It is not made
+          // again from here: that would leave the task twice, the old one without its tick.
+          if (storeFailure(error) !== STORE_MISSING_ROW || (await readRow("tasks", what.id)) !== null) throw error;
+          return { ok: false, code: STORE_CHANGED };
+        }
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, code: storeFailure(error) };
+      }
+    });
+  }
+
+  // Whether a first write is still about a task of its meeting's memo as it is stored now. A page opened earlier may
+  // show a task that was since reworded, ticked and joined, and knows of no row for it: a new row would put the task
+  // on the list a second time. A task the person adds has no memo.
+  async function stillThere(what) {
+    if (what.create || what.base.hand) return true;
+    const memo = readMemoRow(await readRow("memos", what.base.meeting));
+    return memo !== null && memoTaskIds(what.base.meeting, memo.tasks).includes(what.id);
+  }
+
+  // Two tabs may both find no row and both write a whole one; the later one then lies over the earlier. So the first
+  // write of a row is looked at once more, and where another one lies there, this change is merged into it. A write
+  // that lands after this look still wins: the store has no versions (design D1).
+  async function keepFirstWrite(what, row) {
+    let now = null;
+    try {
+      now = await readRow("tasks", what.id);
+    } catch {
+      return { ok: true }; // the row is written; only the second look failed
+    }
+    if (now !== null && !sameTaskRow(now, row)) {
+      const write = changeWrite(now, what);
+      if (write.kind === "update") await writeRow("tasks", what.id, write, now);
+    }
+    return { ok: true };
+  }
+
+  // Design D3: both rows are read anew; the new task takes over first, the old row is deleted second. A refusal
+  // (`step: "read"`, code "changed") and a failure of the first write leave everything as it was; a failure of the
+  // second leaves both rows, and `undo` still takes the first write back.
+  function join(plan) {
+    const not = notReady();
+    if (not) return Promise.resolve(not);
+    return inTurn(["tasks/" + plan.old.id, "tasks/" + plan.target.id], async () => {
+      let step = null;
+      try {
+        const old = await readRow("tasks", plan.old.id);
+        const target = await readRow("tasks", plan.target.id);
+        step = joinWrite(plan, old, target);
+        if (step.refused) return { ok: false, code: STORE_CHANGED, step: "read" };
+        if (step.write.kind !== "none") await writeRow("tasks", plan.target.id, step.write, target);
+      } catch (error) {
+        return { ok: false, code: storeFailure(error), step: step ? "takeOver" : "read" };
+      }
+      try {
+        await deleteRow("tasks", plan.old.id);
+      } catch (error) {
+        return { ok: false, code: storeFailure(error), step: "deleteOld", undo: step.undo };
+      }
+      return { ok: true, undo: step.undo };
+    });
+  }
+
+  // Both rows are read anew. The old row comes back first, then the joined task gives back what the join gave it, so
+  // a failure between the two loses nothing either. A row that is at the old id again by now is left as it is. A
+  // joined task that was changed since is left as it is too, with the code "changed" at `step: "restoreTarget"`.
+  function undoJoin(undo) {
+    const not = notReady();
+    if (not) return Promise.resolve(not);
+    return inTurn(["tasks/" + undo.old.id, "tasks/" + undo.target.id], async () => {
+      let stage = "read";
+      try {
+        const old = await readRow("tasks", undo.old.id);
+        const target = await readRow("tasks", undo.target.id);
+        const step = undoJoinWrite(undo, old, target);
+        stage = "restoreOld";
+        if (step.old.kind === "set") await writeRow("tasks", undo.old.id, step.old, null);
+        stage = "restoreTarget";
+        if (step.target.kind === "changed") return { ok: false, code: STORE_CHANGED, step: stage };
+        if (step.target.kind === "update") await writeRow("tasks", undo.target.id, step.target, target);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, code: storeFailure(error), step: stage };
+      }
+    });
+  }
+
+  // The person takes a meeting off the list. `off/<meeting>` is written first, where it is not stored yet: from then
+  // on the page does not show the meeting and the skill does not write it. Only then are its rows deleted, the tasks
+  // read anew for it. `shown` is the group's title and start, for the list of the meetings taken off.
+  async function takeOff(meeting, shown) {
+    const not = notReady();
+    if (not) return not;
+    const from = shown || {};
+    const marked = await inTurn(["off/" + meeting], async () => {
+      try {
+        if ((await readRow("off", meeting)) !== null) return { ok: true };
+        const row = { title: typeof from.title === "string" ? from.title : "", startedAt: typeof from.startedAt === "string" ? from.startedAt : "" };
+        await writeRow("off", meeting, { kind: "set", row }, null);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, code: storeFailure(error) };
+      }
+    });
+    if (!marked.ok) return { ok: false, code: marked.code, step: "off" };
+    let failed = null;
+    try {
+      const answer = await storage.list("tasks");
+      receive("tasks", { rows: answer && answer.rows });
+    } catch (error) {
+      failed = { ok: false, code: storeFailure(error), step: "tasks" };
+    }
+    if (!failed) {
+      for (const [id, value] of [...rows.tasks]) {
+        const task = readTaskRow(value);
+        if (!task || task.hand || task.meeting !== meeting) continue;
+        const deleted = await removeRow("tasks", id);
+        if (!deleted.ok && !failed) failed = { ok: false, code: deleted.code, step: "tasks" };
+      }
+    }
+    const memo = await removeRow("memos", meeting);
+    if (!memo.ok && !failed) failed = { ok: false, code: memo.code, step: "memos" };
+    return failed || { ok: true };
+  }
+
+  // The meeting comes back to the list: the skill writes its memo again with the next refresh.
+  function takeBack(meeting) {
+    const not = notReady();
+    if (not) return Promise.resolve(not);
+    return removeRow("off", meeting);
+  }
+
+  return { load, receive, confirmed, data, list, change, join, undoJoin, takeOff, takeBack };
+}
+
+// ---- list-view.js
+// What the task list page shows (aip-358 D8): pure functions, no document and no runtime. Every sentence is the name of
+// a catalogue key (`{ key, vars }`); what is stored in the artifact stays data (`{ text }`, or a value of `vars`) and
+// is never read as anything else.
+//
+// One of the page's sources, in the closed module form its generator joins.
+
+
+// The codes that say the page has no storage here (plan or sign-in), and the one that is final for this page load.
+const NO_STORAGE_CODES = ["not_granted", "capability_disabled", "capability_removed"];
+const REVOKED_CODE = "revoked";
+// The states of the page. Only "list" shows tasks and controls.
+const SCREEN_STATES = ["loading", "slow", "noStorage", "failed", "revoked", "unfilled", "list"];
+
+// Every catalogue key the page asks for: the catalogues and their test cover exactly these. The keys under
+// `taskList.consent.` belong to the skill and are not part of the page.
+const TASK_TEXT_KEYS = [
+  "taskList.title",
+  "taskList.titlePlain",
+  "taskList.updated",
+  "taskList.updatedPeriod",
+  "taskList.howToRefresh",
+  "taskList.again",
+  "taskList.filter.open",
+  "taskList.filter.done",
+  "taskList.filter.all",
+  "taskList.filter.owner",
+  "taskList.filter.everyone",
+  "taskList.filter.noOwner",
+  "taskList.add",
+  "taskList.group.hand",
+  "taskList.group.untitled",
+  "taskList.task.tick",
+  "taskList.task.owner",
+  "taskList.task.due",
+  "taskList.task.edit",
+  "taskList.task.editNamed",
+  "taskList.task.remove",
+  "taskList.task.removeNamed",
+  "taskList.task.gone",
+  "taskList.join.button",
+  "taskList.join.named",
+  "taskList.join.question",
+  "taskList.join.cancel",
+  "taskList.editor.text",
+  "taskList.editor.owner",
+  "taskList.editor.due",
+  "taskList.editor.save",
+  "taskList.editor.cancel",
+  "taskList.editor.emptyText",
+  "taskList.editor.oneAtATime",
+  "taskList.editor.orphan",
+  "taskList.takeOff.button",
+  "taskList.takeOff.named",
+  "taskList.takeOff.question",
+  "taskList.takeOff.confirm",
+  "taskList.takeOff.cancel",
+  "taskList.off.heading",
+  "taskList.off.back",
+  "taskList.off.backNamed",
+  "taskList.undo.button",
+  "taskList.undo.done",
+  "taskList.undo.reopened",
+  "taskList.undo.removed",
+  "taskList.undo.joined",
+  "taskList.say.saved",
+  "taskList.say.undone",
+  "taskList.say.takenOff",
+  "taskList.say.takenBack",
+  "taskList.save.failed",
+  "taskList.save.full",
+  "taskList.save.busy",
+  "taskList.save.revoked",
+  "taskList.save.changed",
+  "taskList.save.notConfirmed",
+  "taskList.save.joinHalf",
+  "taskList.save.undoChanged",
+  "taskList.save.takeOffHalf",
+  "taskList.stale.cached",
+  "taskList.stale.stopped",
+  "taskList.empty.allDone",
+  "taskList.empty.allDoneWayOut",
+  "taskList.empty.filtered",
+  "taskList.empty.filteredWayOut",
+  "taskList.empty.showAll",
+  "taskList.empty.none",
+  "taskList.foot.data",
+  "taskList.foot.build",
+  ...["loading", "slow", "noStorage", "failed", "revoked", "unfilled"].flatMap((s) => [`taskList.state.${s}.title`, `taskList.state.${s}.wayOut`]),
+];
+
+const sentence = (key, vars) => (vars ? { key, vars } : { key });
+
+// A stored time as the person reads it, in the machine's own zone; a value that is no time is shown as it is.
+function listWhen(value) {
+  const at = new Date(value);
+  if (!value || Number.isNaN(at.getTime())) return value || "";
+  const two = (n) => String(n).padStart(2, "0");
+  return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())} ${two(at.getHours())}:${two(at.getMinutes())}`;
+}
+
+// The sentence of a write that did not happen, by its code.
+function failureKey(code) {
+  if (code === "quota_exceeded") return "taskList.save.full";
+  if (code === "resource_exhausted") return "taskList.save.busy";
+  if (code === REVOKED_CODE) return "taskList.save.revoked";
+  if (code === STORE_CHANGED) return "taskList.save.changed";
+  if (code === STORE_NOT_CONFIRMED || code === STORE_NOT_LOADED) return "taskList.save.notConfirmed";
+  return "taskList.save.failed";
+}
+
+// Which state the page is in. `link` is "connecting", "noStorage" or "listening"; `list` is what the store computes, or
+// null before every collection has answered; `failure` is the code of a listener that died, or null. A list that is not
+// filled says so only when the store itself has answered: a cached empty answer is still loading.
+function screenState({ link, list, confirmed, failure, slow }) {
+  if (link === "noStorage" || NO_STORAGE_CODES.includes(failure)) return "noStorage";
+  if (list && list.state === "list") return "list";
+  if (list && confirmed) return "unfilled";
+  if (failure === REVOKED_CODE) return "revoked";
+  if (failure) return "failed";
+  return slow ? "slow" : "loading";
+}
+
+// The groups on the screen: the filter's, and the task in the editor whatever the filter says, in the list's order.
+function visibleGroups(list, filter, keepId) {
+  const shown = new Set();
+  for (const group of filterList(list, filter)) for (const task of group.tasks) shown.add(task.id);
+  if (keepId) shown.add(keepId);
+  return list.groups.map((group) => ({ ...group, tasks: group.tasks.filter((task) => shown.has(task.id)) })).filter((group) => group.tasks.length > 0);
+}
+
+// The filter as it can apply to this list: an owner nobody is any more reads as everyone.
+function usableFilter(list, filter) {
+  const status = LIST_STATUSES.includes(filter.status) ? filter.status : LIST_STATUSES[0];
+  const { owners, none } = listOwners(list);
+  const known = filter.owner === "" ? none : owners.some((o) => o.key === filter.owner);
+  return { status, owner: known ? filter.owner : null };
+}
+
+function headingOf(group) {
+  if (group.meeting === null) return sentence("taskList.group.hand");
+  return group.title ? { text: group.title } : sentence("taskList.group.untitled");
+}
+
+function taskModel(task, list, ui) {
+  const targets = joinTargets(list, task);
+  return {
+    id: task.id,
+    text: task.text,
+    done: task.done,
+    editing: !!ui.editor && ui.editor.id === task.id,
+    owner: task.owner ? sentence("taskList.task.owner", { owner: task.owner }) : sentence("taskList.filter.noOwner"),
+    due: task.due ? sentence("taskList.task.due", { due: task.due }) : null,
+    gone: task.gone ? sentence("taskList.task.gone") : null,
+    tickLabel: sentence("taskList.task.tick", { task: task.text }),
+    edit: { label: sentence("taskList.task.edit"), named: sentence("taskList.task.editNamed", { task: task.text }) },
+    remove: { label: sentence("taskList.task.remove"), named: sentence("taskList.task.removeNamed", { task: task.text }) },
+    join: targets.length ? { label: sentence("taskList.join.button"), named: sentence("taskList.join.named", { task: task.text }) } : null,
+    joining: targets.length && ui.joining === task.id
+      ? { question: sentence("taskList.join.question"), cancel: sentence("taskList.join.cancel"), targets: targets.map((t) => ({ id: t.id, text: t.text, owner: t.owner, due: t.due })) }
+      : null,
+  };
+}
+
+function groupModel(group, list, ui) {
+  const heading = headingOf(group);
+  return {
+    meeting: group.meeting,
+    heading,
+    time: group.meeting === null ? "" : listWhen(group.startedAt),
+    takeOff: group.meeting === null ? null : { label: sentence("taskList.takeOff.button"), named: sentence("taskList.takeOff.named", { title: heading }) },
+    confirm: group.meeting !== null && ui.taking === group.meeting
+      ? { question: sentence("taskList.takeOff.question"), yes: sentence("taskList.takeOff.confirm"), no: sentence("taskList.takeOff.cancel") }
+      : null,
+    tasks: group.tasks.map((task) => taskModel(task, list, ui)),
+  };
+}
+
+function emptyModel(list, filter, groups) {
+  const tasks = list.groups.flatMap((group) => group.tasks);
+  if (tasks.length === 0) return { line: sentence("taskList.empty.none"), wayOut: sentence("taskList.howToRefresh"), reset: null };
+  if (filter.status === "open" && filter.owner === null && tasks.every((task) => task.done)) {
+    return { line: sentence("taskList.empty.allDone"), wayOut: sentence("taskList.empty.allDoneWayOut"), reset: null };
+  }
+  if (groups.length) return null;
+  return { line: sentence("taskList.empty.filtered"), wayOut: sentence("taskList.empty.filteredWayOut"), reset: sentence("taskList.empty.showAll") };
+}
+
+// `listed`: the list is on the screen, so an editor with no row of its own says why.
+function editorModel(editor, groups, listed) {
+  if (!editor) return null;
+  const inRow = editor.id !== null && groups.some((group) => group.tasks.some((task) => task.id === editor.id));
+  return {
+    key: editor.key,
+    place: inRow ? editor.id : "top",
+    initial: editor.opened,
+    // What a screen reader hears when the focus enters: which task is in the editor.
+    name: editor.id === null ? sentence("taskList.add") : sentence("taskList.task.editNamed", { task: editor.opened.text }),
+    note: listed && editor.id !== null && !inRow ? sentence("taskList.editor.orphan") : null,
+    error: editor.error ? sentence(editor.error) : null,
+    saving: editor.saving === true,
+    labels: {
+      text: sentence("taskList.editor.text"),
+      owner: sentence("taskList.editor.owner"),
+      due: sentence("taskList.editor.due"),
+      save: sentence("taskList.editor.save"),
+      cancel: sentence("taskList.editor.cancel"),
+    },
+  };
+}
+
+function headModel(meta) {
+  if (!meta) return { title: sentence("taskList.titlePlain"), updated: null, hint: null };
+  const vars = { when: listWhen(meta.updatedAt), from: meta.from, to: meta.to };
+  return {
+    title: meta.project ? sentence("taskList.title", { project: meta.project }) : sentence("taskList.titlePlain"),
+    updated: !meta.updatedAt ? null : sentence(meta.from && meta.to ? "taskList.updatedPeriod" : "taskList.updated", vars),
+    hint: sentence("taskList.howToRefresh"),
+  };
+}
+
+// The whole screen. `input`: what `screenState` takes, and `filter` (`{status, owner}`), `editor` (`{key, id, opened,
+// error, saving}` or null), `joining` (a task id), `taking` (a meeting id), `undo` (a sentence's model or null),
+// `notice` (`{key, vars, retry}` or null), `said` (`{seq, line}`), `build`.
+function screenModel(input) {
+  const state = screenState(input);
+  const list = input.list;
+  const meta = list && list.meta ? list.meta : null;
+  const writable = state === "list" && input.confirmed === true && input.failure !== REVOKED_CODE;
+  const model = {
+    state,
+    lang: meta ? meta.language : LIST_LANGUAGES[0],
+    ...headModel(state === "list" ? meta : null),
+    message: null,
+    filters: null,
+    add: null,
+    banner: null,
+    notice: input.notice ? { line: sentence(input.notice.key, input.notice.vars), retry: input.notice.retry ? sentence("taskList.again") : null } : null,
+    undo: null,
+    empty: null,
+    groups: [],
+    off: null,
+    editor: null,
+    disabled: !writable,
+    said: input.said || { seq: 0, line: null },
+    footer: [sentence("taskList.foot.data"), sentence("taskList.foot.build", { build: input.build })],
+  };
+  if (state !== "list") {
+    model.message = {
+      title: sentence(`taskList.state.${state}.title`),
+      lines: [sentence(`taskList.state.${state}.wayOut`), ...(state === "unfilled" ? [sentence("taskList.howToRefresh")] : [])],
+      // "Újra" starts new listeners; a revoked page cannot be helped from here.
+      retry: state === "slow" || state === "failed" || state === "noStorage" ? sentence("taskList.again") : null,
+    };
+    // Typed text stays on the screen whatever happens to the list (design D8).
+    model.editor = editorModel(input.editor, [], false);
+    return model;
+  }
+
+  const filter = usableFilter(list, input.filter);
+  const { owners } = listOwners(list);
+  const groups = visibleGroups(list, filter, input.editor ? input.editor.id : null);
+  model.filters = {
+    status: LIST_STATUSES.map((id) => ({ id, label: sentence(`taskList.filter.${id}`), active: id === filter.status })),
+    owner: {
+      label: sentence("taskList.filter.owner"),
+      // A value is "all", "none", or "o:" and the owner's compared form, so no name can read as one of the two.
+      value: filter.owner === null ? "all" : filter.owner === "" ? "none" : "o:" + filter.owner,
+      options: [
+        { value: "all", label: sentence("taskList.filter.everyone") },
+        { value: "none", label: sentence("taskList.filter.noOwner") },
+        ...owners.map((o) => ({ value: "o:" + o.key, label: { text: o.name } })),
+      ],
+    },
+  };
+  model.add = { label: sentence("taskList.add") };
+  if (input.failure) model.banner = { line: sentence(input.failure === REVOKED_CODE ? "taskList.save.revoked" : "taskList.stale.stopped"), retry: input.failure === REVOKED_CODE ? null : sentence("taskList.again") };
+  else if (!input.confirmed) model.banner = { line: sentence("taskList.stale.cached"), retry: input.slow ? sentence("taskList.again") : null };
+  model.undo = input.undo ? { line: input.undo, button: sentence("taskList.undo.button") } : null;
+  const ui = { editor: input.editor, joining: input.joining, taking: input.taking };
+  model.groups = groups.map((group) => groupModel(group, list, ui));
+  model.empty = emptyModel(list, filter, groups);
+  model.off = list.off.length
+    ? {
+      heading: sentence("taskList.off.heading"),
+      rows: list.off.map((row) => {
+        const title = row.title ? { text: row.title } : sentence("taskList.group.untitled");
+        return { meeting: row.meeting, title, time: listWhen(row.startedAt), back: { label: sentence("taskList.off.back"), named: sentence("taskList.off.backNamed", { title }) } };
+      }),
+    }
+    : null;
+  model.editor = editorModel(input.editor, groups, true);
+  return model;
+}
+
+// The tasks on the screen, in the order they are drawn.
+function shownTaskIds(model) {
+  return model.groups.flatMap((group) => group.tasks.map((task) => task.id));
+}
+
+// The task the editor opens on: what it shows when it opens, which is what a saved field is measured against (D3).
+function openedValues(list, id) {
+  const task = id === null || !list ? null : findTask(list, id);
+  return task ? { text: task.text, owner: task.owner, due: task.due } : { text: "", owner: "", due: "" };
+}
+
+// ---- page-render.js
+// The task list page's screen (aip-358 D7, D8): elements only, and every stored value is set as text (`textContent`,
+// an input's `value`, an attribute's value), so it is shown as the characters it holds. No link is made and nothing is
+// loaded. The controls outside the list are built once and stay. The list is built again only when what it shows
+// changed; the editor is one element that is moved, never rebuilt, so typed text survives new data and a filter, and
+// the focus goes back to the control that had it.
+//
+// One of the page's sources, in the closed module form its generator joins.
+
+// Whether `el` is `wanted` or holds it.
+function holdsElement(el, wanted) {
+  return el === wanted || Array.from(el.children).some((child) => holdsElement(child, wanted));
+}
+
+// The first element under `el` with this focus key that a person could reach.
+function findFocus(el, key) {
+  if (el.hidden || el.disabled) return null;
+  if (el.focusKey === key) return el;
+  for (const child of Array.from(el.children)) {
+    const found = findFocus(child, key);
+    if (found) return found;
+  }
+  return null;
+}
+
+// `texts` is `{hu: {key: sentence}, en: {…}}`; `actions` is what the controls call. Returns `render(model)`, which
+// carries `render.values()` (what the editor holds), `render.focus(keys)` and `render.invalidate()`.
+function createScreen(doc, root, texts, actions) {
+  const make = (tag, className, parent) => {
+    const el = doc.createElement(tag);
+    if (className) el.className = className;
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+  const button = (className, parent, click, focusKey) => {
+    const el = make("button", className, parent);
+    el.setAttribute("type", "button");
+    el.addEventListener("click", click);
+    if (focusKey) el.focusKey = focusKey;
+    return el;
+  };
+
+  const header = make("header", "header", root);
+  const title = make("h1", "title", header);
+  const updated = make("p", "updated", header);
+  const hint = make("p", "hint", header);
+
+  const controls = make("div", "controls", root);
+  const statusBar = make("div", "statuses", controls);
+  const statusButtons = new Map();
+  const ownerLabel = make("label", "ownerFilter", controls);
+  const ownerText = make("span", "ownerText", ownerLabel);
+  const owner = make("select", "owner", ownerLabel);
+  owner.focusKey = "owner";
+  owner.addEventListener("change", () => actions.owner(owner.value));
+  const add = button("add", controls, () => actions.openEditor(null), "add");
+
+  const bannerBox = make("div", "banner", root);
+  const bannerLine = make("p", "bannerLine", bannerBox);
+  const bannerRetry = button("retry", bannerBox, () => actions.retry(), "bannerRetry");
+  const noticeBox = make("div", "notice", root);
+  const noticeLine = make("p", "noticeLine", noticeBox);
+  const noticeRetry = button("retry", noticeBox, () => actions.noticeRetry(), "noticeRetry");
+  const undoBox = make("div", "undo", root);
+  const undoLine = make("p", "undoLine", undoBox);
+  const undoButton = button("undoButton", undoBox, () => actions.undo(), "undo");
+
+  const message = make("div", "message", root);
+  const messageTitle = make("h2", "messageTitle", message);
+  const messageLines = make("div", "messageLines", message);
+  const messageRetry = button("retry", message, () => actions.retry(), "retry");
+
+  const editorTop = make("div", "editorTop", root);
+  const emptyBox = make("div", "empty", root);
+  const emptyLine = make("p", "emptyLine", emptyBox);
+  const emptyWayOut = make("p", "emptyWayOut", emptyBox);
+  const emptyReset = button("reset", emptyBox, () => actions.showAll(), "reset");
+  const listBox = make("main", "list", root);
+  const offBox = make("section", "off", root);
+  const footer = make("footer", "footer", root);
+  const live = make("div", "announcer", root);
+  live.setAttribute("aria-live", "polite");
+  live.setAttribute("role", "status");
+
+  // The editor: one element for the whole life of the page.
+  const editor = doc.createElement("div");
+  editor.className = "editor";
+  editor.setAttribute("role", "group");
+  const editorNote = make("p", "editorNote", editor);
+  const field = (name) => {
+    const label = make("label", "field", editor);
+    const text = make("span", "fieldName", label);
+    const input = make(name === "text" ? "textarea" : "input", "fieldInput", label);
+    input.focusKey = "editor:" + name;
+    // Enter saves, a new line in a task's text needs Shift.
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+      if (event.preventDefault) event.preventDefault();
+      actions.save();
+    });
+    return { text, input };
+  };
+  const fields = { text: field("text"), owner: field("owner"), due: field("due") };
+  const editorError = make("p", "editorError", editor);
+  editorError.setAttribute("role", "alert");
+  const editorActions = make("div", "actions", editor);
+  const save = button("save", editorActions, () => actions.save(), "editor:save");
+  const cancel = button("cancel", editorActions, () => actions.cancel(), "editor:cancel");
+  editor.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.isComposing) return;
+    if (event.preventDefault) event.preventDefault();
+    actions.cancel();
+  });
+
+  const drawn = {};
+  let filled = null;
+  let lastState = null;
+  let saidSeq = 0;
+
+  function focus(keys) {
+    for (const key of keys) {
+      const found = findFocus(root, key);
+      if (found) {
+        found.focus();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function render(model) {
+    const say = (spec) => {
+      if (spec === null || spec === undefined) return "";
+      if (typeof spec !== "object") return String(spec);
+      if (spec.text !== undefined) return String(spec.text);
+      const text = (texts[model.lang] || {})[spec.key] ?? (texts.hu || {})[spec.key] ?? spec.key;
+      const vars = spec.vars || {};
+      return text.replace(/\{(\w+)\}/g, (whole, name) => (vars[name] === undefined ? whole : say(vars[name])));
+    };
+    const put = (el, spec) => {
+      const text = say(spec);
+      if (el.textContent !== text) el.textContent = text;
+      el.hidden = !spec;
+    };
+    const line = (parent, tag, className, spec) => {
+      const el = make(tag, className, parent);
+      el.textContent = say(spec);
+      return el;
+    };
+    const named = (el, label, name) => {
+      el.textContent = say(label);
+      el.setAttribute("aria-label", say(name));
+    };
+    // Builds a block again only when what it shows changed.
+    const block = (name, el, data, build) => {
+      const signature = JSON.stringify([model.lang, data]);
+      if (drawn[name] === signature) return;
+      drawn[name] = signature;
+      el.replaceChildren();
+      if (data) build(el, data);
+    };
+
+    const active = doc.activeElement;
+    const activeKey = active ? active.focusKey : null;
+
+    root.className = `app state-${model.state}`;
+    root.setAttribute("lang", model.lang);
+    put(title, model.title);
+    put(updated, model.updated);
+    put(hint, model.hint);
+
+    controls.hidden = !model.filters;
+    if (model.filters) {
+      for (const item of model.filters.status) {
+        if (!statusButtons.has(item.id)) statusButtons.set(item.id, button("status", statusBar, () => actions.status(item.id), "status:" + item.id));
+        const el = statusButtons.get(item.id);
+        put(el, item.label);
+        el.setAttribute("aria-pressed", String(item.active));
+      }
+      put(ownerText, model.filters.owner.label);
+      block("owners", owner, model.filters.owner.options, (el, options) => {
+        for (const option of options) line(el, "option", "", option.label).value = option.value;
+      });
+      owner.value = model.filters.owner.value;
+    }
+    put(add, model.add ? model.add.label : null);
+    add.disabled = model.disabled;
+
+    for (const [box, textEl, retry, spec] of [[bannerBox, bannerLine, bannerRetry, model.banner], [noticeBox, noticeLine, noticeRetry, model.notice]]) {
+      box.hidden = !spec;
+      put(textEl, spec ? spec.line : null);
+      put(retry, spec ? spec.retry : null);
+    }
+    undoBox.hidden = !model.undo;
+    put(undoLine, model.undo ? model.undo.line : null);
+    put(undoButton, model.undo ? model.undo.button : null);
+
+    message.hidden = !model.message;
+    put(messageTitle, model.message ? model.message.title : null);
+    block("message", messageLines, model.message ? model.message.lines : null, (el, lines) => {
+      for (const spec of lines) line(el, "p", "messageLine", spec);
+    });
+    put(messageRetry, model.message ? model.message.retry : null);
+
+    emptyBox.hidden = !model.empty;
+    put(emptyLine, model.empty ? model.empty.line : null);
+    put(emptyWayOut, model.empty ? model.empty.wayOut : null);
+    put(emptyReset, model.empty ? model.empty.reset : null);
+
+    const editing = model.editor;
+    block("list", listBox, model.groups.length ? { groups: model.groups, disabled: model.disabled } : null, (el) => {
+      for (const group of model.groups) {
+        const section = make("section", "group", el);
+        const head = make("div", "groupHead", section);
+        line(head, "h2", "groupTitle", group.heading);
+        if (group.time) line(head, "p", "groupTime", group.time);
+        if (group.takeOff) {
+          const off = button("takeOff", head, () => actions.askTakeOff(group.meeting), "takeOff:" + group.meeting);
+          named(off, group.takeOff.label, group.takeOff.named);
+          off.disabled = model.disabled;
+        }
+        if (group.confirm) {
+          const confirm = make("div", "confirm", section);
+          line(confirm, "p", "question", group.confirm.question);
+          const yes = button("confirmYes", confirm, () => actions.takeOff(group.meeting), "takeOffYes");
+          yes.textContent = say(group.confirm.yes);
+          yes.disabled = model.disabled;
+          button("confirmNo", confirm, () => actions.askTakeOff(null), "takeOffNo").textContent = say(group.confirm.no);
+        }
+        const items = make("ul", "tasks", section);
+        for (const task of group.tasks) {
+          const item = make("li", task.done ? "task done" : "task", items);
+          // The editor's row holds the editor alone, put there below.
+          if (task.editing) {
+            item.className = "task editing";
+            item.taskId = task.id;
+            continue;
+          }
+          const tick = make("label", "tick", item);
+          const box = make("input", "check", tick);
+          box.setAttribute("type", "checkbox");
+          box.setAttribute("aria-label", say(task.tickLabel));
+          box.checked = task.done;
+          box.disabled = model.disabled;
+          box.focusKey = "tick:" + task.id;
+          box.addEventListener("change", () => actions.tick(task.id, box.checked));
+          const body = make("div", "body", item);
+          line(body, "p", "text", { text: task.text });
+          const facts = make("p", "facts", body);
+          line(facts, "span", "who", task.owner);
+          if (task.due) line(facts, "span", "due", task.due);
+          if (task.gone) line(body, "p", "gone", task.gone);
+          const rowActions = make("div", "actions", item);
+          const edit = button("edit", rowActions, () => actions.openEditor(task.id), "edit:" + task.id);
+          named(edit, task.edit.label, task.edit.named);
+          edit.disabled = model.disabled;
+          const remove = button("remove", rowActions, () => actions.remove(task.id), "remove:" + task.id);
+          named(remove, task.remove.label, task.remove.named);
+          remove.disabled = model.disabled;
+          if (task.join) {
+            const join = button("join", rowActions, () => actions.askJoin(task.id), "join:" + task.id);
+            named(join, task.join.label, task.join.named);
+            join.disabled = model.disabled;
+          }
+          if (task.joining) {
+            const panel = make("div", "joinPanel", item);
+            line(panel, "p", "question", task.joining.question);
+            task.joining.targets.forEach((target) => {
+              const choose = button("target", panel, () => actions.join(target.id), "target:" + target.id);
+              choose.textContent = [target.text, target.owner, target.due].filter(Boolean).join(" · ");
+              choose.disabled = model.disabled;
+            });
+            button("joinCancel", panel, () => actions.askJoin(null), "joinCancel").textContent = say(task.joining.cancel);
+          }
+        }
+      }
+    });
+
+    block("off", offBox, model.off ? { off: model.off, disabled: model.disabled } : null, (el) => {
+      line(el, "h2", "offTitle", model.off.heading);
+      const items = make("ul", "offRows", el);
+      for (const row of model.off.rows) {
+        const item = make("li", "offRow", items);
+        line(item, "span", "offName", row.title);
+        if (row.time) line(item, "span", "offTime", row.time);
+        const back = button("takeBack", item, () => actions.takeBack(row.meeting), "takeBack:" + row.meeting);
+        named(back, row.back.label, row.back.named);
+        back.disabled = model.disabled;
+      }
+    });
+    offBox.hidden = !model.off;
+
+    if (editing) {
+      // Filled once, when it opens: a later draw never writes over what the person typed.
+      if (filled !== editing.key) {
+        filled = editing.key;
+        for (const name of Object.keys(fields)) fields[name].input.value = editing.initial[name];
+      }
+      for (const name of Object.keys(fields)) put(fields[name].text, editing.labels[name]);
+      put(save, editing.labels.save);
+      put(cancel, editing.labels.cancel);
+      editor.setAttribute("aria-label", say(editing.name));
+      put(editorNote, editing.note);
+      put(editorError, editing.error);
+      save.disabled = editing.saving;
+      save.setAttribute("aria-busy", String(editing.saving));
+      const row = editing.place === "top" ? null : findRow(listBox, editing.place);
+      const home = row || editorTop;
+      if (!Array.from(home.children).includes(editor)) home.appendChild(editor);
+      if (row) editorTop.replaceChildren();
+    } else {
+      editorTop.replaceChildren();
+    }
+
+    block("footer", footer, model.footer, (el, specs) => {
+      for (const spec of specs) line(el, "p", "footnote", spec);
+    });
+
+    // A control that was built again, or an editor that was moved, gets the focus back.
+    if (active && doc.activeElement !== active) {
+      if (editing && holdsElement(editor, active)) active.focus();
+      else if (activeKey) focus([activeKey]);
+    }
+
+    if (model.said.seq !== saidSeq) {
+      saidSeq = model.said.seq;
+      live.textContent = say(model.said.line);
+    } else if (model.state !== lastState && model.message) {
+      live.textContent = say(model.message.title);
+    }
+    lastState = model.state;
+  }
+
+  function findRow(el, id) {
+    if (el.taskId === id) return el;
+    for (const child of Array.from(el.children)) {
+      const found = findRow(child, id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  render.focus = focus;
+  render.values = () => ({ text: fields.text.input.value, owner: fields.owner.input.value, due: fields.due.input.value });
+  // The list is built again with the next draw: a tick box that was clicked and not saved shows what is stored.
+  render.invalidate = () => { delete drawn.list; };
+  return render;
+}
+
+// ---- page-main.js
+// The task list page's wiring (aip-358 D1, D8): one listener per collection, the person's own acts, undo and focus. The
+// runtime is reached through runtime-adapter.js only, and every write goes through list-store.js. Nothing is written on
+// load.
+//
+// One of the page's sources, in the closed module form its generator joins.
+
+
+// After this long with no answer of the store itself, the page offers to try again.
+const SLOW_AFTER_MS = 10000;
+// The buttons that start an act and go with it: the focus on one of them is still where the act left it.
+const ACT_KEYS = ["undo", "noticeRetry", "takeOffYes"];
+
+// The page's one entry. `texts` are the two catalogues' page keys, `build` the page's stamp; the rest is the page's own
+// window, its clock and the random part of a new task's id (the real ones unless a test passes its own).
+function startPage({
+  texts,
+  build,
+  root = globalThis,
+  now = () => Date.now(),
+  random = () => Math.random().toString(36).slice(2),
+} = {}) {
+  const doc = root.document;
+  let link = "connecting";
+  let storage = null;
+  let store = null;
+  let failure = null;
+  let slow = false;
+  let timer = null;
+  let watches = [];
+  // Counts the sets of listeners: an answer of an ended one is dropped.
+  let generation = 0;
+  let filter = { status: "open", owner: null };
+  let editor = null;
+  let editors = 0;
+  let joining = null;
+  let taking = null;
+  // The last tick, removal or join, while it can be taken back: `{line, run, keys}`.
+  let undo = null;
+  // Counts the person's acts: an earlier act that ends late offers no undo over a later one.
+  let acts = 0;
+  let notice = null;
+  let said = { seq: 0, line: null };
+  // The model on the screen.
+  let shown = null;
+
+  const render = createScreen(doc, doc.getElementById("app"), texts, {
+    status: (status) => choose({ status }),
+    owner: (value) => choose({ owner: value === "all" ? null : value === "none" ? "" : value.slice(2) }),
+    showAll: () => choose({ status: "all", owner: null }),
+    tick,
+    remove,
+    openEditor,
+    save,
+    cancel,
+    askJoin,
+    join,
+    askTakeOff,
+    takeOff,
+    takeBack,
+    undo: runUndo,
+    retry,
+    noticeRetry: () => { if (notice && notice.retry) notice.retry(); },
+  });
+
+  function list() {
+    return store && store.data() ? store.list() : null;
+  }
+
+  function draw() {
+    shown = screenModel({
+      link,
+      list: list(),
+      confirmed: !!store && store.confirmed(),
+      failure,
+      slow,
+      filter,
+      editor,
+      joining,
+      taking,
+      undo: undo ? undo.line : null,
+      notice,
+      said,
+      build,
+    });
+    render(shown);
+  }
+
+  function announce(key, vars) {
+    said = { seq: said.seq + 1, line: { key, vars } };
+  }
+
+  // A new act of the person: what the one before offered is over.
+  function act() {
+    undo = null;
+    notice = null;
+    acts += 1;
+    return acts;
+  }
+
+  function fail(key, again) {
+    notice = { key, retry: again || null };
+    announce(key);
+    render.invalidate();
+    draw();
+  }
+
+  // A write that did not happen. Without its access the page can save nothing more: the banner says so, and the controls
+  // rest; what was typed stays.
+  function refused(code, key = failureKey(code)) {
+    if (code !== REVOKED_CODE) {
+      fail(key);
+      return;
+    }
+    failure = code;
+    announce(key);
+    render.invalidate();
+    draw();
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // The listeners
+
+  function arm() {
+    disarm();
+    timer = root.setTimeout(() => {
+      timer = null;
+      slow = true;
+      draw();
+    }, SLOW_AFTER_MS);
+  }
+
+  function disarm() {
+    if (timer !== null) root.clearTimeout(timer);
+    timer = null;
+  }
+
+  function endWatches() {
+    generation += 1;
+    for (const end of watches) if (typeof end === "function") end();
+    watches = [];
+  }
+
+  function listen() {
+    endWatches();
+    const mine = generation;
+    for (const collection of LIST_COLLECTIONS) {
+      watches.push(storage.watch(collection, collection === "meta" ? LIST_META_ID : null, (answer) => {
+        if (mine !== generation) return;
+        store.receive(collection, answer);
+        if (store.confirmed()) {
+          disarm();
+          slow = false;
+        }
+        draw();
+      }, (code) => {
+        if (mine !== generation) return;
+        failure = code;
+        disarm();
+        draw();
+      }));
+    }
+  }
+
+  async function connect() {
+    link = "connecting";
+    arm();
+    draw();
+    const found = await connectStore(root);
+    if (!found) {
+      link = "noStorage";
+      disarm();
+      draw();
+      return;
+    }
+    storage = found;
+    store = createListStore(storage);
+    link = "listening";
+    listen();
+    draw();
+  }
+
+  // "Újra": new listeners, or the storage asked for again. While the first call is still waiting there is nothing to do
+  // but wait anew.
+  function retry() {
+    failure = null;
+    slow = false;
+    if (link === "noStorage") {
+      connect();
+      return;
+    }
+    arm();
+    if (storage) listen();
+    draw();
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // The person's acts
+
+  function choose(change) {
+    act();
+    taking = null;
+    filter = { ...filter, ...change };
+    draw();
+  }
+
+  // The focus keys of the rows around `id` on the screen: the next one first, then the one before.
+  function neighbours(id) {
+    const ids = shownTaskIds(shown);
+    const at = ids.indexOf(id);
+    return [ids[at + 1], ids[at - 1]].filter(Boolean).map((other) => "tick:" + other);
+  }
+
+  // Whether the focus is still where the act left it: the person may have gone on to something else meanwhile.
+  function focusIsFree(id) {
+    const key = doc.activeElement ? doc.activeElement.focusKey : null;
+    return !key || key.endsWith(":" + id);
+  }
+
+  // After a slow write: the focus moves only when the person has done nothing else since, or they would type into, or
+  // press, a control they did not choose.
+  function settle(mine, id, keys) {
+    const key = doc.activeElement ? doc.activeElement.focusKey : null;
+    const free = mine === acts && (focusIsFree(id) || ACT_KEYS.includes(key));
+    draw();
+    if (free) render.focus(keys);
+  }
+
+  // `before` is the task as the person saw it when they acted: what the undo restores.
+  async function changeTask(task, change, line, before = task) {
+    const mine = act();
+    const beside = neighbours(task.id);
+    const back = undoChange(before, change);
+    draw();
+    const result = await store.change(change);
+    if (!result.ok) {
+      refused(result.code);
+      return;
+    }
+    if (mine === acts) undo = { line: { key: line, vars: { task: task.text } }, run: () => store.change(back), keys: ["tick:" + task.id] };
+    announce(line, { task: task.text });
+    const free = focusIsFree(task.id);
+    draw();
+    if (free) render.focus(["tick:" + task.id, ...beside, "undo", "add"]);
+  }
+
+  // The task as the list has it now, or null with the sentence that it changed.
+  function current(id) {
+    const listed = list();
+    const task = listed ? findTask(listed, id) : null;
+    if (!task) fail(failureKey(STORE_CHANGED));
+    return task;
+  }
+
+  function tick(id, done) {
+    const task = current(id);
+    // The box was clicked from the other state, whatever the page's copy of the row says by now.
+    if (task) changeTask(task, tickChange(task, done), done ? "taskList.undo.done" : "taskList.undo.reopened", { ...task, done: !done });
+  }
+
+  function remove(id) {
+    const task = current(id);
+    if (task) changeTask(task, removeChange(task), "taskList.undo.removed");
+  }
+
+  function openEditor(id) {
+    // One editor at a time: a second one never replaces what was typed in the first.
+    if (editor) {
+      announce("taskList.editor.oneAtATime");
+      notice = { key: "taskList.editor.oneAtATime", retry: null };
+      draw();
+      render.focus(["editor:text"]);
+      return;
+    }
+    act();
+    joining = null;
+    taking = null;
+    editors += 1;
+    editor = { key: editors, id, opened: openedValues(list(), id), error: null, saving: false };
+    draw();
+    render.focus(["editor:text"]);
+  }
+
+  function cancel() {
+    if (!editor) return;
+    const { id } = editor;
+    editor = null;
+    notice = null;
+    draw();
+    render.focus(id === null ? ["add"] : ["edit:" + id, "add"]);
+  }
+
+  async function save() {
+    const open = editor;
+    if (!open || open.saving) return;
+    // Nothing is written into a list that is not on the screen; the typed text stays.
+    if (shown.state !== "list") {
+      open.error = failureKey(STORE_CHANGED);
+      announce(open.error);
+      draw();
+      return;
+    }
+    const values = render.values();
+    let change = null;
+    if (open.id === null) {
+      // One id for every try: a first write that failed here may still have reached the store.
+      open.newId = open.newId || handTaskId(now(), random());
+      change = addChange(open.newId, values);
+    } else {
+      const listed = list();
+      const task = listed ? findTask(listed, open.id) : null;
+      if (!task) {
+        open.error = failureKey(STORE_CHANGED);
+        announce(open.error);
+        draw();
+        return;
+      }
+      change = editChange(task, open.opened, values);
+    }
+    if (!change) {
+      open.error = "taskList.editor.emptyText";
+      announce(open.error);
+      draw();
+      return;
+    }
+    act();
+    open.saving = true;
+    open.error = null;
+    draw();
+    let result = await store.change(change);
+    if (result.ok && change.create) {
+      // An earlier try had reached the store: its row stands, and what was typed since is a correction of it.
+      const stored = list() ? findTask(list(), change.id) : null;
+      const later = stored ? editChange(stored, openedValues(list(), change.id), values) : null;
+      if (later && Object.keys(later.set.edit).length) result = await store.change(later);
+    }
+    open.saving = false;
+    // Closed meanwhile: only a failure is still to be said.
+    if (editor !== open) {
+      if (!result.ok) refused(result.code);
+      return;
+    }
+    if (!result.ok) {
+      if (result.code === REVOKED_CODE) failure = result.code;
+      open.error = failureKey(result.code);
+      announce(open.error);
+      draw();
+      return;
+    }
+    editor = null;
+    announce("taskList.say.saved");
+    draw();
+    render.focus(["edit:" + change.id, "add"]);
+  }
+
+  function askJoin(id) {
+    const before = joining;
+    act();
+    taking = null;
+    joining = id;
+    draw();
+    render.focus(id === null ? ["join:" + before] : [...firstTarget(id), "joinCancel"]);
+  }
+
+  // The focus key of the first task offered for the join of `id`.
+  function firstTarget(id) {
+    const task = shown.groups.flatMap((group) => group.tasks).find((t) => t.id === id);
+    return task && task.joining ? task.joining.targets.slice(0, 1).map((t) => "target:" + t.id) : [];
+  }
+
+  async function join(targetId) {
+    const listed = list();
+    const old = listed && joining ? findTask(listed, joining) : null;
+    const target = listed ? findTask(listed, targetId) : null;
+    const plan = joinPlan(old, target);
+    const mine = act();
+    joining = null;
+    if (!plan) {
+      fail(failureKey(STORE_CHANGED));
+      return;
+    }
+    draw();
+    const result = await store.join(plan);
+    // Both rows are still there where only the second write failed: the step can be taken back, or made again.
+    const half = !result.ok && result.step === "deleteOld";
+    if (!result.ok && !half) {
+      refused(result.code);
+      return;
+    }
+    if (mine === acts) {
+      undo = { line: { key: "taskList.undo.joined", vars: { task: target.text } }, run: () => store.undoJoin(result.undo), keys: ["tick:" + plan.old.id, "tick:" + targetId] };
+    }
+    if (half) {
+      fail("taskList.save.joinHalf");
+      return;
+    }
+    announce("taskList.undo.joined", { task: target.text });
+    settle(mine, targetId, ["tick:" + targetId, "undo", "add"]);
+  }
+
+  async function runUndo() {
+    const last = undo;
+    if (!last) return;
+    const mine = act();
+    draw();
+    const result = await last.run();
+    if (!result.ok) {
+      // Offered again: a deleted task shows in no filter, so this button is its only way back.
+      if (mine === acts && result.code !== STORE_CHANGED) undo = last;
+      refused(result.code, result.code === STORE_CHANGED && result.step === "restoreTarget" ? "taskList.save.undoChanged" : undefined);
+      return;
+    }
+    announce("taskList.say.undone");
+    settle(mine, null, [...last.keys, "add"]);
+  }
+
+  function askTakeOff(meeting) {
+    const before = taking;
+    act();
+    joining = null;
+    taking = meeting;
+    draw();
+    render.focus(meeting === null ? ["takeOff:" + before] : ["takeOffNo"]);
+  }
+
+  async function takeOff(meeting, known) {
+    const listed = list();
+    const group = known || (listed ? listed.groups.find((g) => g.meeting === meeting) : null);
+    const mine = act();
+    taking = null;
+    if (!group) {
+      fail(failureKey(STORE_CHANGED));
+      return;
+    }
+    const from = { title: group.title, startedAt: group.startedAt };
+    draw();
+    const result = await store.takeOff(meeting, from);
+    if (!result.ok) {
+      // The meeting is off the list, but some of its rows are still stored: the same act can be tried again.
+      if (result.step === "off" || result.code === REVOKED_CODE) refused(result.code);
+      else fail("taskList.save.takeOffHalf", () => takeOff(meeting, from));
+      return;
+    }
+    announce("taskList.say.takenOff", { title: from.title ? from.title : { key: "taskList.group.untitled" } });
+    settle(mine, meeting, ["takeBack:" + meeting, "add"]);
+  }
+
+  async function takeBack(meeting) {
+    const listed = list();
+    const row = listed ? listed.off.find((o) => o.meeting === meeting) : null;
+    const mine = act();
+    draw();
+    const result = await store.takeBack(meeting);
+    if (!result.ok) {
+      refused(result.code);
+      return;
+    }
+    const vars = { title: row && row.title ? row.title : { key: "taskList.group.untitled" } };
+    if (mine === acts) notice = { key: "taskList.say.takenBack", vars, retry: null };
+    announce("taskList.say.takenBack", vars);
+    settle(mine, meeting, ["add"]);
+  }
+
+  connect();
+}
+
+startPage({ texts: PAGE_TEXTS, build: document.getElementById("aiplus-build").getAttribute("content") });
+})();
+</script>
+</body>
+</html>
