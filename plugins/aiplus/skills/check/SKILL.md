@@ -5,7 +5,7 @@ allowed-tools: mcp__aiplus__meeting_policy, mcp__aiplus__meeting_start, mcp__aip
 ---
 
 <!-- aiplus:block:start -->
-> **AI+ Meeting Assistant plugin 0.4.103** · tool contract 59. If the user asks which version you are on, answer with this line.
+> **AI+ Meeting Assistant plugin 0.4.104** · tool contract 59. If the user asks which version you are on, answer with this line.
 >
 > **Before anything else, call `meeting_status`.**
 > - **In a session on claude.ai (not on the user's computer)** the tools come through Claude Desktop running on that computer. If they are missing, or a call fails because the computer cannot be reached, do not say that the engine is not installed: say „Nem érem el a gépedet: indítsd el rajta a Claude Desktopot, aztán kérdezz újra.” / “I cannot reach your computer: start Claude Desktop on it, then ask again.” and stop. Only when the user says Claude Desktop is running there and the tools are still missing does the next line apply. Past meetings can be asked about from there; do not start a meeting from there, ask the user to start it on the computer.

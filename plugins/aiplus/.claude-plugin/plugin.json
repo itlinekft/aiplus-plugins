@@ -1,8 +1,8 @@
 {
   "name": "aiplus",
   "displayName": "AI+ Meeting Asszisztens",
-  "version": "0.4.103",
-  "description": "v0.4.103 · 2026-12-23 17:32 · Élő meeting asszisztens a Claude Desktopban. A gépedre külön telepített AI+ motorral dolgozik, amely nyilvános oldalról, belépés nélkül letölthető. A skillek elindítják és követik a meetinget, és ellenőrzik a működést. English: The live meeting assistant in Claude Desktop. It works with the separately installed AI+ engine, a public download with no sign-in. The skills start and follow a meeting and check that everything works.",
+  "version": "0.4.104",
+  "description": "v0.4.104 · 2026-12-25 12:20 · Élő meeting asszisztens a Claude Desktopban. A gépedre külön telepített AI+ motorral dolgozik, amely nyilvános oldalról, belépés nélkül letölthető. A skillek elindítják és követik a meetinget, és ellenőrzik a működést. English: The live meeting assistant in Claude Desktop. It works with the separately installed AI+ engine, a public download with no sign-in. The skills start and follow a meeting and check that everything works.",
   "author": {
     "name": "ITLine Kft.",
     "url": "https://www.itline.hu/ai-plus/"
