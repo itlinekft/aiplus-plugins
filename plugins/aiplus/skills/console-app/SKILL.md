@@ -4,7 +4,7 @@ description: A meeting asszisztens konzolja saját alkalmazásként a Claude-ban
 ---
 
 <!-- aiplus:block:start -->
-> **AI+ Meeting Assistant plugin 0.4.104** · tool contract 59. If the user asks which version you are on, answer with this line.
+> **AI+ Meeting Assistant plugin 0.4.130** · tool contract 85. If the user asks which version you are on, answer with this line.
 <!-- aiplus:block:end -->
 
 # The console as the user's own app

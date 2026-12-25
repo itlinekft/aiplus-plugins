@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="aiplus-build" id="aiplus-build" content="0.4.104 28df1e7946bd">
+<meta name="aiplus-build" id="aiplus-build" content="0.4.130 a19c55e0ae02">
 <title>Teendők</title>
 <style>
 :root {
@@ -132,7 +132,7 @@ textarea.fieldInput { min-height: 64px; resize: vertical; }
 <script>
 (function () {
 "use strict";
-const PAGE_TEXTS = {"hu":{"taskList.title":"Teendők: {project}","taskList.titlePlain":"Teendők","taskList.updated":"Frissítve: {when}","taskList.updatedPeriod":"Frissítve: {when}, időszak: {from} – {to}","taskList.howToRefresh":"Frissítéshez írd a chatbe: »Frissítsd a teendőlistát«","taskList.again":"Újra","taskList.filter.open":"Nyitott","taskList.filter.done":"Kész","taskList.filter.all":"Összes","taskList.filter.owner":"Felelős","taskList.filter.everyone":"Mindenki","taskList.filter.noOwner":"Nincs felelős","taskList.add":"Új teendő","taskList.group.hand":"Saját teendők","taskList.group.untitled":"Cím nélküli meeting","taskList.task.tick":"Kész: {task}","taskList.task.owner":"Felelős: {owner}","taskList.task.due":"Határidő: {due}","taskList.task.edit":"Javítás","taskList.task.editNamed":"Javítás: {task}","taskList.task.remove":"Törlés","taskList.task.removeNamed":"Törlés: {task}","taskList.task.gone":"Már nincs a jegyzőkönyvben","taskList.join.button":"Ugyanaz, mint…","taskList.join.named":"Ugyanaz, mint…: {task}","taskList.join.question":"Melyik mostani teendővel azonos?","taskList.join.cancel":"Mégse","taskList.editor.text":"Teendő","taskList.editor.owner":"Felelős","taskList.editor.due":"Határidő","taskList.editor.save":"Mentés","taskList.editor.cancel":"Mégse","taskList.editor.emptyText":"A teendő szövege nem lehet üres.","taskList.editor.oneAtATime":"Előbb mentsd a megkezdett javítást, vagy nyomd meg a Mégse gombot.","taskList.editor.orphan":"Ez a teendő közben megváltozott a listán. A beírt szöveg itt megmaradt: másold ki, ha kell, aztán nyomd meg a Mégse gombot.","taskList.takeOff.button":"Levétel a listáról","taskList.takeOff.named":"Levétel a listáról: {title}","taskList.takeOff.question":"Leveszed ezt a meetinget a listáról? A hozzá tartozó pipák és javítások itt elvesznek. A felvétel a gépeden megmarad.","taskList.takeOff.confirm":"Levétel","taskList.takeOff.cancel":"Mégse","taskList.off.heading":"Levett meetingek","taskList.off.back":"Visszavétel","taskList.off.backNamed":"Visszavétel: {title}","taskList.undo.button":"Visszavonás","taskList.undo.done":"Késznek jelölve: {task}","taskList.undo.reopened":"Újra nyitott: {task}","taskList.undo.removed":"Törölve: {task}","taskList.undo.joined":"Összekapcsolva: {task}","taskList.say.saved":"Mentve.","taskList.say.undone":"Visszavonva.","taskList.say.takenOff":"Levéve a listáról: {title}","taskList.say.takenBack":"Visszavéve: {title}. A teendői a következő frissítéskor jönnek vissza.","taskList.save.failed":"Nem sikerült menteni. Próbáld újra.","taskList.save.full":"Nem sikerült menteni: a lista tárhelye megtelt. Vegyél le egy régi meetinget a listáról, aztán próbáld újra.","taskList.save.busy":"Nem sikerült menteni: túl sok kérés egyszerre. Várj egy kicsit, aztán próbáld újra.","taskList.save.revoked":"Az oldal elvesztette a hozzáférést, ezért nem ment. Másold ki, amit beírtál, és töltsd újra az oldalt.","taskList.save.changed":"Közben megváltozott valami, ezért nem mentettem. Nézd meg a listát, és próbáld újra.","taskList.save.notConfirmed":"Még nem jött friss adat, ezért most nem lehet módosítani. Várj egy kicsit, aztán próbáld újra.","taskList.save.joinHalf":"Az összekapcsolás félig sikerült: mindkét teendő megmaradt. Az Ugyanaz, mint… gombbal befejezheted.","taskList.save.undoChanged":"Az új teendő azóta megváltozott, ezért úgy maradt, ahogy most látod. A régi visszakerült.","taskList.save.takeOffHalf":"A meeting lekerült a listáról, de néhány sorát nem sikerült törölni.","taskList.stale.cached":"Még nem jött friss adat: amit látsz, régebbi lehet, és most nem módosítható.","taskList.stale.stopped":"A lista most nem frissül magától.","taskList.empty.allDone":"Minden teendő kész.","taskList.empty.allDoneWayOut":"Az Összes szűrővel megnézheted őket.","taskList.empty.filtered":"Ebben a szűrőben nincs teendő.","taskList.empty.filteredWayOut":"Válassz másik szűrőt, vagy nézd meg az összes teendőt.","taskList.empty.showAll":"Minden teendő","taskList.empty.none":"A listán most nincs teendő.","taskList.foot.data":"A lista adatai a Claude-fiókodban, az Anthropic szerverein vannak.","taskList.foot.build":"Az oldal változata: {build}","taskList.state.loading.title":"Betöltés…","taskList.state.loading.wayOut":"Egy pillanat, jön a lista.","taskList.state.slow.title":"Még töltődik","taskList.state.slow.wayOut":"Ha nem jelenik meg a lista, nyomd meg az Újra gombot.","taskList.state.noStorage.title":"Itt az oldal nem tud adatot tárolni","taskList.state.noStorage.wayOut":"A lista fizetős Claude-csomaggal működik. Nyisd meg bejelentkezve a claude.ai-on vagy a Claude Desktopban, vagy nyomd meg az Újra gombot.","taskList.state.failed.title":"Nem sikerült betölteni a listát","taskList.state.failed.wayOut":"Nyomd meg az Újra gombot.","taskList.state.revoked.title":"Az oldal elvesztette a hozzáférést","taskList.state.revoked.wayOut":"Töltsd újra az oldalt.","taskList.state.unfilled.title":"Itt még nincs teendő.","taskList.state.unfilled.wayOut":"Ha nem te készítetted ezt a listát: csak a tulajdonosa látja a tartalmát."},"en":{"taskList.title":"Tasks: {project}","taskList.titlePlain":"Tasks","taskList.updated":"Updated: {when}","taskList.updatedPeriod":"Updated: {when}, period: {from} – {to}","taskList.howToRefresh":"To refresh, write in the chat: \"Refresh the task list\"","taskList.again":"Try again","taskList.filter.open":"Open","taskList.filter.done":"Done","taskList.filter.all":"All","taskList.filter.owner":"Owner","taskList.filter.everyone":"Everyone","taskList.filter.noOwner":"No owner","taskList.add":"New task","taskList.group.hand":"My own tasks","taskList.group.untitled":"Meeting with no title","taskList.task.tick":"Done: {task}","taskList.task.owner":"Owner: {owner}","taskList.task.due":"Due: {due}","taskList.task.edit":"Edit","taskList.task.editNamed":"Edit: {task}","taskList.task.remove":"Delete","taskList.task.removeNamed":"Delete: {task}","taskList.task.gone":"No longer in the memo","taskList.join.button":"Same as…","taskList.join.named":"Same as…: {task}","taskList.join.question":"Which of the current tasks is it?","taskList.join.cancel":"Cancel","taskList.editor.text":"Task","taskList.editor.owner":"Owner","taskList.editor.due":"Due","taskList.editor.save":"Save","taskList.editor.cancel":"Cancel","taskList.editor.emptyText":"The task's text cannot be empty.","taskList.editor.oneAtATime":"Save the edit you started first, or press Cancel.","taskList.editor.orphan":"This task changed on the list meanwhile. What you typed is kept here: copy it if you need it, then press Cancel.","taskList.takeOff.button":"Take off the list","taskList.takeOff.named":"Take off the list: {title}","taskList.takeOff.question":"Take this meeting off the list? Its ticks and corrections are lost here. The recording stays on your computer.","taskList.takeOff.confirm":"Take off","taskList.takeOff.cancel":"Cancel","taskList.off.heading":"Meetings taken off","taskList.off.back":"Take back","taskList.off.backNamed":"Take back: {title}","taskList.undo.button":"Undo","taskList.undo.done":"Marked done: {task}","taskList.undo.reopened":"Open again: {task}","taskList.undo.removed":"Deleted: {task}","taskList.undo.joined":"Joined: {task}","taskList.say.saved":"Saved.","taskList.say.undone":"Undone.","taskList.say.takenOff":"Taken off the list: {title}","taskList.say.takenBack":"Taken back: {title}. Its tasks return with the next refresh.","taskList.save.failed":"Could not save. Try again.","taskList.save.full":"Could not save: the list's storage is full. Take an old meeting off the list, then try again.","taskList.save.busy":"Could not save: too many requests at once. Wait a moment, then try again.","taskList.save.revoked":"The page lost its access, so it cannot save. Copy what you typed and reload the page.","taskList.save.changed":"Something changed meanwhile, so nothing was saved. Check the list and try again.","taskList.save.notConfirmed":"No fresh data has arrived yet, so nothing can be changed. Wait a moment, then try again.","taskList.save.joinHalf":"The join only half worked: both tasks are still there. You can finish it with the Same as… button.","taskList.save.undoChanged":"The new task was changed since, so it stays as you see it now. The old one is back.","taskList.save.takeOffHalf":"The meeting is off the list, but some of its rows could not be deleted.","taskList.stale.cached":"No fresh data has arrived yet: what you see may be older, and cannot be changed now.","taskList.stale.stopped":"The list is not refreshing by itself now.","taskList.empty.allDone":"Every task is done.","taskList.empty.allDoneWayOut":"The All filter shows them.","taskList.empty.filtered":"No task in this filter.","taskList.empty.filteredWayOut":"Choose another filter, or look at all tasks.","taskList.empty.showAll":"All tasks","taskList.empty.none":"There is no task on the list now.","taskList.foot.data":"The list's data is kept in your Claude account, on Anthropic's servers.","taskList.foot.build":"Page version: {build}","taskList.state.loading.title":"Loading…","taskList.state.loading.wayOut":"One moment, the list is coming.","taskList.state.slow.title":"Still loading","taskList.state.slow.wayOut":"If the list does not appear, press Try again.","taskList.state.noStorage.title":"The page cannot store data here","taskList.state.noStorage.wayOut":"The list needs a paid Claude plan. Open it signed in on claude.ai or in Claude Desktop, or press Try again.","taskList.state.failed.title":"Could not load the list","taskList.state.failed.wayOut":"Press Try again.","taskList.state.revoked.title":"The page lost its access","taskList.state.revoked.wayOut":"Reload the page.","taskList.state.unfilled.title":"There is no task here yet.","taskList.state.unfilled.wayOut":"If you did not make this list: only its owner sees what is in it."}};
+const PAGE_TEXTS = {"hu":{"taskList.title":"Teendők: {project}","taskList.titlePlain":"Teendők","taskList.updated":"Frissítve: {when}","taskList.updatedPeriod":"Frissítve: {when}, időszak: {from} – {to}","taskList.howToRefresh":"Frissítéshez írd a chatbe: »Frissítsd a teendőlistát«","taskList.again":"Újra","taskList.filter.open":"Nyitott","taskList.filter.done":"Kész","taskList.filter.all":"Összes","taskList.filter.removed":"Törölt","taskList.filter.owner":"Felelős","taskList.filter.everyone":"Mindenki","taskList.filter.noOwner":"Nincs felelős","taskList.add":"Új teendő","taskList.group.hand":"Saját teendők","taskList.group.untitled":"Cím nélküli meeting","taskList.task.tick":"Kész: {task}","taskList.task.owner":"Felelős: {owner}","taskList.task.due":"Határidő: {due}","taskList.task.edit":"Javítás","taskList.task.editNamed":"Javítás: {task}","taskList.task.remove":"Törlés","taskList.task.removeNamed":"Törlés: {task}","taskList.task.restore":"Visszahozás","taskList.task.restoreNamed":"Visszahozás: {task}","taskList.task.gone":"Már nincs a jegyzőkönyvben","taskList.join.button":"Ugyanaz, mint…","taskList.join.named":"Ugyanaz, mint…: {task}","taskList.join.question":"Melyik mostani teendővel azonos?","taskList.join.cancel":"Mégse","taskList.editor.text":"Teendő","taskList.editor.owner":"Felelős","taskList.editor.due":"Határidő","taskList.editor.save":"Mentés","taskList.editor.cancel":"Mégse","taskList.editor.emptyText":"A teendő szövege nem lehet üres.","taskList.editor.oneAtATime":"Előbb mentsd a megkezdett javítást, vagy nyomd meg a Mégse gombot.","taskList.editor.orphan":"Ez a teendő közben megváltozott a listán. A beírt szöveg itt megmaradt: másold ki, ha kell, aztán nyomd meg a Mégse gombot.","taskList.takeOff.button":"Levétel a listáról","taskList.takeOff.named":"Levétel a listáról: {title}","taskList.takeOff.question":"Leveszed ezt a meetinget a listáról? A hozzá tartozó pipák és javítások itt elvesznek. A felvétel a gépeden megmarad.","taskList.takeOff.confirm":"Levétel","taskList.takeOff.cancel":"Mégse","taskList.off.heading":"Levett meetingek","taskList.off.back":"Visszavétel","taskList.off.backNamed":"Visszavétel: {title}","taskList.undo.button":"Visszavonás","taskList.undo.done":"Késznek jelölve: {task}","taskList.undo.reopened":"Újra nyitott: {task}","taskList.undo.removed":"Törölve: {task}","taskList.undo.restored":"Visszahozva: {task}","taskList.undo.joined":"Összekapcsolva: {task}","taskList.say.saved":"Mentve.","taskList.say.undone":"Visszavonva.","taskList.say.takenOff":"Levéve a listáról: {title}","taskList.say.takenBack":"Visszavéve: {title}. A teendői a következő frissítéskor jönnek vissza.","taskList.save.failed":"Nem sikerült menteni. Próbáld újra.","taskList.save.full":"Nem sikerült menteni: a lista tárhelye megtelt. Vegyél le egy régi meetinget a listáról, aztán próbáld újra.","taskList.save.busy":"Nem sikerült menteni: túl sok kérés egyszerre. Várj egy kicsit, aztán próbáld újra.","taskList.save.revoked":"Az oldal elvesztette a hozzáférést, ezért nem ment. Másold ki, amit beírtál, és töltsd újra az oldalt.","taskList.save.changed":"Közben megváltozott valami, ezért nem mentettem. Nézd meg a listát, és próbáld újra.","taskList.save.notConfirmed":"Még nem jött friss adat, ezért most nem lehet módosítani. Várj egy kicsit, aztán próbáld újra.","taskList.save.joinHalf":"Az összekapcsolás félig sikerült: mindkét teendő megmaradt. Az Ugyanaz, mint… gombbal befejezheted.","taskList.save.undoChanged":"Az új teendő azóta megváltozott, ezért úgy maradt, ahogy most látod. A régi visszakerült.","taskList.save.takeOffHalf":"A meeting lekerült a listáról, de néhány sorát nem sikerült törölni.","taskList.stale.cached":"Még nem jött friss adat: amit látsz, régebbi lehet, és most nem módosítható.","taskList.stale.stopped":"A lista most nem frissül magától.","taskList.empty.allDone":"Minden teendő kész.","taskList.empty.allDoneWayOut":"Az Összes szűrővel megnézheted őket.","taskList.empty.filtered":"Ebben a szűrőben nincs teendő.","taskList.empty.filteredWayOut":"Válassz másik szűrőt, vagy nézd meg az összes teendőt.","taskList.empty.showAll":"Minden teendő","taskList.empty.none":"A listán most nincs teendő.","taskList.foot.data":"A lista adatai a Claude-fiókodban, az Anthropic szerverein vannak.","taskList.foot.build":"Az oldal változata: {build}","taskList.state.loading.title":"Betöltés…","taskList.state.loading.wayOut":"Egy pillanat, jön a lista.","taskList.state.slow.title":"Még töltődik","taskList.state.slow.wayOut":"Ha nem jelenik meg a lista, nyomd meg az Újra gombot.","taskList.state.noStorage.title":"Itt az oldal nem tud adatot tárolni","taskList.state.noStorage.wayOut":"A lista fizetős Claude-csomaggal működik. Nyisd meg bejelentkezve a claude.ai-on vagy a Claude Desktopban, vagy nyomd meg az Újra gombot.","taskList.state.failed.title":"Nem sikerült betölteni a listát","taskList.state.failed.wayOut":"Nyomd meg az Újra gombot.","taskList.state.revoked.title":"Az oldal elvesztette a hozzáférést","taskList.state.revoked.wayOut":"Töltsd újra az oldalt.","taskList.state.unfilled.title":"Itt még nincs teendő.","taskList.state.unfilled.wayOut":"Ha nem te készítetted ezt a listát: csak a tulajdonosa látja a tartalmát."},"en":{"taskList.title":"Tasks: {project}","taskList.titlePlain":"Tasks","taskList.updated":"Updated: {when}","taskList.updatedPeriod":"Updated: {when}, period: {from} – {to}","taskList.howToRefresh":"To refresh, write in the chat: \"Refresh the task list\"","taskList.again":"Try again","taskList.filter.open":"Open","taskList.filter.done":"Done","taskList.filter.all":"All","taskList.filter.removed":"Removed","taskList.filter.owner":"Owner","taskList.filter.everyone":"Everyone","taskList.filter.noOwner":"No owner","taskList.add":"New task","taskList.group.hand":"My own tasks","taskList.group.untitled":"Meeting with no title","taskList.task.tick":"Done: {task}","taskList.task.owner":"Owner: {owner}","taskList.task.due":"Due: {due}","taskList.task.edit":"Edit","taskList.task.editNamed":"Edit: {task}","taskList.task.remove":"Delete","taskList.task.removeNamed":"Delete: {task}","taskList.task.restore":"Bring back","taskList.task.restoreNamed":"Bring back: {task}","taskList.task.gone":"No longer in the memo","taskList.join.button":"Same as…","taskList.join.named":"Same as…: {task}","taskList.join.question":"Which of the current tasks is it?","taskList.join.cancel":"Cancel","taskList.editor.text":"Task","taskList.editor.owner":"Owner","taskList.editor.due":"Due","taskList.editor.save":"Save","taskList.editor.cancel":"Cancel","taskList.editor.emptyText":"The task's text cannot be empty.","taskList.editor.oneAtATime":"Save the edit you started first, or press Cancel.","taskList.editor.orphan":"This task changed on the list meanwhile. What you typed is kept here: copy it if you need it, then press Cancel.","taskList.takeOff.button":"Take off the list","taskList.takeOff.named":"Take off the list: {title}","taskList.takeOff.question":"Take this meeting off the list? Its ticks and corrections are lost here. The recording stays on your computer.","taskList.takeOff.confirm":"Take off","taskList.takeOff.cancel":"Cancel","taskList.off.heading":"Meetings taken off","taskList.off.back":"Take back","taskList.off.backNamed":"Take back: {title}","taskList.undo.button":"Undo","taskList.undo.done":"Marked done: {task}","taskList.undo.reopened":"Open again: {task}","taskList.undo.removed":"Deleted: {task}","taskList.undo.restored":"Brought back: {task}","taskList.undo.joined":"Joined: {task}","taskList.say.saved":"Saved.","taskList.say.undone":"Undone.","taskList.say.takenOff":"Taken off the list: {title}","taskList.say.takenBack":"Taken back: {title}. Its tasks return with the next refresh.","taskList.save.failed":"Could not save. Try again.","taskList.save.full":"Could not save: the list's storage is full. Take an old meeting off the list, then try again.","taskList.save.busy":"Could not save: too many requests at once. Wait a moment, then try again.","taskList.save.revoked":"The page lost its access, so it cannot save. Copy what you typed and reload the page.","taskList.save.changed":"Something changed meanwhile, so nothing was saved. Check the list and try again.","taskList.save.notConfirmed":"No fresh data has arrived yet, so nothing can be changed. Wait a moment, then try again.","taskList.save.joinHalf":"The join only half worked: both tasks are still there. You can finish it with the Same as… button.","taskList.save.undoChanged":"The new task was changed since, so it stays as you see it now. The old one is back.","taskList.save.takeOffHalf":"The meeting is off the list, but some of its rows could not be deleted.","taskList.stale.cached":"No fresh data has arrived yet: what you see may be older, and cannot be changed now.","taskList.stale.stopped":"The list is not refreshing by itself now.","taskList.empty.allDone":"Every task is done.","taskList.empty.allDoneWayOut":"The All filter shows them.","taskList.empty.filtered":"No task in this filter.","taskList.empty.filteredWayOut":"Choose another filter, or look at all tasks.","taskList.empty.showAll":"All tasks","taskList.empty.none":"There is no task on the list now.","taskList.foot.data":"The list's data is kept in your Claude account, on Anthropic's servers.","taskList.foot.build":"Page version: {build}","taskList.state.loading.title":"Loading…","taskList.state.loading.wayOut":"One moment, the list is coming.","taskList.state.slow.title":"Still loading","taskList.state.slow.wayOut":"If the list does not appear, press Try again.","taskList.state.noStorage.title":"The page cannot store data here","taskList.state.noStorage.wayOut":"The list needs a paid Claude plan. Open it signed in on claude.ai or in Claude Desktop, or press Try again.","taskList.state.failed.title":"Could not load the list","taskList.state.failed.wayOut":"Press Try again.","taskList.state.revoked.title":"The page lost its access","taskList.state.revoked.wayOut":"Reload the page.","taskList.state.unfilled.title":"There is no task here yet.","taskList.state.unfilled.wayOut":"If you did not make this list: only its owner sees what is in it."}};
 
 // ---- runtime-adapter.js
 // The one file of the task list page that touches the artifact runtime (aip-358; design.md, appendix "the page's `db`
@@ -216,7 +216,7 @@ async function connectStore(root) {
 
 const LIST_SCHEMA = 1;
 const LIST_LANGUAGES = ["hu", "en"];
-const LIST_STATUSES = ["open", "done", "all"];
+const LIST_STATUSES = ["open", "done", "all", "removed"];
 const TASK_FIELDS = ["text", "owner", "due"];
 // What a memo writes where it states no owner or due date (design D5): read as an empty field, so the id of a task
 // does not depend on which of them the memo used.
@@ -509,7 +509,7 @@ function handTask(id, row) {
 function computeList(data) {
   const input = isRecord(data) ? data : {};
   const meta = readListMeta(input.meta);
-  if (!meta) return { state: "unfilled", meta: null, groups: [], off: [] };
+  if (!meta) return { state: "unfilled", meta: null, groups: [], removed: [], off: [] };
   const entries = (list) => (Array.isArray(list) ? list.filter((e) => isRecord(e) && typeof e.id === "string" && e.id !== "") : []);
 
   const offIds = new Set();
@@ -545,6 +545,27 @@ function computeList(data) {
     });
   }
 
+  // aip-553: the removed tasks, for their own view. A memo's task that left its memo is listed only where bringing it
+  // back would show it (a tick or a correction); an untouched one follows the memo (design D4).
+  const gathered = new Map();
+  const handOut = [];
+  for (const [id, row] of rows) {
+    if (!row.removed || (!row.hand && offIds.has(row.meeting))) continue;
+    if (row.hand) {
+      handOut.push({ ...handTask(id, row), removed: true });
+      continue;
+    }
+    const group = groups.get(row.meeting);
+    const inMemo = matched.has(id);
+    if (!inMemo && !row.done && !TASK_FIELDS.some((field) => row.edit[field] !== undefined)) continue;
+    if (!gathered.has(row.meeting)) gathered.set(row.meeting, { meeting: row.meeting, title: group ? group.title : "", startedAt: group ? group.startedAt : "", tasks: [] });
+    gathered.get(row.meeting).tasks.push({ ...memoTask(id, row.meeting, row.memo, row, !inMemo), removed: true });
+  }
+  const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  for (const group of gathered.values()) group.tasks.sort(byId);
+  handOut.sort((a, b) => byId(b, a));
+  const out = [...gathered.values()].sort(newestFirst);
+
   const hand = [];
   const left = [];
   for (const [id, row] of rows) {
@@ -565,12 +586,18 @@ function computeList(data) {
     state: "list",
     meta,
     groups: hand.length ? [{ meeting: null, title: "", startedAt: "", tasks: hand }, ...meetings] : meetings,
+    removed: handOut.length ? [{ meeting: null, title: "", startedAt: "", tasks: handOut }, ...out] : out,
     off,
   };
 }
 
 function findTask(list, id) {
   for (const group of list.groups) for (const task of group.tasks) if (task.id === id) return task;
+  return null;
+}
+
+function findRemoved(list, id) {
+  for (const group of list.removed) for (const task of group.tasks) if (task.id === id) return task;
   return null;
 }
 
@@ -597,12 +624,14 @@ function filterList(list, filter) {
   const status = filter && LIST_STATUSES.includes(filter.status) ? filter.status : LIST_STATUSES[0];
   const owner = filter && typeof filter.owner === "string" ? filter.owner : null;
   const passes = (task) => {
+    if (status === "removed") return owner === null || matchKey(task.owner) === owner;
     if (task.gone) return true;
     if (status === "open" && task.done) return false;
     if (status === "done" && !task.done) return false;
     return owner === null || matchKey(task.owner) === owner;
   };
-  return list.groups.map((group) => ({ ...group, tasks: group.tasks.filter(passes) })).filter((group) => group.tasks.length > 0);
+  const groups = status === "removed" ? list.removed : list.groups;
+  return groups.map((group) => ({ ...group, tasks: group.tasks.filter(passes) })).filter((group) => group.tasks.length > 0);
 }
 
 // The tasks a task that left its memo may be joined with (design D3): the open tasks its meeting's memo has now. A ticked
@@ -631,6 +660,10 @@ function removeChange(task) {
   return { id: task.id, base: changeBase(task), set: { removed: true } };
 }
 
+function restoreChange(task) {
+  return { id: task.id, base: changeBase(task), set: { removed: false } };
+}
+
 // A correction from the editor (design D3). `opened` holds the three values the editor showed when it opened, `values`
 // what it holds at saving, and `task` is the task as the list has it now. Only a field the person changed while the
 // editor was open is in the change: a field left alone is not sent, so it cannot erase a correction that another tab
@@ -655,7 +688,7 @@ function editChange(task, opened, values) {
 function undoChange(task, change) {
   const set = {};
   if (change.set.done !== undefined) set.done = task.done;
-  if (change.set.removed !== undefined) set.removed = false;
+  if (change.set.removed !== undefined) set.removed = task.removed === true;
   if (change.set.edit) {
     set.edit = {};
     for (const field of Object.keys(change.set.edit)) set.edit[field] = task.edit[field] !== undefined ? task.edit[field] : null;
@@ -1148,6 +1181,7 @@ const TASK_TEXT_KEYS = [
   "taskList.filter.open",
   "taskList.filter.done",
   "taskList.filter.all",
+  "taskList.filter.removed",
   "taskList.filter.owner",
   "taskList.filter.everyone",
   "taskList.filter.noOwner",
@@ -1161,6 +1195,8 @@ const TASK_TEXT_KEYS = [
   "taskList.task.editNamed",
   "taskList.task.remove",
   "taskList.task.removeNamed",
+  "taskList.task.restore",
+  "taskList.task.restoreNamed",
   "taskList.task.gone",
   "taskList.join.button",
   "taskList.join.named",
@@ -1186,6 +1222,7 @@ const TASK_TEXT_KEYS = [
   "taskList.undo.done",
   "taskList.undo.reopened",
   "taskList.undo.removed",
+  "taskList.undo.restored",
   "taskList.undo.joined",
   "taskList.say.saved",
   "taskList.say.undone",
@@ -1247,8 +1284,14 @@ function screenState({ link, list, confirmed, failure, slow }) {
 
 // The groups on the screen: the filter's, and the task in the editor whatever the filter says, in the list's order.
 function visibleGroups(list, filter, keepId) {
+  const filtered = filterList(list, filter);
+  // aip-553: the removed view has groups of its own; the editor's task joins them.
+  if (filter.status === "removed") {
+    const edited = keepId ? list.groups.map((group) => ({ ...group, tasks: group.tasks.filter((task) => task.id === keepId) })).filter((group) => group.tasks.length > 0) : [];
+    return [...filtered, ...edited];
+  }
   const shown = new Set();
-  for (const group of filterList(list, filter)) for (const task of group.tasks) shown.add(task.id);
+  for (const group of filtered) for (const task of group.tasks) shown.add(task.id);
   if (keepId) shown.add(keepId);
   return list.groups.map((group) => ({ ...group, tasks: group.tasks.filter((task) => shown.has(task.id)) })).filter((group) => group.tasks.length > 0);
 }
@@ -1267,12 +1310,13 @@ function headingOf(group) {
 }
 
 function taskModel(task, list, ui) {
-  const targets = joinTargets(list, task);
+  const targets = task.removed ? [] : joinTargets(list, task);
   return {
     id: task.id,
     text: task.text,
     done: task.done,
     editing: !!ui.editor && ui.editor.id === task.id,
+    restore: task.removed ? { label: sentence("taskList.task.restore"), named: sentence("taskList.task.restoreNamed", { task: task.text }) } : null,
     owner: task.owner ? sentence("taskList.task.owner", { owner: task.owner }) : sentence("taskList.filter.noOwner"),
     due: task.due ? sentence("taskList.task.due", { due: task.due }) : null,
     gone: task.gone ? sentence("taskList.task.gone") : null,
@@ -1292,7 +1336,7 @@ function groupModel(group, list, ui) {
     meeting: group.meeting,
     heading,
     time: group.meeting === null ? "" : listWhen(group.startedAt),
-    takeOff: group.meeting === null ? null : { label: sentence("taskList.takeOff.button"), named: sentence("taskList.takeOff.named", { title: heading }) },
+    takeOff: group.meeting === null || group.tasks.some((task) => task.removed) ? null : { label: sentence("taskList.takeOff.button"), named: sentence("taskList.takeOff.named", { title: heading }) },
     confirm: group.meeting !== null && ui.taking === group.meeting
       ? { question: sentence("taskList.takeOff.question"), yes: sentence("taskList.takeOff.confirm"), no: sentence("taskList.takeOff.cancel") }
       : null,
@@ -1301,17 +1345,19 @@ function groupModel(group, list, ui) {
 }
 
 function emptyModel(list, filter, groups) {
+  const filtered = { line: sentence("taskList.empty.filtered"), wayOut: sentence("taskList.empty.filteredWayOut"), reset: sentence("taskList.empty.showAll") };
+  if (filter.status === "removed") return groups.length ? null : filtered;
   const tasks = list.groups.flatMap((group) => group.tasks);
   if (tasks.length === 0) return { line: sentence("taskList.empty.none"), wayOut: sentence("taskList.howToRefresh"), reset: null };
   if (filter.status === "open" && filter.owner === null && tasks.every((task) => task.done)) {
     return { line: sentence("taskList.empty.allDone"), wayOut: sentence("taskList.empty.allDoneWayOut"), reset: null };
   }
   if (groups.length) return null;
-  return { line: sentence("taskList.empty.filtered"), wayOut: sentence("taskList.empty.filteredWayOut"), reset: sentence("taskList.empty.showAll") };
+  return filtered;
 }
 
 // `listed`: the list is on the screen, so an editor with no row of its own says why.
-function editorModel(editor, groups, listed) {
+function editorModel(editor, groups, listed, owners = []) {
   if (!editor) return null;
   const inRow = editor.id !== null && groups.some((group) => group.tasks.some((task) => task.id === editor.id));
   return {
@@ -1323,6 +1369,7 @@ function editorModel(editor, groups, listed) {
     note: listed && editor.id !== null && !inRow ? sentence("taskList.editor.orphan") : null,
     error: editor.error ? sentence(editor.error) : null,
     saving: editor.saving === true,
+    owners,
     labels: {
       text: sentence("taskList.editor.text"),
       owner: sentence("taskList.editor.owner"),
@@ -1397,7 +1444,8 @@ function screenModel(input) {
       ],
     },
   };
-  model.add = { label: sentence("taskList.add") };
+  // A task added from the removed view would not show there.
+  model.add = filter.status === "removed" ? null : { label: sentence("taskList.add") };
   if (input.failure) model.banner = { line: sentence(input.failure === REVOKED_CODE ? "taskList.save.revoked" : "taskList.stale.stopped"), retry: input.failure === REVOKED_CODE ? null : sentence("taskList.again") };
   else if (!input.confirmed) model.banner = { line: sentence("taskList.stale.cached"), retry: input.slow ? sentence("taskList.again") : null };
   model.undo = input.undo ? { line: input.undo, button: sentence("taskList.undo.button") } : null;
@@ -1413,7 +1461,7 @@ function screenModel(input) {
       }),
     }
     : null;
-  model.editor = editorModel(input.editor, groups, true);
+  model.editor = editorModel(input.editor, groups, true, owners.map((o) => o.name));
   return model;
 }
 
@@ -1531,6 +1579,10 @@ function createScreen(doc, root, texts, actions) {
     return { text, input };
   };
   const fields = { text: field("text"), owner: field("owner"), due: field("due") };
+  // The owners already in the list, offered beside free typing (aip-553).
+  const ownerList = make("datalist", "ownerList", editor);
+  ownerList.setAttribute("id", "task-owners");
+  fields.owner.input.setAttribute("list", "task-owners");
   const editorError = make("p", "editorError", editor);
   editorError.setAttribute("role", "alert");
   const editorActions = make("div", "actions", editor);
@@ -1671,7 +1723,7 @@ function createScreen(doc, root, texts, actions) {
           box.setAttribute("type", "checkbox");
           box.setAttribute("aria-label", say(task.tickLabel));
           box.checked = task.done;
-          box.disabled = model.disabled;
+          box.disabled = model.disabled || !!task.restore;
           box.focusKey = "tick:" + task.id;
           box.addEventListener("change", () => actions.tick(task.id, box.checked));
           const body = make("div", "body", item);
@@ -1681,6 +1733,12 @@ function createScreen(doc, root, texts, actions) {
           if (task.due) line(facts, "span", "due", task.due);
           if (task.gone) line(body, "p", "gone", task.gone);
           const rowActions = make("div", "actions", item);
+          if (task.restore) {
+            const restore = button("restore", rowActions, () => actions.restore(task.id), "restore:" + task.id);
+            named(restore, task.restore.label, task.restore.named);
+            restore.disabled = model.disabled;
+            continue;
+          }
           const edit = button("edit", rowActions, () => actions.openEditor(task.id), "edit:" + task.id);
           named(edit, task.edit.label, task.edit.named);
           edit.disabled = model.disabled;
@@ -1727,6 +1785,9 @@ function createScreen(doc, root, texts, actions) {
         for (const name of Object.keys(fields)) fields[name].input.value = editing.initial[name];
       }
       for (const name of Object.keys(fields)) put(fields[name].text, editing.labels[name]);
+      block("ownerNames", ownerList, editing.owners, (el, names) => {
+        for (const name of names) make("option", "", el).value = name;
+      });
       put(save, editing.labels.save);
       put(cancel, editing.labels.cancel);
       editor.setAttribute("aria-label", say(editing.name));
@@ -1816,6 +1877,9 @@ function startPage({
   let taking = null;
   // The last tick, removal or join, while it can be taken back: `{line, run, keys}`.
   let undo = null;
+  // The adds no save has answered yet, by their words: the same words are the same task, also from a new editor, since
+  // the first write may have reached the store or may still be on its way (aip-555).
+  const unanswered = new Map();
   // Counts the person's acts: an earlier act that ends late offers no undo over a later one.
   let acts = 0;
   let notice = null;
@@ -1829,6 +1893,7 @@ function startPage({
     showAll: () => choose({ status: "all", owner: null }),
     tick,
     remove,
+    restore,
     openEditor,
     save,
     cancel,
@@ -1984,10 +2049,10 @@ function startPage({
   }
 
   // The focus keys of the rows around `id` on the screen: the next one first, then the one before.
-  function neighbours(id) {
+  function neighbours(id, control = "tick") {
     const ids = shownTaskIds(shown);
     const at = ids.indexOf(id);
-    return [ids[at + 1], ids[at - 1]].filter(Boolean).map((other) => "tick:" + other);
+    return [ids[at + 1], ids[at - 1]].filter(Boolean).map((other) => control + ":" + other);
   }
 
   // Whether the focus is still where the act left it: the person may have gone on to something else meanwhile.
@@ -2006,9 +2071,9 @@ function startPage({
   }
 
   // `before` is the task as the person saw it when they acted: what the undo restores.
-  async function changeTask(task, change, line, before = task) {
+  async function changeTask(task, change, line, before = task, control = "tick") {
     const mine = act();
-    const beside = neighbours(task.id);
+    const beside = neighbours(task.id, control);
     const back = undoChange(before, change);
     draw();
     const result = await store.change(change);
@@ -2042,6 +2107,13 @@ function startPage({
     if (task) changeTask(task, removeChange(task), "taskList.undo.removed");
   }
 
+  function restore(id) {
+    const listed = list();
+    const task = listed ? findRemoved(listed, id) : null;
+    if (!task) fail(failureKey(STORE_CHANGED));
+    else changeTask(task, restoreChange(task), "taskList.undo.restored", task, "restore");
+  }
+
   function openEditor(id) {
     // One editor at a time: a second one never replaces what was typed in the first.
     if (editor) {
@@ -2069,6 +2141,15 @@ function startPage({
     render.focus(id === null ? ["add"] : ["edit:" + id, "add"]);
   }
 
+  // The id of an add of these words that no save answered, unless the person has since ticked or removed its row.
+  function earlierAdd(words) {
+    const id = unanswered.get(words);
+    const listed = id ? list() : null;
+    if (!listed) return null;
+    const stored = findTask(listed, id);
+    return (stored && stored.done) || findRemoved(listed, id) ? null : id;
+  }
+
   async function save() {
     const open = editor;
     if (!open || open.saving) return;
@@ -2081,10 +2162,13 @@ function startPage({
     }
     const values = render.values();
     let change = null;
+    let words = null;
     if (open.id === null) {
       // One id for every try: a first write that failed here may still have reached the store.
-      open.newId = open.newId || handTaskId(now(), random());
-      change = addChange(open.newId, values);
+      words = JSON.stringify(TASK_FIELDS.map((field) => values[field].trim()));
+      const id = open.newId || earlierAdd(words) || handTaskId(now(), random());
+      change = addChange(id, values);
+      if (change) open.newId = id;
     } else {
       const listed = list();
       const task = listed ? findTask(listed, open.id) : null;
@@ -2094,7 +2178,11 @@ function startPage({
         draw();
         return;
       }
-      change = editChange(task, open.opened, values);
+      // A field a failed save sent is sent again, also when it is typed back to what the editor opened with: the store
+      // may hold what was sent. No typed value equals the mark.
+      const opened = { ...open.opened };
+      for (const field of open.tried || []) opened[field] = "\u0000";
+      change = editChange(task, opened, values);
     }
     if (!change) {
       open.error = "taskList.editor.emptyText";
@@ -2106,6 +2194,8 @@ function startPage({
     open.saving = true;
     open.error = null;
     draw();
+    if (change.create) unanswered.set(words, change.id);
+    else open.tried = [...new Set([...(open.tried || []), ...Object.keys(change.set.edit)])];
     let result = await store.change(change);
     if (result.ok && change.create) {
       // An earlier try had reached the store: its row stands, and what was typed since is a correction of it.
@@ -2114,6 +2204,7 @@ function startPage({
       if (later && Object.keys(later.set.edit).length) result = await store.change(later);
     }
     open.saving = false;
+    if (result.ok) for (const [sent, id] of unanswered) if (id === change.id) unanswered.delete(sent);
     // Closed meanwhile: only a failure is still to be said.
     if (editor !== open) {
       if (!result.ok) refused(result.code);

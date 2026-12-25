@@ -5,13 +5,13 @@ allowed-tools: mcp__aiplus__meeting_status, mcp__aiplus__meeting_list, mcp__aipl
 ---
 
 <!-- aiplus:block:start -->
-> **AI+ Meeting Assistant plugin 0.4.104** · tool contract 59. If the user asks which version you are on, answer with this line.
+> **AI+ Meeting Assistant plugin 0.4.130** · tool contract 85. If the user asks which version you are on, answer with this line.
 >
 > **Before anything else, call `meeting_status`.**
 > - **In a session on claude.ai (not on the user's computer)** the tools come through Claude Desktop running on that computer. If they are missing, or a call fails because the computer cannot be reached, do not say that the engine is not installed: say „Nem érem el a gépedet: indítsd el rajta a Claude Desktopot, aztán kérdezz újra.” / “I cannot reach your computer: start Claude Desktop on it, then ask again.” and stop. Only when the user says Claude Desktop is running there and the tools are still missing does the next line apply. Past meetings can be asked about from there; do not start a meeting from there, ask the user to start it on the computer.
 > - **The tool does not exist, in a session on the user's computer** → engine not installed on this computer or Claude Desktop not restarted. Say one sentence and stop (except in the `start` skill, which continues below with surface-appropriate setup guidance): „Az AI+ Meeting Asszisztens motorja nincs telepítve ezen a gépen: töltsd le a nyilvános letöltési oldalról (https://github.com/itlinekft/aiplus-meeting-assistant/releases; belépés nem kell), telepítsd, aztán indítsd újra teljesen a Claude Desktopot.” / “The AI+ Meeting Assistant engine is not installed on this computer: download it from the public download page (https://github.com/itlinekft/aiplus-meeting-assistant/releases; no sign-in), install it, then restart Claude Desktop completely.”
 > - **`{refused: {code}, message}`** (`linked`, `linkedInside`, `unreadable`) → pass `message` on as is and stop until the user fixes it (`meeting_help` with the code finds the fix).
-> - **`contractVersion` != 59** → higher: update `aiplus` in Customize › Plugins (AI+ marketplace); lower: update the engine from https://github.com/itlinekft/aiplus-meeting-assistant/releases (no sign-in). Say which and stop.
+> - **`contractVersion` != 85** → higher: update `aiplus` in Plugins (left sidebar; AI+ marketplace); lower: update the engine from https://github.com/itlinekft/aiplus-meeting-assistant/releases (no sign-in). Say which and stop.
 > - **Otherwise** continue below.
 >
 > **`{refused: {code: "held"}, waiting, started, message}`** → macOS folder wait: pass `message` on and retry only after the user allows it (`started: true`: check `meeting_status` first so nothing runs twice). If `message` names B-32 (timeout), check `meeting_status` and retry once. `worker-failed`: pass `message` on and stop.
@@ -61,8 +61,9 @@ calendar days yourself and pass them as `YYYY-MM-DD`.
   cut, or the `note` says that not everything was read, say so, and never present the list of meetings as complete.
 - **No meeting** (`total: 0`): say so with the list's `note`, and stop.
 
-The project's name is the entries' `project`. When it is empty, or starts with `personal·` (the engine's own folder, not a
-project), use the name the user gives; when they gave none, look at step 2 first, and ask only for a new list.
+The project's name is the entries' `project`. When it is empty, is `personal`, or starts with `personal·` (the engine's own
+folder, not a project), use the name the user gives, never `personal`; when they gave none, look at step 2 first (a list
+titled „Teendők: personal” is an older one of this folder: use it), and ask only for a new list, before its yes.
 
 ## 2. Find the list
 
@@ -172,7 +173,8 @@ On a version conflict read the row again and write once more; if it fails again,
 
 ## 8. Report
 
-Say for each meeting how many tasks are on the list from it, which meetings had no memo or no task list, which are taken
+Say for each meeting how many tasks its memo gives (never how many are on the list or open: the user's ticks and removals
+are in `tasks/`, which you do not read), which meetings had no memo or no task list, which are taken
 off, whether the list of meetings was cut, and the link. Say that ticking and correcting is done on the page, on
 claude.ai or in Claude Desktop and not in the phone apps, and that the list is refreshed by asking „Frissítsd a
 teendőlistát”.

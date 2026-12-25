@@ -28,7 +28,7 @@ teszi fel.
 
 ### Telepítés
 
-- **Claude Desktop:** Customize › Plugins › Add › Add marketplace, ide írd be: `itlinekft/aiplus-plugins`, majd add hozzá
+- **Claude Desktop:** Plugins a bal oldali sávban (régebbi Claude Desktopban Customize › Plugins) › Add › Add marketplace, ide írd be: `itlinekft/aiplus-plugins`, majd add hozzá
   az `aiplus` plugint.
 - **Claude Code:** először regisztráld a motort MCP szerverként (`claude mcp add aiplus -- aiplus mcp`, vagy projektben `aiplus init`), majd add hozzá a plugint: `claude plugin marketplace add itlinekft/aiplus-plugins`, utána `claude plugin install aiplus@aiplus-plugins`.
 
@@ -38,10 +38,27 @@ Példák az első üzenetekre:
 - „indítsd a meetinget”: elindítja a felvételt és megnyitja a konzolt.
 - „állítsd le a meetinget”: lezárja a felvételt, elkészíti az emlékeztetőt és a follow-up levélvázlatot.
 
+### Kérdések a korábbi meetingekről
+
+A `past-meetings` skill öt kész kérdést ad (heti teendők, a legutóbbi meeting, ki volt ott, ki mit mondott valamiről,
+felkészülés a következőre). Három közülük egy választással is elérhető a „/” menüből: `heti-teendok`, `legutobbi-meeting`,
+`kovetkezo-meeting` (ehhez naptár-connector kell).
+
+### Kettesben az asszisztenssel
+
+A `kettesben` skill („beszélgessünk kettesben”, „csak én vagyok itt”) a mikrofonon indítja a meetinget, és minden kérdésedre
+felel a chatben, név nélkül is. Ha más is megszólal vagy vendég jön, a meeting rendes szabályai lépnek életbe.
+
 ### A konzol saját alkalmazásként
 
 Kérd meg a Claude-ot, hogy tegye ki a meeting appot (`console-app` skill): a plugin oldalát a saját artifactodként
 teszi közzé, és elmondja, hogyan telepítsd appként a Claude alkalmazásban.
+
+### Másik program a megbeszéléseken
+
+Mondd a Claude-nak: „kösd be a raktárprogramot” (`connections` skill). Megnézi a program csatlakozójának eszközeit, csak
+azokat veszi fel, amelyek olvasnak, megmutatja, mit kötne be, és a beírt igenedre menti. A következő megbeszéléstől számít.
+Ugyanígy kérheted a kikapcsolását, az eltávolítását, vagy azt, hogy a cégnek is készítsen belőle plugint.
 
 ### Közös teendőlista
 
@@ -89,7 +106,7 @@ installer.
 
 ### Install
 
-- **Claude Desktop:** Customize › Plugins › Add › Add marketplace, enter `itlinekft/aiplus-plugins`, then add the `aiplus`
+- **Claude Desktop:** Plugins in the left sidebar (Customize › Plugins in an older Claude Desktop) › Add › Add marketplace, enter `itlinekft/aiplus-plugins`, then add the `aiplus`
   plugin.
 - **Claude Code:** register the engine as an MCP server (`claude mcp add aiplus -- aiplus mcp`, or `aiplus init` in a project), then add the plugin: `claude plugin marketplace add itlinekft/aiplus-plugins`, then `claude plugin install aiplus@aiplus-plugins`.
 
@@ -99,10 +116,27 @@ Example prompts to get started:
 - „start the meeting”: starts recording and opens the console.
 - „stop the meeting”: ends recording and prepares the memo and follow-up email draft.
 
+### Questions about earlier meetings
+
+The `past-meetings` skill offers five ready questions (this week's action items, the last meeting, who was there, what someone
+said about a topic, preparing for the next one). Three of them are also one pick from the „/” menu: `heti-teendok`,
+`legutobbi-meeting`, `kovetkezo-meeting` (this one needs a calendar connector).
+
+### Just you and the assistant
+
+The `kettesben` skill („beszélgessünk kettesben”, „csak én vagyok itt”) starts the meeting on the mic and answers every
+question of yours in the chat, name or no name. When somebody else speaks or a guest arrives, the ordinary rules apply.
+
 ### The console as your own app
 
 Ask Claude for the meeting app (the `console-app` skill): it publishes the plugin's page as your own artifact and tells
 you how to install it as an app in the Claude app.
+
+### Another program in your meetings
+
+Tell Claude: “connect the warehouse program” (the `connections` skill). It looks at the tools of the program's connector,
+takes only the ones that read, shows you what it would connect, and saves it after you type yes. It counts from the next
+meeting. You can ask the same way to switch it off, remove it, or make a plugin of it for your firm.
 
 ### One task list
 
